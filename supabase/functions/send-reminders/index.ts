@@ -1,0 +1,91 @@
+// PLAKA - invio promemoria push (Supabase Edge Function, Deno)
+import { createClient } from "npm:@supabase/supabase-js@2.45.4";
+import webpush from "npm:web-push@3.6.7";
+
+const WINDOW_MS = 2 * 60 * 60 * 1000; // un promemoria si invia solo entro 2 ore dall'orario previsto
+
+function tzOffsetMs(utcMs, tz) {
+  const f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  const p = {};
+  for (const x of f.formatToParts(new Date(utcMs))) p[x.type] = x.value;
+  const asUtc = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  return asUtc - Math.floor(utcMs / 1000) * 1000;
+}
+// istante UTC (ms) di una data/ora locale nel fuso tz
+function zonedToUtc(y, m, d, h, mi, tz) {
+  const guess = Date.UTC(y, m - 1, d, h, mi);
+  let t = guess - tzOffsetMs(guess, tz);
+  t = guess - tzOffsetMs(t, tz);
+  return t;
+}
+function parseKey(k) { const p = k.split("-").map(Number); return p; }
+function addDays(k, n) { const [y, m, d] = parseKey(k); const dt = new Date(Date.UTC(y, m - 1, d + n)); return dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0") + "-" + String(dt.getUTCDate()).padStart(2, "0"); }
+
+// elenco dei promemoria di un utente: {id, kind, at, title, body, url}
+function buildReminders(state, tz, hb, hd) {
+  const out = [];
+  const tasks = Array.isArray(state?.t) ? state.t : [];
+  for (const x of tasks) {
+    if (!x || x.s !== "t" || !x.rm || !/^\d{4}-\d\d-\d\d$/.test(x.d || "")) continue;
+    const [y, m, d] = parseKey(x.d);
+    const [by, bm, bd] = parseKey(addDays(x.d, -1));
+    const hh = /^\d\d:\d\d$/.test(x.t || "") ? +x.t.slice(0, 2) : hd;
+    const mm = /^\d\d:\d\d$/.test(x.t || "") ? +x.t.slice(3) : 0;
+    out.push({ id: "t" + x.id, kind: "b", at: zonedToUtc(by, bm, bd, hb, 0, tz), title: "Domani: " + x.n, body: x.t ? "Alle " + x.t : "Da fare domani", url: "./?t=" + encodeURIComponent(x.id) + "&k=b" });
+    out.push({ id: "t" + x.id, kind: "d", at: zonedToUtc(y, m, d, hh, mm, tz), title: "Hai eseguito: " + x.n + "?", body: "Apri PLAKA e rispondi: eseguito o non eseguito", url: "./?t=" + encodeURIComponent(x.id) + "&k=d" });
+  }
+  const evs = Array.isArray(state?.e) ? state.e : [];
+  for (const x of evs) {
+    if (!x || !/^\d{4}-\d\d-\d\d$/.test(x.d || "")) continue;
+    const [y, m, d] = parseKey(x.d);
+    const [by, bm, bd] = parseKey(addDays(x.d, -1));
+    out.push({ id: "e" + x.id, kind: "b", at: zonedToUtc(by, bm, bd, hb, 0, tz), title: "Domani: " + x.n, body: x.t ? "Alle " + x.t : "Appuntamento di domani", url: "./?v=c" });
+    if (/^\d\d:\d\d$/.test(x.t || "")) out.push({ id: "e" + x.id, kind: "0", at: zonedToUtc(y, m, d, +x.t.slice(0, 2), +x.t.slice(3), tz) - 15 * 60000, title: "Tra 15 minuti: " + x.n, body: "Alle " + x.t, url: "./?v=c" });
+    else out.push({ id: "e" + x.id, kind: "0", at: zonedToUtc(y, m, d, hd, 0, tz), title: "Oggi: " + x.n, body: "Appuntamento di oggi", url: "./?v=c" });
+  }
+  return out;
+}
+
+Deno.serve(async (req) => {
+  const secret = Deno.env.get("CRON_SECRET");
+  if (!secret || req.headers.get("x-cron-secret") !== secret) return new Response("forbidden", { status: 403 });
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const pub = Deno.env.get("VAPID_PUBLIC");
+  const prv = Deno.env.get("VAPID_PRIVATE");
+  if (!url || !key || !pub || !prv) return new Response("config mancante", { status: 500 });
+  webpush.setVapidDetails(Deno.env.get("VAPID_SUBJECT") || "mailto:admin@example.com", pub, prv);
+  const db = createClient(url, key, { auth: { persistSession: false } });
+  const now = Date.now();
+
+  const { data: subs, error } = await db.from("push_subs").select("*");
+  if (error) return new Response("errore: " + error.message, { status: 500 });
+  const byUser = new Map();
+  for (const s of subs || []) { if (!byUser.has(s.user_id)) byUser.set(s.user_id, []); byUser.get(s.user_id).push(s); }
+
+  let sent = 0, skipped = 0, removed = 0;
+  for (const [uid, list] of byUser) {
+    const { data: row } = await db.from("fogli_state").select("data").eq("user_id", uid).maybeSingle();
+    if (!row) continue;
+    const tz = list[0].tz || "Europe/Rome", hb = list[0].hb ?? 9, hd = list[0].hd ?? 8;
+    const due = buildReminders(row.data, tz, hb, hd).filter((r) => now >= r.at && now < r.at + WINDOW_MS);
+    for (const r of due) {
+      const { data: ex } = await db.from("reminders_sent").select("item_id").eq("user_id", uid).eq("item_id", r.id).eq("kind", r.kind).eq("at", r.at).maybeSingle();
+      if (ex) { skipped++; continue; }
+      // si registra prima di inviare: meglio un promemoria perso che duplicato
+      const ins = await db.from("reminders_sent").insert({ user_id: uid, item_id: r.id, kind: r.kind, at: r.at });
+      if (ins.error) { skipped++; continue; }
+      const payload = JSON.stringify({ title: r.title, body: r.body, tag: r.id + r.kind, url: r.url });
+      for (const s of list) {
+        try {
+          await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, payload, { TTL: 3600, urgency: "high" });
+          sent++;
+        } catch (e) {
+          if (e && (e.statusCode === 404 || e.statusCode === 410)) { await db.from("push_subs").delete().eq("endpoint", s.endpoint); removed++; }
+        }
+      }
+    }
+  }
+  await db.from("reminders_sent").delete().lt("sent_at", new Date(now - 7 * 864e5).toISOString());
+  return new Response(JSON.stringify({ sent, skipped, removed }), { headers: { "Content-Type": "application/json" } });
+});
