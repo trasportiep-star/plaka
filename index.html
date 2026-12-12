@@ -771,11 +771,16 @@ function syMsg(t){$("#sy").textContent=t}
 function hasData(){if(EV.length||TD.length)return true;for(var k in D){if(D[k]&&D[k].v!=null&&D[k].v!=="")return true}return CH.length>0||IM.length>0}
 function schedPush(){if(!SY.on||SY.applying)return;SY.dirty=true;syMsg("Modifiche da sincronizzare...");clearTimeout(SY.t);SY.t=setTimeout(syPush,2500)}
 async function syPush(){if(!SY.on)return;if(SY.busy){SY.again=true;return}SY.busy=true;SY.dirty=false;syMsg("Sincronizzazione...");
-try{var o={d:D,c:CH,w:W,f:CF,i:IM,e:EV,t:TD},s=JSON.stringify(o),skip=false;if(s.length>2500000){o.i=[];skip=true}
+try{await syMerge();var o={d:D,c:CH,w:W,f:CF,i:IM,e:EV,t:TD},s=JSON.stringify(o),skip=false;if(s.length>2500000){o.i=[];skip=true}
 var ts=Date.now();SY.own=ts;var r=await SB.from("fogli_state").upsert({user_id:SY.uid,data:o,ts:ts,dev:SY.dev,updated_at:new Date().toISOString()});if(r.error)throw r.error;sts(ts);
 if(!SY.again&&!SY.dirty)syMsg(skip?"Sincronizzato (immagini troppo grandi: solo sul dispositivo)":"Sincronizzato - "+SY.email)}
-catch(e){SY.dirty=true;syMsg("Offline: i dati restano sul dispositivo e si sincronizzeranno dopo")}
+catch(e){SY.dirty=true;var cd=e&&(e.code||e.status)?" ("+(e.code||e.status)+")":"";syMsg((e&&e.code=="42501")?"Permesso negato sul server"+cd+": i dati restano qui":"Non sincronizzato"+cd+": i dati restano sul dispositivo e riprovo")}
 finally{SY.busy=false;if(SY.again){SY.again=false;schedPush()}}}
+async function syMerge(){try{var rr=await SB.from("fogli_state").select("data,ts").eq("user_id",SY.uid).maybeSingle();if(rr.error||!rr.data||!rr.data.data)return;if(!(rr.data.ts>lts())||rr.data.ts===SY.own)return;var o=rr.data.data,ch=false;
+SY.applying=true;try{var ids={};TD.forEach(function(x){ids[x.id]=1});(Array.isArray(o.t)?tdClean(o.t):[]).forEach(function(x){if(!ids[x.id]){TD.push(x);ch=true}});if(ch)tdSave();
+var c2=false,ei={};EV.forEach(function(x){ei[x.id]=1});(Array.isArray(o.e)?evClean(o.e):[]).forEach(function(x){if(!ei[x.id]){EV.push(x);c2=true}});if(c2)saveEV();
+var c3=false;if(o.d&&typeof o.d=="object")for(var k in o.d){if(!(k in D)){D[k]=o.d[k];c3=true}}if(c3){save();build();refresh()}
+if((ch||c2)){if(VIEW=="T")tdRender();if(VIEW=="C")renderCal();if(VIEW=="H")hubInfo()}}finally{SY.applying=false}}catch(e){}}
 function syApply(o,ts){SY.applying=true;try{snap();D=o.d&&typeof o.d=="object"?o.d:{};CH=Array.isArray(o.c)?o.c:[];IM=Array.isArray(o.i)?o.i:[];CF=Array.isArray(o.f)?o.f:[];if(Array.isArray(o.e)){EV=evClean(o.e);saveEV()}if(Array.isArray(o.t)){TD=tdClean(o.t);tdSave()}
 if(Array.isArray(o.w))for(var j=0;j<26;j++)if(typeof o.w[j]=="number"&&o.w[j]>=30&&o.w[j]<=600)W[j]=o.w[j];
 var mr=0;for(var k in D){var p=pid(k);if(p&&p[0]>mr)mr=p[0]}if(mr>=ROWS)ROWS=Math.ceil((mr+1)/50)*50;
@@ -787,7 +792,7 @@ finally{SY.busy=false}}
 function syOnMeta(m){if(!m){if(!SY.first){SY.first=true;if(hasData())schedPush();else syMsg("Sincronizzato - "+SY.email)}return}
 SY.first=true;if(m.ts===SY.own||m.ts<=lts()){if(!SY.dirty&&!SY.busy)syMsg("Sincronizzato - "+SY.email);return}
 SY.remote=m;if(!SY.dirty&&(lts()>0||!hasData())){syPull(m)}else{$("#syt").textContent="Sul tuo account c'e una versione "+(lts()>0?"piu recente":"salvata")+".";$("#syb").style.display=""}}
-async function syCheck(){if(!SY.on||SY.busy)return;try{var r=await SB.from("fogli_state").select("ts,dev").eq("user_id",SY.uid).maybeSingle();if(r.error)throw r.error;syOnMeta(r.data)}catch(e){if(!SY.dirty)syMsg("Offline: i dati restano sul dispositivo")}}
+async function syCheck(){if(!SY.on||SY.busy)return;try{var r=await SB.from("fogli_state").select("ts,dev").eq("user_id",SY.uid).maybeSingle();if(r.error)throw r.error;syOnMeta(r.data)}catch(e){var cd=e&&(e.code||e.status)?" ("+(e.code||e.status)+")":"";if(!SY.dirty)syMsg((e&&e.code=="42501")?"Permesso negato sul server"+cd:"Non riesco a contattare il server"+cd)}}
 $("#syl").onclick=function(){if(SY.remote)syPull(SY.remote)};
 $("#syk").onclick=function(){$("#syb").style.display="none";sts(SY.remote?SY.remote.ts:Date.now());schedPush()};
 function syStart(sess){SY.uid=sess.user.id;SY.email=sess.user.email||"";SY.on=true;SY.first=false;syMsg("Collegamento all'account...");syCheck();clearInterval(SY.poll);SY.poll=setInterval(syCheck,30000);$("#bAcc").textContent=SY.email.split("@")[0].slice(0,12)||"Account"}

@@ -67,3 +67,9 @@ select cron.schedule(
        body := '{}'::jsonb
      ) $$
 );
+
+-- permessi sulle tabelle (i progetti nuovi non li danno in automatico)
+grant usage on schema public to authenticated, service_role;
+grant select, insert, update, delete on public.fogli_state to authenticated;
+grant select, insert, update, delete on public.push_subs to authenticated;
+grant all on public.fogli_state, public.push_subs, public.reminders_sent to service_role;
