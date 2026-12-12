@@ -46,15 +46,17 @@ function buildReminders(state, tz, hb, hd) {
   return out;
 }
 
-Deno.serve(async (req) => {
+async function handle(req) {
   const secret = Deno.env.get("CRON_SECRET");
   if (!secret || req.headers.get("x-cron-secret") !== secret) return new Response("forbidden", { status: 403 });
   const url = Deno.env.get("SUPABASE_URL");
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const pub = Deno.env.get("VAPID_PUBLIC");
   const prv = Deno.env.get("VAPID_PRIVATE");
-  if (!url || !key || !pub || !prv) return new Response("config mancante", { status: 500 });
-  webpush.setVapidDetails(Deno.env.get("VAPID_SUBJECT") || "mailto:admin@example.com", pub, prv);
+  if (!url || !key || !pub || !prv) { console.error("Config mancante: SUPABASE_URL=" + !!url + " SERVICE_ROLE=" + !!key + " VAPID_PUBLIC=" + !!pub + " VAPID_PRIVATE=" + !!prv); return new Response("config mancante", { status: 500 }); }
+  let subj = (Deno.env.get("VAPID_SUBJECT") || "").trim();
+  if (!/^(mailto:|https?:\/\/)/.test(subj)) subj = "mailto:" + (subj || "admin@example.com");
+  webpush.setVapidDetails(subj, pub.trim(), prv.trim());
   const db = createClient(url, key, { auth: { persistSession: false } });
   const now = Date.now();
 
@@ -88,4 +90,13 @@ Deno.serve(async (req) => {
   }
   await db.from("reminders_sent").delete().lt("sent_at", new Date(now - 7 * 864e5).toISOString());
   return new Response(JSON.stringify({ sent, skipped, removed }), { headers: { "Content-Type": "application/json" } });
+}
+
+Deno.serve(async (req) => {
+  try {
+    return await handle(req);
+  } catch (e) {
+    console.error("ERRORE send-reminders: " + (e && e.message ? e.message : String(e)));
+    return new Response("errore: " + (e && e.message ? e.message : String(e)), { status: 500 });
+  }
 });
