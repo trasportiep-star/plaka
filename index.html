@@ -190,6 +190,9 @@ td.er{color:var(--brand);text-align:center;font-size:12px}
 .acpf{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}.acpf input{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}.acpf b:empty{display:none}
 .acx{text-align:center}.lnk{background:none;border:0;color:var(--brand);text-decoration:underline;cursor:pointer;font:inherit;font-size:13.5px;padding:4px}
 #acB{flex-wrap:wrap}#acB .acdel{color:var(--fire);border-color:#ff220055}
+#hn{display:flex;flex-direction:column;align-items:center;gap:10px}.hgr{color:var(--mut);font-size:15px}.hch{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.hcp{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}.hcp:hover{border-color:var(--brand)}.hcp:disabled{cursor:default}
+.hcp.hot{background:#ff22000f;border-color:#ff220066;color:#c41a00}.hcp.warm{background:#f2b1341a;border-color:#d9770666;color:#9a5a00}.hcp.cool{color:var(--mut)}
 .tdo input[type=email],.tdo input[type=password]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -282,7 +285,7 @@ td.er{color:var(--brand);text-align:center;font-size:12px}
 <div class="how" id="cgw"></div><div id="cgm2"></div>
 <div class="row"><button class="gb" id="cgx">Chiudi</button><button class="pb" id="cga">Applica</button></div></div></div>
 <div id="md"><div class="box"><b id="mt"></b><textarea id="ta" spellcheck="false"></textarea><div class="row"><button class="gb" id="mf" style="display:none">Scegli file...</button><button class="gb" id="mx">Chiudi</button><button class="pb" id="mo"></button></div></div></div>
-<div id="sp"><svg class="big"><use href="#lion"/></svg><h2>PLAKA</h2><p>Il tuo spazio di lavoro: fogli di calcolo, calendario e altro. Tutto nel browser.</p><button class="pb" id="go">Entra</button></div>
+<div id="sp"><svg class="big"><use href="#lion"/></svg><h2>PLAKA</h2><p>Fogli di calcolo, to-do, calendario, mezzi e rubrica.<br>Sempre sincronizzato tra telefono e computer.</p><button class="pb" id="go">Entra</button></div>
 
 
 
@@ -1066,6 +1069,17 @@ $("#hM").onclick=function(){show("M")};$("#hR").onclick=function(){show("R")};
 function show(v){VIEW=v;$("#hub").style.display=v=="H"?"flex":"none";$("#vS").style.display=v=="S"?"flex":"none";$("#vC").style.display=v=="C"?"flex":"none";$("#vT").style.display=v=="T"?"flex":"none";$("#vM").style.display=v=="M"?"flex":"none";$("#vR").style.display=v=="R"?"flex":"none";
 document.querySelectorAll(".sx").forEach(function(e){e.style.display=v=="S"?"":"none"});$("#bHome").style.display=v=="H"?"none":"";
 document.querySelector("header h1").textContent=v=="S"?"PLAKA FOGLI":v=="C"?"PLAKA CALENDARIO":v=="T"?"PLAKA TO-DO":v=="M"?"PLAKA MEZZI":v=="R"?"PLAKA RUBRICA":"PLAKA";if(v=="H")hubInfo();if(v=="T")tdRender();if(v=="M")mzRender();if(v=="R")rbRender();if(v=="C"){if(!CALS.sel){var n=new Date();CALS.sel=DK(n.getFullYear(),n.getMonth(),n.getDate())}renderCal()}if(v=="S"){try{refresh()}catch(e){}}}
+if(VIEW=="H")hubInfo();
+// ---- home: saluto e riquadri riassuntivi toccabili
+function hubInfo(){var P=$("#hn");if(!P)return;P.textContent="";var n=new Date(),h=n.getHours(),t=n.toLocaleDateString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+var g=el("div","hgr",(h<5?"Buonanotte":h<13?"Buongiorno":h<18?"Buon pomeriggio":"Buonasera")+" — "+t.charAt(0).toUpperCase()+t.slice(1));P.appendChild(g);
+var row=el("div","hch"),add=function(txt,cls,fn){var b=el("button","hcp"+(cls?" "+cls:""),txt);if(fn)b.onclick=fn;else b.disabled=true;row.appendChild(b)};
+var c=tdCnt();add(c.oggi?(c.oggi==1?"1 cosa da fare oggi":c.oggi+" cose da fare oggi"):"Niente da fare oggi","",function(){TF="oggi";show("T")});
+if(c.scaduti)add(c.scaduti+(c.scaduti==1?" to-do scaduto":" to-do scaduti"),"hot",function(){TF="scaduti";show("T")});
+var late=(SC||[]).filter(function(x){return tdDiff(x.d)<0}).length,soon=SC?scSoon():0;
+if(late)add(late+(late==1?" scadenza superata":" scadenze superate"),"hot",function(){MF="presto";show("M")});else if(soon)add(soon+(soon==1?" scadenza entro 30 giorni":" scadenze entro 30 giorni"),"warm",function(){MF="presto";show("M")});
+var x=nextHol();if(x)add("Prossimo festivo: "+x.n+(x.g==0?" (oggi)":x.g==1?" (domani)":" tra "+x.g+" giorni"),"cool",function(){show("C")});
+P.appendChild(row)}
 if(VIEW=="H")hubInfo();
 
 // ---- account da prodotto: password dimenticata, cambio password, copia di sicurezza, eliminazione account
