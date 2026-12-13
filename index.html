@@ -155,7 +155,7 @@ td.er{color:var(--brand);text-align:center;font-size:12px}
 </div>
 <div id="vT"><div class="tdb"><input id="tdn" placeholder="Cosa devi fare? es. Chiamare Rossi domani alle 15:30" maxlength="120" autocomplete="off"><input type="date" id="tdd" title="Data"><input type="time" id="tdt" title="Ora"><select id="tdp" title="Priorita"><option value="m">Media</option><option value="a">Alta</option><option value="b">Bassa</option></select><button class="pb" id="tda" style="padding:8px 16px">Aggiungi</button></div>
 <div class="tdf" id="tdf"></div><div id="tdl"></div>
-<div class="tdx"><button class="gb" id="tdnb">Attiva notifiche</button><button class="gb" id="tdts">Prova suono</button><button class="gb" id="tdics">Calendario del telefono (.ics)</button><span id="tdst"></span></div></div>
+<div class="tdx"><button class="gb" id="tdal"></button><button class="gb" id="tdnb">Attiva notifiche</button><button class="gb" id="tdts">Prova suono</button><button class="gb" id="tdics">Calendario del telefono (.ics)</button><span id="tdst"></span></div></div>
 <div id="vC"><div class="cbar"><button class="hb" id="cpv" title="Mese precedente">&lsaquo;</button><b id="ctt"></b><button class="hb" id="cnx" title="Mese successivo">&rsaquo;</button><button class="hb" id="cto">Oggi</button><span class="sp"></span><button class="hb on" id="cmm">Mese</button><button class="hb" id="cyy">Anno</button></div><div class="cbody"><div id="cal"></div><aside id="cs"></aside></div></div>
 <div id="hub"><div class="hw"><h2>Cosa vuoi aprire?</h2><p id="hn"></p><div class="hg"><button class="hc" id="hS"><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 18h38M5 28h38M17 8v32M30 8v32" stroke="currentColor" stroke-width="2.5"/></svg><b>Fogli di calcolo</b><span>Tabelle, formule, grafici, IVA e calcoli guidati</span></button><button class="hc" id="hT"><svg viewBox="0 0 48 48"><rect x="7" y="5" width="34" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 17l4 4 7-8M14 31l4 4 7-8M30 19h6M30 33h6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><b>To-do</b><span>Cose da fare e appuntamenti con promemoria e suoneria</span></button><button class="hc" id="hC"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="33" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 19h38M15 4v9M33 4v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="29" y="26" width="8" height="8" rx="2" fill="#ff2200"/></svg><b>Calendario</b><span>Festivi nazionali in rosso, appuntamenti e giorni lavorativi</span></button></div></div></div>
 <div class="tdo" id="tdm"><div class="box"><b id="tdmt">Modifica</b>
@@ -680,7 +680,7 @@ var TE=null;
 function tdEdit(x){TE=x;$("#tdmt").textContent="Modifica";$("#tmn").value=x.n;$("#tmo").value=x.nt;$("#tmd").value=x.d;$("#tmt").value=x.t;$("#tmp").value=x.p;$("#tmr").value=x.r;$("#tmm").checked=!!x.rm;$("#tdm").style.display="flex";$("#tmn").focus()}
 $("#tmx").onclick=function(){$("#tdm").style.display="none"};
 $("#tms").onclick=function(){var n=$("#tmn").value.trim();if(!n||!TE)return;var x=TE,od=x.d,ot=x.t;x.n=n.slice(0,120);x.nt=$("#tmo").value.slice(0,500);x.d=$("#tmd").value;x.t=x.d?$("#tmt").value:"";x.p=$("#tmp").value;x.r=x.d?$("#tmr").value:"";x.rm=$("#tmm").checked?1:0;if(x.d!=od||x.t!=ot){x.f={b:0,d:0};x.sn=0}$("#tdm").style.display="none";tdSave();tdRender();if(VIEW=="C")renderCal();tdTick()};
-function tdAddNew(){var inp=$("#tdn"),txt=inp.value.trim();if(!txt)return;var p=tdParse(txt),d=$("#tdd").value||p.d,t=$("#tdt").value||p.t;TD.push(tdMk({n:p.n,d:d,t:t,p:$("#tdp").value}));inp.value="";$("#tdd").value="";$("#tdt").value="";$("#tdp").value="m";tdSave();if(TF=="fatti"||TF=="nonesg")TF="oggi";tdRender();tdTick();inp.focus()}
+function tdAddNew(){var inp=$("#tdn"),txt=inp.value.trim();if(!txt)return;var p=tdParse(txt),d=$("#tdd").value||p.d,t=$("#tdt").value||p.t;TD.push(tdMkCal({n:p.n,d:d,t:t,p:$("#tdp").value}));inp.value="";$("#tdd").value="";$("#tdt").value="";$("#tdp").value="m";tdSave();if(TF=="fatti"||TF=="nonesg")TF="oggi";tdRender();tdTick();inp.focus()}
 $("#tda").onclick=tdAddNew;["#tdn","#tdd","#tdt","#tdp"].forEach(function(q){$(q).onkeydown=function(e){if(e.key=="Enter")tdAddNew()}});
 // promemoria
 function tdSound(on){clearInterval(SNDT);SNDT=null;if(!on||!TS.snd)return;var n=0,go=function(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=="suspended")AC.resume();[[880,0],[660,.22],[880,.44]].forEach(function(a){var o=AC.createOscillator(),g=AC.createGain();o.type="square";o.frequency.value=a[0];g.gain.setValueAtTime(.0001,AC.currentTime+a[1]);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+a[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+a[1]+.18);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+a[1]);o.stop(AC.currentTime+a[1]+.2)})}catch(e){}try{navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive)&&navigator.vibrate([200,100,200])}catch(e){}if(++n>=10)clearInterval(SNDT)};go();SNDT=setInterval(go,2200)}
@@ -692,7 +692,7 @@ var cl=function(fn){return function(){tdSound(false);$("#tdq").style.display="no
 if(q.k=="b"){var ok=el("button","pb","OK");ok.onclick=cl(function(){});B.appendChild(ok)}
 else{var a=el("button","pb","Eseguito"),b=el("button","gb","Non eseguito"),c=el("button","gb","Rimanda 1 ora");a.style.background="#1a8f4a";a.onclick=cl(function(){tdSet(x,"d")});b.onclick=cl(function(){tdSet(x,"x")});c.onclick=cl(function(){x.sn=Date.now()+36e5;tdSave()});B.appendChild(a);B.appendChild(b);B.appendChild(c)}
 $("#tdq").style.display="flex";tdSound(true);tdNotif(q.k=="b"?"Domani: "+x.n:"Hai eseguito: "+x.n+"?",tdRel(x),x.id+q.k)}
-function tdTick(){var now=Date.now(),ch=false;TD.forEach(function(x){if(x.s!="t"||!x.rm||!x.d)return;var p=x.d.split("-").map(Number),dayS=new Date(p[0],p[1]-1,p[2]).getTime();
+function tdTick(){if(!alOn())return;var now=Date.now(),ch=false;TD.forEach(function(x){if(x.s!="t"||!x.rm||!x.d)return;var p=x.d.split("-").map(Number),dayS=new Date(p[0],p[1]-1,p[2]).getTime();
 if(!x.f.b){var tb=new Date(p[0],p[1]-1,p[2]-1,TS.hb,0).getTime();if(now>=tb){x.f.b=1;ch=true;if(now<dayS)tdQueue("b",x)}}
 var hh=x.t?+x.t.slice(0,2):TS.hd,mm=x.t?+x.t.slice(3):0,td=new Date(p[0],p[1]-1,p[2],hh,mm).getTime();
 if(!x.f.d){if(now>=td){x.f.d=1;x.sn=0;ch=true;tdQueue("d",x)}}else if(x.sn&&x.sn<=now){x.sn=0;ch=true;tdQueue("d",x)}});if(ch){tdSave();tdRender()}}
@@ -795,7 +795,7 @@ SY.remote=m;if(!SY.dirty&&(lts()>0||!hasData())){syPull(m)}else{$("#syt").textCo
 async function syCheck(){if(!SY.on||SY.busy)return;try{var r=await SB.from("fogli_state").select("ts,dev").eq("user_id",SY.uid).maybeSingle();if(r.error)throw r.error;syOnMeta(r.data)}catch(e){var cd=e&&(e.code||e.status)?" ("+(e.code||e.status)+")":"";if(!SY.dirty)syMsg((e&&e.code=="42501")?"Permesso negato sul server"+cd:"Non riesco a contattare il server"+cd)}}
 $("#syl").onclick=function(){if(SY.remote)syPull(SY.remote)};
 $("#syk").onclick=function(){$("#syb").style.display="none";sts(SY.remote?SY.remote.ts:Date.now());schedPush()};
-function syStart(sess){SY.uid=sess.user.id;SY.email=sess.user.email||"";SY.on=true;SY.first=false;syMsg("Collegamento all'account...");syCheck();clearInterval(SY.poll);SY.poll=setInterval(syCheck,30000);$("#bAcc").textContent=SY.email.split("@")[0].slice(0,12)||"Account"}
+function syStart(sess){SY.uid=sess.user.id;if(!alOn())pushDisable();SY.email=sess.user.email||"";SY.on=true;SY.first=false;syMsg("Collegamento all'account...");syCheck();clearInterval(SY.poll);SY.poll=setInterval(syCheck,30000);$("#bAcc").textContent=SY.email.split("@")[0].slice(0,12)||"Account"}
 function syStop(){SY.on=false;clearInterval(SY.poll);SY.uid=null;syMsg("Salvato sul dispositivo");$("#bAcc").textContent="Accedi"}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)syCheck()});window.addEventListener("online",function(){if(SY.dirty)schedPush();else syCheck()});
 // ---- account (finestra)
@@ -816,7 +816,7 @@ $("#bAcc").onclick=acOpen;
 // ---- notifiche push
 function b64u(s){var p="=".repeat((4-s.length%4)%4),b=(s+p).replace(/-/g,"+").replace(/_/g,"/"),r=atob(b),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
 async function pushEnable(){var m=function(t,bad){if($("#acm").style.display=="flex")acMsg(t,bad);$("#tdst").textContent=t};
-try{if(!SB||!SY.on){m("Prima accedi all'account.",1);acOpen();return}
+try{if(!SB||!SY.on){m("Prima accedi all'account.",1);acOpen();return}if(!alOn()){m("Gli avvisi sono disattivati su questo dispositivo: attivali dal pulsante Avvisi nel To-do.",1);return}
 if(!("serviceWorker"in navigator)||!("PushManager"in window)||!window.Notification){m("Su iPhone: apri il menu Condividi di Safari, scegli Aggiungi alla schermata Home, poi apri PLAKA da li e riprova.",1);return}
 if(!CFG.vapid){m("Notifiche non configurate sul server.",1);return}
 var p=await Notification.requestPermission();if(p!="granted"){m("Permesso negato: abilita le notifiche per PLAKA nelle Impostazioni dell'iPhone.",1);return}
@@ -844,6 +844,17 @@ try{var sv=localStorage.getItem("plaka-fogli2");if(sv)D=JSON.parse(sv)}catch(e){
 refresh();
 show("H");tdTick();urlAct();
 $("#sp").style.display="flex";
+// ---- avvisi solo sul telefono + to-do sempre nel calendario
+function tdIsPhone(){var u=navigator.userAgent||"";return/iPhone|iPod|iPad|Android/i.test(u)||(/Macintosh/i.test(u)&&navigator.maxTouchPoints>1)}
+var ALV=null;try{ALV=localStorage.getItem("plaka-al")}catch(e){}
+function alOn(){return ALV==null?tdIsPhone():ALV=="1"}
+function alUi(){var b=$("#tdal");if(b)b.textContent="Avvisi su questo dispositivo: "+(alOn()?"SI":"NO");if(typeof tdStatus=="function")tdStatus()}
+async function pushDisable(){try{if(!("serviceWorker"in navigator))return;var reg=await navigator.serviceWorker.getRegistration(),sub=reg&&reg.pushManager?await reg.pushManager.getSubscription():null;if(sub){var ep=sub.endpoint;try{await sub.unsubscribe()}catch(e){}if(SB&&SY.on)await SB.from("push_subs").delete().eq("endpoint",ep)}}catch(e){}}
+function alSet(v){ALV=v?"1":"0";try{localStorage.setItem("plaka-al",ALV)}catch(e){}if(!v){try{tdSound(false);$("#tdq").style.display="none";TDA=null;TDQ=[]}catch(e){}pushDisable()}alUi()}
+$("#tdal").onclick=function(){alSet(!alOn())};alUi();
+// un to-do senza data va nel calendario di oggi, senza avvisi
+function tdMkCal(o){if(!o.d){o.d=tdToday();o.t="";o.rm=0}return tdMk(o)}
+
 // ---- assistente AI online (Gemini tramite Supabase) - solo nella versione installabile
 if(!window.claude){
 if(CFG.url&&CFG.anon&&window.supabase){
@@ -882,7 +893,7 @@ if(o.gr.length){var b=document.createElement("div");b.textContent="Grafici propo
 if(o.att.length){var c=document.createElement("div");c.textContent="Da aggiungere: "+o.att.map(function(z){return(z.ev?"evento":"to-do")+" \""+z.n+"\""+(z.d?" il "+z.d+(z.t?" "+z.t:""):"")}).join("; ");pv.appendChild(c)}
 var bt=document.createElement("div");bt.className="bt";var ok=document.createElement("button"),no=document.createElement("button");ok.className="pb";ok.textContent="Applica";no.className="gb";no.textContent="Ignora";bt.appendChild(ok);bt.appendChild(no);pv.appendChild(bt);box.appendChild(pv);
 ok.onclick=function(){if(o.mod.length||o.gr.length){snap();o.mod.forEach(function(m){var k=id(m.r,m.c);D[k]=D[k]||{};if(m.v==="")delete D[k].v;else D[k].v=m.v});o.gr.forEach(function(g){CH.push({t:g.t,r:g.r})});if(o.gr.length)$("#cp").classList.add("on");refresh();save();saveX()}
-var nt=0,ne=0;o.att.forEach(function(z){if(z.ev){EV.push({id:Math.random().toString(36).slice(2,10),d:z.d,t:z.t,n:z.n,c:"b"});ne++}else{TD.push(tdMk({n:z.n,d:z.d,t:z.t,p:"m"}));nt++}});if(nt){tdSave();if(VIEW=="T")tdRender()}if(ne){saveEV();if(VIEW=="C")renderCal()}
+var nt=0,ne=0;o.att.forEach(function(z){if(z.ev){EV.push({id:Math.random().toString(36).slice(2,10),d:z.d,t:z.t,n:z.n,c:"b"});ne++}else{TD.push(tdMkCal({n:z.n,d:z.d,t:z.t,p:"m"}));nt++}});if(nt){tdSave();if(VIEW=="T")tdRender()}if(ne){saveEV();if(VIEW=="C")renderCal()}
 bt.remove();var d=document.createElement("div");d.textContent="Fatto."+(nt?" To-do aggiunti: "+nt+".":"")+(ne?" Eventi aggiunti: "+ne+".":"")+(o.mod.length||o.gr.length?" Puoi annullare le modifiche al foglio con Ctrl+Z.":"");pv.appendChild(d)};
 no.onclick=function(){bt.remove();var d=document.createElement("div");d.textContent="Ignorato.";pv.appendChild(d)}}
 async function aiSend(q){q=(q||"").trim();if(!q||AIC)return;aiAdd("mu",q);$("#aq").value="";var box=aiAdd("ma","Sto pensando...");
