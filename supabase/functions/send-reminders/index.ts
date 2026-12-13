@@ -48,7 +48,7 @@ function buildReminders(state, tz, hb, hd) {
 }
 
 // ---- scadenze dei mezzi: avviso 30 giorni prima, 7 giorni prima e il giorno stesso
-const SCK = { as: "Assicurazione", rv: "Revisione", bo: "Bollo", ta: "Tachigrafo", tg: "Tagliando", pa: "Patente", cq: "CQC", ad: "ADR", al: "Altro" };
+const SCK = { as: "Assicurazione", rv: "Revisione", bo: "Bollo", tx: "Tasse e F24", ce: "Certificazione", co: "Contratto", ta: "Tachigrafo", tg: "Tagliando", pa: "Patente", cq: "CQC", ad: "ADR", al: "Altro" };
 function scadList(state) {
   const m = state && state.m && typeof state.m === "object" ? state.m : {};
   const tg = new Map((Array.isArray(m.v) ? m.v : []).filter((v) => v && v.id).map((v) => [v.id, String(v.tg || "")]));
@@ -183,6 +183,58 @@ async function handleCalFeed(tok) {
   return new Response(icsBuild(row ? row.data : {}), { headers: { "Content-Type": "text/calendar; charset=utf-8", "Cache-Control": "no-cache" } });
 }
 
+// ---- preventivi online: il cliente apre il link, vede il preventivo e accetta o rifiuta
+function randTok() { const a = new Uint8Array(18); crypto.getRandomValues(a); return b64u(a.buffer); }
+function svc() { const url = Deno.env.get("SUPABASE_URL"), key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"); return url && key ? createClient(url, key, { auth: { persistSession: false } }) : null; }
+function cleanQuote(q) {
+  const s = (v, n) => (typeof v === "string" ? v.slice(0, n) : "");
+  const num = (v) => (typeof v === "number" && isFinite(v) ? v : 0);
+  const az = q && q.az && typeof q.az === "object" ? q.az : {};
+  const logo = typeof az.logo === "string" && /^data:image\/(png|jpeg|webp);base64,/.test(az.logo) && az.logo.length < 200000 ? az.logo : "";
+  return {
+    num: s(q.num, 30), ti: s(q.ti, 160), d: s(q.d, 10), val: Math.max(0, Math.min(365, num(q.val))), no: s(q.no, 3000),
+    cn: s(q.cn, 120), sct: Math.max(0, Math.min(100, num(q.sct))),
+    az: { n: s(az.n, 120), pi: s(az.pi, 40), ind: s(az.ind, 200), tel: s(az.tel, 40), em: s(az.em, 120), logo },
+    r: (Array.isArray(q.r) ? q.r : []).slice(0, 200).map((x) => ({ n: s(x && x.n, 300), u: s(x && x.u, 12), q: num(x && x.q), p: num(x && x.p), iv: num(x && x.iv), sc: Math.max(0, Math.min(100, num(x && x.sc))) })),
+  };
+}
+async function pushToUser(db, uid, title, body, url) {
+  const pub = Deno.env.get("VAPID_PUBLIC"), prv = Deno.env.get("VAPID_PRIVATE");
+  if (!pub || !prv) return 0;
+  let subj = (Deno.env.get("VAPID_SUBJECT") || "").trim();
+  if (!/^(mailto:|https?:\/\/)/.test(subj)) subj = "mailto:" + (subj || "admin@example.com");
+  webpush.setVapidDetails(subj, pub.trim(), prv.trim());
+  const { data: subs } = await db.from("push_subs").select("*").eq("user_id", uid);
+  let n = 0;
+  for (const s of subs || []) {
+    try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title, body, tag: "q" + Date.now(), url }), { TTL: 86400, urgency: "high" }); n++; }
+    catch (e) { if (e && (e.statusCode === 404 || e.statusCode === 410)) await db.from("push_subs").delete().eq("endpoint", s.endpoint); }
+  }
+  return n;
+}
+async function handleQuotePublic(req, tok) {
+  const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "no-store" } });
+  if (!/^[A-Za-z0-9_-]{20,40}$/.test(tok || "")) return j({ error: "not_found" }, 404);
+  const db = svc(); if (!db) return j({ error: "config" }, 500);
+  const { data: row, error } = await db.from("quotes_pub").select("data,status,acc_name,answered_at,user_id,qid").eq("token", tok).maybeSingle();
+  if (error) { console.error("PREV get: " + error.message); return j({ error: "db" }, 500); }
+  if (!row) return j({ error: "not_found" }, 404);
+  if (req.method === "GET") return j({ q: row.data, status: row.status, acc_name: row.acc_name, answered_at: row.answered_at });
+  let body; try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
+  const ok = body && body.answer === "a" ? "a" : body && body.answer === "r" ? "r" : "";
+  const name = String((body && body.name) || "").trim().slice(0, 120), note = String((body && body.note) || "").trim().slice(0, 1000);
+  if (!ok) return j({ error: "bad" }, 400);
+  if (ok === "a" && name.length < 2) return j({ error: "name" }, 400);
+  if (row.status !== "i") return j({ status: row.status, acc_name: row.acc_name, answered_at: row.answered_at, already: true });
+  const now = new Date().toISOString();
+  const { error: ue } = await db.from("quotes_pub").update({ status: ok, acc_name: name, acc_note: note, answered_at: now, updated_at: now }).eq("token", tok).eq("status", "i");
+  if (ue) { console.error("PREV answer: " + ue.message); return j({ error: "db" }, 500); }
+  const q = row.data || {};
+  const who = name || "Il cliente";
+  await pushToUser(db, row.user_id, ok === "a" ? "Preventivo accettato!" : "Preventivo rifiutato", who + (ok === "a" ? " ha accettato " : " ha rifiutato ") + "il preventivo " + (q.num || "") + (q.ti ? " - " + q.ti : "") + (note ? ". Nota: " + note.slice(0, 80) : ""), "./?v=p");
+  return j({ status: ok, acc_name: name, answered_at: now });
+}
+
 async function handleAi(req) {
   const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json" } });
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
@@ -196,13 +248,30 @@ async function handleAi(req) {
   try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
   if (body && body.deleteAccount) {
     const uid = u.user.id;
-    for (const tb of ["push_subs", "reminders_sent", "fogli_state"]) {
+    for (const tb of ["push_subs", "reminders_sent", "quotes_pub", "fogli_state"]) {
       const { error: te } = await db.from(tb).delete().eq("user_id", uid);
       if (te) { console.error("ELIMINA " + tb + ": " + te.message); return j({ error: "db" }, 500); }
     }
     const { error: de } = await db.auth.admin.deleteUser(uid);
     if (de) { console.error("ELIMINA utente: " + de.message); return j({ error: "auth" }, 500); }
     return j({ deleted: true });
+  }
+  if (body && body.publishQuote) {
+    const pq = body.publishQuote, qid = String((pq && pq.qid) || "").slice(0, 30);
+    if (!/^[A-Za-z0-9_-]{4,30}$/.test(qid)) return j({ error: "bad" }, 400);
+    const data = cleanQuote((pq && pq.data) || {});
+    const { data: ex } = await db.from("quotes_pub").select("token,status").eq("user_id", u.user.id).eq("qid", qid).maybeSingle();
+    const now = new Date().toISOString();
+    if (ex) {
+      if (ex.status === "a") return j({ token: ex.token, status: "a", locked: true });
+      const { error: ue } = await db.from("quotes_pub").update({ data, status: "i", acc_name: null, acc_note: null, answered_at: null, updated_at: now }).eq("token", ex.token);
+      if (ue) { console.error("PREV pub: " + ue.message); return j({ error: "db" }, 500); }
+      return j({ token: ex.token, status: "i" });
+    }
+    const token = randTok();
+    const { error: ie } = await db.from("quotes_pub").insert({ token, user_id: u.user.id, qid, data, status: "i", created_at: now, updated_at: now });
+    if (ie) { console.error("PREV pub: " + ie.message); return j({ error: "db" }, 500); }
+    return j({ token, status: "i" });
   }
   if (body && body.cal) {
     const feed = url.replace(/^https?:\/\//, "") + "/functions/v1/smooth-responder?cal=" + u.user.id + "." + (await calSig(u.user.id));
@@ -239,7 +308,9 @@ async function handleAi(req) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   try {
-    if (req.method === "GET") { const c = new URL(req.url).searchParams.get("cal"); if (c) return await handleCalFeed(c); return new Response("ok"); }
+    const qs = new URL(req.url).searchParams;
+    if (qs.get("pq")) return await handleQuotePublic(req, qs.get("pq"));
+    if (req.method === "GET") { const c = qs.get("cal"); if (c) return await handleCalFeed(c); return new Response("ok"); }
     if (req.headers.get("x-cron-secret")) return await handle(req);
     return await handleAi(req);
   } catch (e) {
