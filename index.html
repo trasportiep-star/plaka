@@ -203,6 +203,8 @@ td.er{color:var(--brand);text-align:center;font-size:12px}
 @media (max-width:760px){.htst{bottom:84px}}
 .hdr .ov{color:var(--fire);font-weight:700}
 .htst{pointer-events:none;opacity:0;transition:transform .25s,opacity .25s}.htst.on{pointer-events:auto;opacity:1}
+.tdf button.on{color:var(--brandink)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hcp.hot{background:#ff5a4a1f;border-color:#ff7a6a66;color:#FF9C90}:root:not([data-theme="light"]) .hcp.warm{color:#F5C46A}}
 .tdo input[type=email],.tdo input[type=password]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}
 /* ===== Giornex: palette serena e vivace ===== */
 :root{--bg:#F3F8F7;--panel:#FFFFFF;--ink:#15302E;--mut:#5C7270;--line:#DCE7E5;--hd:#EAF3F1;--brand:#0B8378;--brandink:#FFFFFF;--gold:#F6B73C;--bar:#0B8378;--barink:#fff;--grad:linear-gradient(120deg,#0FA697 0%,#1D8FD1 62%,#2563EB 100%);--sh:0 1px 2px #0f2f2c0f,0 6px 22px #0f2f2c14}
@@ -258,7 +260,7 @@ body{padding-bottom:64px}#bHome{display:none!important}.tdx{padding-bottom:10px}
 <div id="tbar">
 <button data-a="undo" title="Annulla (Ctrl+Z)">↶</button><button data-a="redo" title="Ripeti (Ctrl+Y)">↷</button><span class="sep"></span>
 <button data-a="b" title="Grassetto (Ctrl+B)"><b>G</b></button><button data-a="i" title="Corsivo (Ctrl+I)"><i>C</i></button><span class="sep"></span>
-<label title="Colore testo"><span style="border-bottom:3px solid var(--brand)">A</span><input type="color" id="cT" value="#c8102e"></label>
+<label title="Colore testo"><span style="border-bottom:3px solid var(--brand)">A</span><input type="color" id="cT" value="#0B8378"></label>
 <label title="Colore sfondo"><span style="background:var(--gold);padding:0 5px;border-radius:3px">▇</span><input type="color" id="cB" value="#f2b134"></label>
 <button data-a="clr" title="Togli formattazione">Ⓧ</button><span class="sep"></span>
 <button data-a="l" title="Sinistra">⇤</button><button data-a="c" title="Centro">↔</button><button data-a="r" title="Destra">⇥</button><span class="sep"></span>
@@ -576,7 +578,7 @@ function fromCSV(tx){var first=tx.split("\n")[0],dl=first.indexOf("\t")>-1?"\t":
 for(var i=0;i<tx.length;i++){var ch=tx[i];if(q){if(ch=='"'){if(tx[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}else if(ch=='"')q=true;else if(ch==dl){row.push(f);f=""}else if(ch=="\n"){row.push(f);rows.push(row);row=[];f=""}else if(ch!="\r")f+=ch}
 if(f!==""||row.length){row.push(f);rows.push(row)}return rows}
 // ---- grafici e immagini
-var CH=[],IM=[],PAL=["#c8102e","#f2b134","#17a08f","#3b6fd4","#8a4fd6","#e07b39","#4fb26a","#8a8f98"];
+var CH=[],IM=[],PAL=["#0E9384","#F6A93B","#2F6FE4","#EE5A3C","#7357D9","#16A36A","#E2489A","#8A9A98"];
 try{CH=JSON.parse(localStorage.getItem("plaka-fogli2-ch")||"[]");IM=JSON.parse(localStorage.getItem("plaka-fogli2-im")||"[]")}catch(e){}
 function saveX(){schedPush();try{localStorage.setItem("plaka-fogli2-ch",JSON.stringify(CH));localStorage.setItem("plaka-fogli2-im",JSON.stringify(IM))}catch(e){$("#st").textContent="Spazio pieno: immagine non salvata"}}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -873,7 +875,7 @@ $("#tixd").onclick=function(){var r=icsBuild({td:$("#tix1").checked,ev:$("#tix2"
 document.addEventListener("keydown",function(e){if(e.key=="Escape"){$("#tdm").style.display="none";$("#tdi").style.display="none"}});
 function tdOn(k){return TD.filter(function(x){return x.d==k})}
 // ---- hub e calendario
-var ECOL={r:"#c8102e",b:"#1f6feb",g:"#1a8f4a",o:"#d97706",p:"#7c3aed"},ECN={r:"Rosso",b:"Blu",g:"Verde",o:"Arancio",p:"Viola"};
+var ECOL={r:"#E5484D",b:"#1f6feb",g:"#1a8f4a",o:"#d97706",p:"#7c3aed"},ECN={r:"Rosso",b:"Blu",g:"Verde",o:"Arancio",p:"Viola"};
 var VIEW="H",EV=[],CALS={y:new Date().getFullYear(),m:new Date().getMonth(),sel:null,mode:"M"};
 try{var ev0=JSON.parse(localStorage.getItem("plaka-cal")||"[]");if(Array.isArray(ev0))EV=evClean(ev0)}catch(e){}
 function evClean(a){return a.filter(function(x){return x&&typeof x.n=="string"&&typeof x.d=="string"&&/^\d{4}-\d\d-\d\d$/.test(x.d)}).slice(0,3000).map(function(x){return{id:String(x.id||Math.random().toString(36).slice(2)).slice(0,20),d:x.d,t:/^\d\d:\d\d$/.test(x.t||"")?x.t:"",n:x.n.slice(0,80),c:ECOL[x.c]?x.c:"b"}})}
