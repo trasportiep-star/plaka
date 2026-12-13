@@ -98,10 +98,69 @@ const CORS = {
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+// ---- calendario sottoscritto (webcal): token firmato, niente tabelle in piu
+function b64u(buf) { let s = ""; for (const x of new Uint8Array(buf)) s += String.fromCharCode(x); return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+async function calSig(uid) {
+  const secret = Deno.env.get("CRON_SECRET") || "";
+  const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return b64u(await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("cal:" + uid))).slice(0, 32);
+}
+function icsEsc(t) { return String(t || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
+function icsFold(l) { const o = []; while (l.length > 73) { o.push(l.slice(0, 73)); l = " " + l.slice(73); } o.push(l); return o.join("\r\n"); }
+function icsDate(k) { return k.replace(/-/g, ""); }
+function icsBuild(state) {
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PLAKA//Calendario//IT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:PLAKA", "X-WR-TIMEZONE:Europe/Rome", "REFRESH-INTERVAL;VALUE=DURATION:PT15M", "X-PUBLISHED-TTL:PT15M"];
+  const now = new Date(), stamp = now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const from = new Date(now.getTime() - 60 * 864e5).toISOString().slice(0, 10);
+  const add = (id, k, t, mins, title, desc, alarms) => {
+    if (!/^\d{4}-\d\d-\d\d$/.test(k || "") || k < from) return;
+    L.push("BEGIN:VEVENT", "UID:" + id + "@plaka", "DTSTAMP:" + stamp);
+    if (/^\d\d:\d\d$/.test(t || "")) {
+      const [y, m, d] = k.split("-").map(Number), h = +t.slice(0, 2), mi = +t.slice(3);
+      const st = new Date(Date.UTC(y, m - 1, d, h, mi)), en = new Date(st.getTime() + mins * 60000);
+      const f = (x) => x.toISOString().replace(/[-:]/g, "").slice(0, 15);
+      L.push("DTSTART;TZID=Europe/Rome:" + f(st), "DTEND;TZID=Europe/Rome:" + f(en));
+    } else {
+      const [y, m, d] = k.split("-").map(Number), nx = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+      L.push("DTSTART;VALUE=DATE:" + icsDate(k), "DTEND;VALUE=DATE:" + icsDate(nx));
+    }
+    L.push(icsFold("SUMMARY:" + icsEsc(title)));
+    if (desc) L.push(icsFold("DESCRIPTION:" + icsEsc(desc)));
+    for (const a of alarms || []) L.push("BEGIN:VALARM", "ACTION:DISPLAY", icsFold("DESCRIPTION:" + icsEsc(a[1])), "TRIGGER:" + a[0], "END:VALARM");
+    L.push("END:VEVENT");
+  };
+  for (const x of (Array.isArray(state?.t) ? state.t : [])) {
+    if (!x || !x.n) continue;
+    const mark = x.s === "d" ? "\u2713 " : x.s === "x" ? "\u2717 " : "\u2610 ";
+    const timed = /^\d\d:\d\d$/.test(x.t || "");
+    const al = x.s === "t" && x.rm ? (timed ? [["-P1D", "Domani: " + x.n], ["PT0S", "Hai eseguito: " + x.n + "?"]] : [["-PT15H", "Domani: " + x.n], ["PT8H", "Hai eseguito: " + x.n + "?"]]) : [];
+    add("t" + x.id, x.d, x.t, 30, mark + x.n, (x.nt || "") + (x.nt ? "\n" : "") + "To-do PLAKA", al);
+  }
+  for (const x of (Array.isArray(state?.e) ? state.e : [])) {
+    if (!x || !x.n) continue;
+    const timed = /^\d\d:\d\d$/.test(x.t || "");
+    add("e" + x.id, x.d, x.t, 60, x.n, "Calendario PLAKA", timed ? [["-P1D", "Domani: " + x.n], ["-PT15M", "Tra 15 minuti: " + x.n]] : [["-PT15H", "Domani: " + x.n], ["PT8H", "Oggi: " + x.n]]);
+  }
+  L.push("END:VCALENDAR");
+  return L.join("\r\n") + "\r\n";
+}
+async function handleCalFeed(tok) {
+  const url = Deno.env.get("SUPABASE_URL"), key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  const i = tok.lastIndexOf(".");
+  const uid = i > 0 ? tok.slice(0, i) : "", sig = i > 0 ? tok.slice(i + 1) : "";
+  if (!/^[0-9a-f-]{36}$/.test(uid) || !url || !key) return new Response("not found", { status: 404 });
+  const good = await calSig(uid);
+  let diff = good.length ^ sig.length;
+  for (let k = 0; k < good.length; k++) diff |= good.charCodeAt(k) ^ (sig.charCodeAt(k) || 0);
+  if (diff) return new Response("not found", { status: 404 });
+  const db = createClient(url, key, { auth: { persistSession: false } });
+  const { data: row, error } = await db.from("fogli_state").select("data").eq("user_id", uid).maybeSingle();
+  if (error) { console.error("CAL errore DB: " + error.message); return new Response("errore", { status: 500 }); }
+  return new Response(icsBuild(row ? row.data : {}), { headers: { "Content-Type": "text/calendar; charset=utf-8", "Cache-Control": "no-cache" } });
+}
+
 async function handleAi(req) {
   const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json" } });
-  const gk = (Deno.env.get("GEMINI_API_KEY") || "").trim();
-  if (!gk) return j({ error: "not_configured" }, 503);
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
   const url = Deno.env.get("SUPABASE_URL");
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
@@ -111,6 +170,12 @@ async function handleAi(req) {
   if (ue || !u || !u.user) return j({ error: "login" }, 401);
   let body;
   try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
+  if (body && body.cal) {
+    const feed = url.replace(/^https?:\/\//, "") + "/functions/v1/smooth-responder?cal=" + u.user.id + "." + (await calSig(u.user.id));
+    return j({ webcal: "webcal://" + feed, https: "https://" + feed });
+  }
+  const gk = (Deno.env.get("GEMINI_API_KEY") || "").trim();
+  if (!gk) return j({ error: "not_configured" }, 503);
   const prompt = String((body && body.ai && body.ai.prompt) || "");
   if (!prompt) return j({ error: "bad" }, 400);
   if (prompt.length > 150000) return j({ error: "too_large" }, 413);
@@ -140,6 +205,7 @@ async function handleAi(req) {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   try {
+    if (req.method === "GET") { const c = new URL(req.url).searchParams.get("cal"); if (c) return await handleCalFeed(c); return new Response("ok"); }
     if (req.headers.get("x-cron-secret")) return await handle(req);
     return await handleAi(req);
   } catch (e) {
