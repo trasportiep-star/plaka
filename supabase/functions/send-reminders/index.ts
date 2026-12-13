@@ -92,11 +92,58 @@ async function handle(req) {
   return new Response(JSON.stringify({ sent, skipped, removed }), { headers: { "Content-Type": "application/json" } });
 }
 
+const CORS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "authorization, content-type, apikey, x-client-info",
+  "Access-Control-Allow-Methods": "POST, OPTIONS",
+};
+
+async function handleAi(req) {
+  const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json" } });
+  const gk = (Deno.env.get("GEMINI_API_KEY") || "").trim();
+  if (!gk) return j({ error: "not_configured" }, 503);
+  const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const url = Deno.env.get("SUPABASE_URL");
+  const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (!token || !url || !key) return j({ error: "login" }, 401);
+  const db = createClient(url, key, { auth: { persistSession: false } });
+  const { data: u, error: ue } = await db.auth.getUser(token);
+  if (ue || !u || !u.user) return j({ error: "login" }, 401);
+  let body;
+  try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
+  const prompt = String((body && body.ai && body.ai.prompt) || "");
+  if (!prompt) return j({ error: "bad" }, 400);
+  if (prompt.length > 150000) return j({ error: "too_large" }, 413);
+  const first = (Deno.env.get("GEMINI_MODEL") || "").trim();
+  const models = [...new Set([first, "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"].filter(Boolean))];
+  for (const m of models) {
+    const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": gk },
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { temperature: 0.3, maxOutputTokens: 8192, responseMimeType: "application/json" },
+      }),
+    });
+    if (r.status === 429) return j({ error: "rate_limited" }, 429);
+    if (r.status === 404 || r.status === 400) { console.error("AI modello " + m + " -> " + r.status + " " + (await r.text()).slice(0, 300)); continue; }
+    if (!r.ok) { console.error("AI errore " + r.status + " " + (await r.text()).slice(0, 300)); return j({ error: "upstream" }, 502); }
+    const o = await r.json();
+    const cand = o && o.candidates && o.candidates[0];
+    const text = ((cand && cand.content && cand.content.parts) || []).map((p) => p.text || "").join("");
+    if (!text) { console.error("AI risposta vuota: " + JSON.stringify(o).slice(0, 300)); return j({ error: "empty" }, 502); }
+    return j({ text, truncated: !!(cand && cand.finishReason === "MAX_TOKENS") });
+  }
+  return j({ error: "upstream" }, 502);
+}
+
 Deno.serve(async (req) => {
+  if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
   try {
-    return await handle(req);
+    if (req.headers.get("x-cron-secret")) return await handle(req);
+    return await handleAi(req);
   } catch (e) {
     console.error("ERRORE send-reminders: " + (e && e.message ? e.message : String(e)));
-    return new Response("errore: " + (e && e.message ? e.message : String(e)), { status: 500 });
+    return new Response("errore: " + (e && e.message ? e.message : String(e)), { status: 500, headers: CORS });
   }
 });
