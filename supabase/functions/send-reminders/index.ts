@@ -43,6 +43,29 @@ function buildReminders(state, tz, hb, hd) {
     if (/^\d\d:\d\d$/.test(x.t || "")) out.push({ id: "e" + x.id, kind: "0", at: zonedToUtc(y, m, d, +x.t.slice(0, 2), +x.t.slice(3), tz) - 15 * 60000, title: "Tra 15 minuti: " + x.n, body: "Alle " + x.t, url: "./?v=c" });
     else out.push({ id: "e" + x.id, kind: "0", at: zonedToUtc(y, m, d, hd, 0, tz), title: "Oggi: " + x.n, body: "Appuntamento di oggi", url: "./?v=c" });
   }
+  for (const r of scadReminders(state, tz, hb)) out.push(r);
+  return out;
+}
+
+// ---- scadenze dei mezzi: avviso 30 giorni prima, 7 giorni prima e il giorno stesso
+const SCK = { as: "Assicurazione", rv: "Revisione", bo: "Bollo", ta: "Tachigrafo", tg: "Tagliando", pa: "Patente", cq: "CQC", ad: "ADR", al: "Altro" };
+function scadList(state) {
+  const m = state && state.m && typeof state.m === "object" ? state.m : {};
+  const tg = new Map((Array.isArray(m.v) ? m.v : []).filter((v) => v && v.id).map((v) => [v.id, String(v.tg || "")]));
+  return (Array.isArray(m.s) ? m.s : []).filter((x) => x && x.id && /^\d{4}-\d\d-\d\d$/.test(x.d || "")).map((x) => {
+    const base = x.k === "al" || !SCK[x.k] ? (x.n || "Scadenza") : SCK[x.k] + (x.n ? " - " + x.n : "");
+    return { id: String(x.id), d: x.d, name: base + (tg.get(x.mz) ? " - " + tg.get(x.mz) : ""), nt: String(x.nt || "") };
+  });
+}
+function scadReminders(state, tz, hb) {
+  const out = [];
+  for (const x of scadList(state)) {
+    const it = x.d.split("-").reverse().join("/");
+    for (const [kind, days, title] of [["m30", 30, "Tra 30 giorni scade: "], ["m7", 7, "Tra 7 giorni scade: "], ["m0", 0, "Scade oggi: "]]) {
+      const [y, mo, d] = parseKey(addDays(x.d, -days));
+      out.push({ id: "s" + x.id, kind, at: zonedToUtc(y, mo, d, hb, 0, tz), title: title + x.name, body: "Scadenza del " + it + ". Apri PLAKA per segnarla come rinnovata.", url: "./?v=m", win: 12 * 3600 * 1000 });
+    }
+  }
   return out;
 }
 
@@ -70,7 +93,7 @@ async function handle(req) {
     const { data: row } = await db.from("fogli_state").select("data").eq("user_id", uid).maybeSingle();
     if (!row) continue;
     const tz = list[0].tz || "Europe/Rome", hb = list[0].hb ?? 9, hd = list[0].hd ?? 8;
-    const due = buildReminders(row.data, tz, hb, hd).filter((r) => now >= r.at && now < r.at + WINDOW_MS);
+    const due = buildReminders(row.data, tz, hb, hd).filter((r) => now >= r.at && now < r.at + (r.win || WINDOW_MS));
     for (const r of due) {
       const { data: ex } = await db.from("reminders_sent").select("item_id").eq("user_id", uid).eq("item_id", r.id).eq("kind", r.kind).eq("at", r.at).maybeSingle();
       if (ex) { skipped++; continue; }
@@ -141,6 +164,7 @@ function icsBuild(state) {
     const timed = /^\d\d:\d\d$/.test(x.t || "");
     add("e" + x.id, x.d, x.t, 60, x.n, "Calendario PLAKA", timed ? [["-P1D", "Domani: " + x.n], ["-PT15M", "Tra 15 minuti: " + x.n]] : [["-PT15H", "Domani: " + x.n], ["PT8H", "Oggi: " + x.n]]);
   }
+  for (const x of scadList(state)) add("s" + x.id, x.d, "", 0, "\u26a0 Scadenza: " + x.name, (x.nt ? x.nt + "\n" : "") + "Mezzi e scadenze PLAKA", [["-P29DT15H", "Tra 30 giorni scade: " + x.name], ["-P6DT15H", "Tra 7 giorni scade: " + x.name], ["PT9H", "Scade oggi: " + x.name]]);
   L.push("END:VCALENDAR");
   return L.join("\r\n") + "\r\n";
 }
