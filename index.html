@@ -183,6 +183,10 @@ td.er{color:var(--brand);text-align:center;font-size:12px}
 #hub{align-items:flex-start}.hw{margin:auto}
 @media (max-width:760px){#hub{padding:14px}.hw h2{font-size:30px!important}.hw p{margin-bottom:14px}.hg{grid-template-columns:1fr;gap:10px}.hc{display:grid;grid-template-columns:46px 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:2px;text-align:left;padding:14px 16px;align-items:center}.hc svg{grid-row:1/3;width:46px;height:46px}.hc b{font-size:18px}.hc span{font-size:13px;line-height:1.35}}
 #vT .tdx:not(.open)>*:not(#tdset){display:none}#vT .tdx.open #tdset{background:var(--bg)}#vT .tdx #tdst{flex:1 1 100%;font-size:12.5px;color:var(--mut)}
+.cd .hn{overflow-wrap:normal;word-break:normal;-webkit-hyphens:auto;hyphens:auto}
+@media (max-width:760px){.cd .hn{font-size:8.5px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cd{padding:3px 3px}}
+.tdo .box>b{font-size:20px;line-height:1.2}
+#tls,#chs,#fm{field-sizing:content;max-width:9.6em;text-overflow:ellipsis}
 .tdo input[type=email],.tdo input[type=password]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -277,9 +281,9 @@ td.er{color:var(--brand);text-align:center;font-size:12px}
 <div id="md"><div class="box"><b id="mt"></b><textarea id="ta" spellcheck="false"></textarea><div class="row"><button class="gb" id="mf" style="display:none">Scegli file...</button><button class="gb" id="mx">Chiudi</button><button class="pb" id="mo"></button></div></div></div>
 <div id="sp"><svg class="big"><use href="#lion"/></svg><h2>PLAKA</h2><p>Il tuo spazio di lavoro: fogli di calcolo, calendario e altro. Tutto nel browser.</p><button class="pb" id="go">Entra</button></div>
 
-<script src="vendor/jspdf.umd.min.js"></script>
-<script src="vendor/jspdf.plugin.autotable.min.js"></script>
-<script src="vendor/xlsx.full.min.js"></script>
+
+
+
 <script src="vendor/supabase.js"></script>
 <script src="config.js"></script>
 <script>
@@ -702,7 +706,7 @@ function addPics(doc,PW,PH){var y=(doc.lastAutoTable?doc.lastAutoTable.finalY:54
 CH.forEach(function(c){jobs.push(svgPng(chSVG(c)).then(function(u){return u&&{u:u,w:340,h:230}}))});
 IM.forEach(function(m){var w=Math.min(m.w,515);jobs.push(Promise.resolve({u:m.s,w:w,h:Math.round(w*m.h/m.w)}))});
 return Promise.all(jobs).then(function(L){L.forEach(function(p){if(!p)return;if(y+p.h>PH-50){doc.addPage();y=40}doc.addImage(p.u,/^data:image\/png/.test(p.u)?"PNG":"JPEG",40,y,p.w,p.h);y+=p.h+16})})}
-function exportAs(x){if(x=="copy"){openM("Copia il testo e incollalo in Excel o in un file .csv",toCSV(),"Copia",1);return}
+function exportAs0(x){if(x=="copy"){openM("Copia il testo e incollalo in Excel o in un file .csv",toCSV(),"Copia",1);return}
 var m=matrix(false);if(!m.length){say("Il foglio è vuoto");return}
 var base="PLAKA-foglio-"+new Date().toISOString().slice(0,10);
 if(x=="csv"){saveFile(base+".csv","\ufeff"+toCSV(),toCSV())}
@@ -970,6 +974,14 @@ $("#tdcal").onclick=calLink;
 // ---- barra impostazioni del to-do raccolta in un pannello
 function tdStatus(){var st=$("#tdst");if(!st)return;var p=window.Notification?Notification.permission:"na";st.textContent=alOn()?("Avvisi attivi su questo dispositivo"+(p=="granted"?", notifiche ad app chiusa attive.":p=="denied"?": notifiche bloccate nelle impostazioni.":": tocca “Attiva notifiche” per riceverle ad app chiusa.")):"Su questo dispositivo niente avvisi: arrivano sul telefono."}
 (function(){var x=document.querySelector("#vT .tdx");if(!x)return;var b=el("button","gb","⚙ Avvisi e calendario");b.id="tdset";x.insertBefore(b,x.firstChild);b.onclick=function(){x.classList.toggle("open");try{localStorage.setItem("plaka-tdx",x.classList.contains("open")?"1":"")}catch(e){}};try{if(localStorage.getItem("plaka-tdx"))x.classList.add("open")}catch(e){}tdStatus()})();
+// ---- librerie PDF/Excel caricate solo quando servono (avvio piu veloce), poi precaricate con calma
+var LIBP={};
+function needLib(list){return Promise.all(list.map(function(u){if(!LIBP[u])LIBP[u]=new Promise(function(ok,ko){var sc=document.createElement("script");sc.src=u;sc.onload=function(){ok()};sc.onerror=function(){delete LIBP[u];ko(new Error("non caricata"))};document.head.appendChild(sc)});return LIBP[u]}))}
+var LIB_X=["vendor/xlsx.full.min.js"],LIB_P=["vendor/jspdf.umd.min.js"];
+function libPdf(){return needLib(LIB_P).then(function(){return needLib(["vendor/jspdf.plugin.autotable.min.js"])})}
+function exportAs(x){var w=function(p,t){$("#st").textContent="Preparo "+t+"...";return p.then(function(){exportAs0(x)},function(){say("Non riesco a caricare la libreria "+t+": controlla la connessione.")})};
+if(x=="xlsx"&&!window.XLSX)return w(needLib(LIB_X),"Excel");if(x=="pdf"&&!(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API&&window.jspdf.jsPDF.API.autoTable))return w(libPdf(),"PDF");return exportAs0(x)}
+(function(){var pre=function(){needLib(LIB_X).then(libPdf).catch(function(){})};if(window.requestIdleCallback)requestIdleCallback(function(){setTimeout(pre,2500)});else setTimeout(pre,4000);var b=$("#bImp");if(b)b.addEventListener("click",function(){needLib(LIB_X).catch(function(){})})})();
 
 // ---- MEZZI E SCADENZE + RUBRICA (dati sincronizzati: m = {v: mezzi, s: scadenze}, r = rubrica)
 var SCK={as:"Assicurazione",rv:"Revisione",bo:"Bollo",ta:"Tachigrafo",tg:"Tagliando",pa:"Patente",cq:"CQC",ad:"ADR",al:"Altro"};
