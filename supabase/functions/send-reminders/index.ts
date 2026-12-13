@@ -1,4 +1,4 @@
-// PLAKA - invio promemoria push (Supabase Edge Function, Deno)
+// Giornex - invio promemoria push (Supabase Edge Function, Deno)
 import { createClient } from "npm:@supabase/supabase-js@2.45.4";
 import webpush from "npm:web-push@3.6.7";
 
@@ -32,7 +32,7 @@ function buildReminders(state, tz, hb, hd) {
     const hh = /^\d\d:\d\d$/.test(x.t || "") ? +x.t.slice(0, 2) : hd;
     const mm = /^\d\d:\d\d$/.test(x.t || "") ? +x.t.slice(3) : 0;
     out.push({ id: "t" + x.id, kind: "b", at: zonedToUtc(by, bm, bd, hb, 0, tz), title: "Domani: " + x.n, body: x.t ? "Alle " + x.t : "Da fare domani", url: "./?t=" + encodeURIComponent(x.id) + "&k=b" });
-    out.push({ id: "t" + x.id, kind: "d", at: zonedToUtc(y, m, d, hh, mm, tz), title: "Hai eseguito: " + x.n + "?", body: "Apri PLAKA e rispondi: eseguito o non eseguito", url: "./?t=" + encodeURIComponent(x.id) + "&k=d" });
+    out.push({ id: "t" + x.id, kind: "d", at: zonedToUtc(y, m, d, hh, mm, tz), title: "Hai eseguito: " + x.n + "?", body: "Apri Giornex e rispondi: eseguito o non eseguito", url: "./?t=" + encodeURIComponent(x.id) + "&k=d" });
   }
   const evs = Array.isArray(state?.e) ? state.e : [];
   for (const x of evs) {
@@ -63,7 +63,7 @@ function scadReminders(state, tz, hb) {
     const it = x.d.split("-").reverse().join("/");
     for (const [kind, days, title] of [["m30", 30, "Tra 30 giorni scade: "], ["m7", 7, "Tra 7 giorni scade: "], ["m0", 0, "Scade oggi: "]]) {
       const [y, mo, d] = parseKey(addDays(x.d, -days));
-      out.push({ id: "s" + x.id, kind, at: zonedToUtc(y, mo, d, hb, 0, tz), title: title + x.name, body: "Scadenza del " + it + ". Apri PLAKA per segnarla come rinnovata.", url: "./?v=m", win: 12 * 3600 * 1000 });
+      out.push({ id: "s" + x.id, kind, at: zonedToUtc(y, mo, d, hb, 0, tz), title: title + x.name, body: "Scadenza del " + it + ". Apri Giornex per segnarla come rinnovata.", url: "./?v=m", win: 12 * 3600 * 1000 });
     }
   }
   return out;
@@ -132,7 +132,7 @@ function icsEsc(t) { return String(t || "").replace(/\\/g, "\\\\").replace(/;/g,
 function icsFold(l) { const o = []; while (l.length > 73) { o.push(l.slice(0, 73)); l = " " + l.slice(73); } o.push(l); return o.join("\r\n"); }
 function icsDate(k) { return k.replace(/-/g, ""); }
 function icsBuild(state) {
-  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//PLAKA//Calendario//IT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:PLAKA", "X-WR-TIMEZONE:Europe/Rome", "REFRESH-INTERVAL;VALUE=DURATION:PT15M", "X-PUBLISHED-TTL:PT15M"];
+  const L = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Giornex//Calendario//IT", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Giornex", "X-WR-TIMEZONE:Europe/Rome", "REFRESH-INTERVAL;VALUE=DURATION:PT15M", "X-PUBLISHED-TTL:PT15M"];
   const now = new Date(), stamp = now.toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
   const from = new Date(now.getTime() - 60 * 864e5).toISOString().slice(0, 10);
   const add = (id, k, t, mins, title, desc, alarms) => {
@@ -157,14 +157,14 @@ function icsBuild(state) {
     const mark = x.s === "d" ? "\u2713 " : x.s === "x" ? "\u2717 " : "\u2610 ";
     const timed = /^\d\d:\d\d$/.test(x.t || "");
     const al = x.s === "t" && x.rm ? (timed ? [["-P1D", "Domani: " + x.n], ["PT0S", "Hai eseguito: " + x.n + "?"]] : [["-PT15H", "Domani: " + x.n], ["PT8H", "Hai eseguito: " + x.n + "?"]]) : [];
-    add("t" + x.id, x.d, x.t, 30, mark + x.n, (x.nt || "") + (x.nt ? "\n" : "") + "To-do PLAKA", al);
+    add("t" + x.id, x.d, x.t, 30, mark + x.n, (x.nt || "") + (x.nt ? "\n" : "") + "To-do Giornex", al);
   }
   for (const x of (Array.isArray(state?.e) ? state.e : [])) {
     if (!x || !x.n) continue;
     const timed = /^\d\d:\d\d$/.test(x.t || "");
-    add("e" + x.id, x.d, x.t, 60, x.n, "Calendario PLAKA", timed ? [["-P1D", "Domani: " + x.n], ["-PT15M", "Tra 15 minuti: " + x.n]] : [["-PT15H", "Domani: " + x.n], ["PT8H", "Oggi: " + x.n]]);
+    add("e" + x.id, x.d, x.t, 60, x.n, "Calendario Giornex", timed ? [["-P1D", "Domani: " + x.n], ["-PT15M", "Tra 15 minuti: " + x.n]] : [["-PT15H", "Domani: " + x.n], ["PT8H", "Oggi: " + x.n]]);
   }
-  for (const x of scadList(state)) add("s" + x.id, x.d, "", 0, "\u26a0 Scadenza: " + x.name, (x.nt ? x.nt + "\n" : "") + "Mezzi e scadenze PLAKA", [["-P29DT15H", "Tra 30 giorni scade: " + x.name], ["-P6DT15H", "Tra 7 giorni scade: " + x.name], ["PT9H", "Scade oggi: " + x.name]]);
+  for (const x of scadList(state)) add("s" + x.id, x.d, "", 0, "\u26a0 Scadenza: " + x.name, (x.nt ? x.nt + "\n" : "") + "Mezzi e scadenze Giornex", [["-P29DT15H", "Tra 30 giorni scade: " + x.name], ["-P6DT15H", "Tra 7 giorni scade: " + x.name], ["PT9H", "Scade oggi: " + x.name]]);
   L.push("END:VCALENDAR");
   return L.join("\r\n") + "\r\n";
 }

@@ -1,6 +1,6 @@
-// PLAKA - service worker: funzionamento offline + notifiche push
-const CACHE = "plaka-v2";
-const SHELL = ["./", "index.html", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png",
+// Giornex - service worker: funzionamento offline + notifiche push
+const CACHE = "giornex-v3";
+const SHELL = ["./", "index.html", "config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-180.png", "icon-maskable-512.png", "favicon-32.png", "logo.svg",
   "vendor/jspdf.umd.min.js", "vendor/jspdf.plugin.autotable.min.js", "vendor/xlsx.full.min.js", "vendor/supabase.js",
   "fonts/plus-jakarta-sans-latin-wght-normal.woff2", "fonts/bricolage-grotesque-latin-standard-normal.woff2", "fonts/anton-latin-400-normal.woff2"];
 
@@ -27,8 +27,8 @@ self.addEventListener("fetch", (e) => {
 
 self.addEventListener("push", (e) => {
   let d = {};
-  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: "PLAKA", body: e.data ? e.data.text() : "" }; }
-  e.waitUntil(self.registration.showNotification(d.title || "PLAKA", {
+  try { d = e.data ? e.data.json() : {}; } catch (x) { d = { title: "Giornex", body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Giornex", {
     body: d.body || "", tag: d.tag || undefined, icon: "icon-192.png", badge: "icon-192.png", data: { url: d.url || "./" }, requireInteraction: true
   }));
 });

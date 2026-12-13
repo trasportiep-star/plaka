@@ -1,13 +1,13 @@
 {
- "name": "PLAKA",
- "short_name": "PLAKA",
- "description": "PLAKA: fogli di calcolo, to-do, calendario, mezzi e scadenze, rubrica. Sincronizzato tra telefono e computer.",
+ "name": "Giornex",
+ "short_name": "Giornex",
+ "description": "Giornex: fogli di calcolo, to-do, calendario, mezzi e scadenze, rubrica. Sincronizzato tra telefono e computer.",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#1b1b1f",
- "theme_color": "#1b1b1f",
+ "background_color": "#0FA697",
+ "theme_color": "#0FA697",
  "lang": "it",
  "icons": [
   {
@@ -23,7 +23,7 @@
    "purpose": "any"
   },
   {
-   "src": "icon-512.png",
+   "src": "icon-maskable-512.png",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"
@@ -32,11 +32,23 @@
  "shortcuts": [
   {
    "name": "To-do",
-   "url": "./?v=t"
+   "url": "./?v=t",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
   },
   {
    "name": "Calendario",
-   "url": "./?v=c"
+   "url": "./?v=c",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
   },
   {
    "name": "Scadenze",
