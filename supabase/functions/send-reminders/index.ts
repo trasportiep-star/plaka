@@ -194,6 +194,16 @@ async function handleAi(req) {
   if (ue || !u || !u.user) return j({ error: "login" }, 401);
   let body;
   try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
+  if (body && body.deleteAccount) {
+    const uid = u.user.id;
+    for (const tb of ["push_subs", "reminders_sent", "fogli_state"]) {
+      const { error: te } = await db.from(tb).delete().eq("user_id", uid);
+      if (te) { console.error("ELIMINA " + tb + ": " + te.message); return j({ error: "db" }, 500); }
+    }
+    const { error: de } = await db.auth.admin.deleteUser(uid);
+    if (de) { console.error("ELIMINA utente: " + de.message); return j({ error: "auth" }, 500); }
+    return j({ deleted: true });
+  }
   if (body && body.cal) {
     const feed = url.replace(/^https?:\/\//, "") + "/functions/v1/smooth-responder?cal=" + u.user.id + "." + (await calSig(u.user.id));
     return j({ webcal: "webcal://" + feed, https: "https://" + feed });

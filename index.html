@@ -187,6 +187,9 @@ td.er{color:var(--brand);text-align:center;font-size:12px}
 @media (max-width:760px){.cd .hn{font-size:8.5px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cd{padding:3px 3px}}
 .tdo .box>b{font-size:20px;line-height:1.2}
 #tls,#chs,#fm{field-sizing:content;max-width:9.6em;text-overflow:ellipsis}
+.acpf{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}.acpf input{width:100%;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}.acpf b:empty{display:none}
+.acx{text-align:center}.lnk{background:none;border:0;color:var(--brand);text-decoration:underline;cursor:pointer;font:inherit;font-size:13.5px;padding:4px}
+#acB{flex-wrap:wrap}#acB .acdel{color:var(--fire);border-color:#ff220055}
 .tdo input[type=email],.tdo input[type=password]{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:9px;font:inherit}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -1064,6 +1067,44 @@ function show(v){VIEW=v;$("#hub").style.display=v=="H"?"flex":"none";$("#vS").st
 document.querySelectorAll(".sx").forEach(function(e){e.style.display=v=="S"?"":"none"});$("#bHome").style.display=v=="H"?"none":"";
 document.querySelector("header h1").textContent=v=="S"?"PLAKA FOGLI":v=="C"?"PLAKA CALENDARIO":v=="T"?"PLAKA TO-DO":v=="M"?"PLAKA MEZZI":v=="R"?"PLAKA RUBRICA":"PLAKA";if(v=="H")hubInfo();if(v=="T")tdRender();if(v=="M")mzRender();if(v=="R")rbRender();if(v=="C"){if(!CALS.sel){var n=new Date();CALS.sel=DK(n.getFullYear(),n.getMonth(),n.getDate())}renderCal()}if(v=="S"){try{refresh()}catch(e){}}}
 if(VIEW=="H")hubInfo();
+
+// ---- account da prodotto: password dimenticata, cambio password, copia di sicurezza, eliminazione account
+function acBtn(B,txt,cls,fn){var b=el("button",cls||"gb",txt);b.onclick=fn;B.appendChild(b);return b}
+function bkData(){return{d:D,c:CH,w:W,f:CF,i:IM,e:EV,t:TD,m:{v:MZ,s:SC},r:RB}}
+function bkSave(){var n=new Date(),k=DK(n.getFullYear(),n.getMonth(),n.getDate());var o={app:"PLAKA",v:1,at:n.toISOString(),data:bkData()};
+DL.save({filename:"plaka-copia-"+k+".json",data:JSON.stringify(o)}).then(function(){acMsg("Copia di sicurezza scaricata: conservala in un posto sicuro.")},function(){acMsg("Non sono riuscito a scaricare la copia.",1)})}
+function bkLoad(){var f=el("input");f.type="file";f.accept=".json,application/json";f.onchange=function(){var x=f.files[0];if(!x)return;var rd=new FileReader();rd.onload=function(){var o=null;try{o=JSON.parse(rd.result)}catch(e){}
+if(!o||o.app!="PLAKA"||!o.data||typeof o.data!="object"){acMsg("Questo file non e una copia di sicurezza di PLAKA.",1);return}
+var q=o.at?new Date(o.at).toLocaleString("it-IT",{day:"numeric",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}):"data sconosciuta";
+if(!confirm("Ripristinare la copia del "+q+"?\n\nSostituisce TUTTI i dati attuali"+(SY.on?" su tutti i tuoi dispositivi":"")+" (fogli, to-do, calendario, mezzi, rubrica)."))return;
+var od=bkData();try{syApply(o.data,Date.now());schedPush();acMsg("Copia ripristinata.");window.PLAKA_UNDO=od}catch(e){acMsg("Ripristino non riuscito: "+((e&&e.message)||e),1)}};rd.readAsText(x)};f.click()}
+async function acNewPass(){var p1=$("#acNP").value,p2=$("#acNP2").value;if(p1.length<8){acMsg("La password deve avere almeno 8 caratteri.",1);return}if(p1!=p2){acMsg("Le due password non coincidono.",1);return}
+acMsg("Un attimo...");try{var r=await SB.auth.updateUser({password:p1});if(r.error)throw r.error;SY.recovery=false;$("#acNP").value="";$("#acNP2").value="";acMsg("Password cambiata.");setTimeout(function(){if(SY.on)acOpen()},1200)}catch(e){acMsg(acErr(e),1)}}
+function acPassForm(B,title){var w=el("div","acpf");w.appendChild(el("b",null,title));var a=el("input");a.type="password";a.id="acNP";a.placeholder="Nuova password (almeno 8 caratteri)";a.autocomplete="new-password";var b=el("input");b.type="password";b.id="acNP2";b.placeholder="Ripeti la nuova password";b.autocomplete="new-password";w.appendChild(a);w.appendChild(b);var r=el("div","row");acBtn(r,"Salva la password","pb",acNewPass);w.appendChild(r);B.parentNode.insertBefore(w,B);b.onkeydown=function(e){if(e.key=="Enter")acNewPass()};setTimeout(function(){a.focus()},50)}
+async function acForgot(){var em=$("#acE").value.trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){acMsg("Scrivi qui sopra la tua email, poi tocca di nuovo “Password dimenticata”.",1);$("#acE").focus();return}
+acMsg("Un attimo...");try{var r=await SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});if(r.error)throw r.error;acMsg("Se l'email ha un account, ti ho mandato un link per scegliere una nuova password. Controlla anche la posta indesiderata.")}catch(e){acMsg(acErr(e),1)}}
+async function acDelete(){var t=prompt("Eliminare l'account "+SY.email+" e tutti i dati online?\n\nNon si puo annullare. Scrivi ELIMINA per confermare.");if(t==null)return;if(t.trim().toUpperCase()!="ELIMINA"){acMsg("Eliminazione annullata: non hai scritto ELIMINA.",1);return}
+acMsg("Elimino l'account...");try{var s=(await SB.auth.getSession()).data.session;if(!s)throw new Error("sessione scaduta, accedi di nuovo");
+var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({deleteAccount:true})});var j={};try{j=await r.json()}catch(e){}
+if(!r.ok||!j.deleted)throw new Error(j.error||("risposta "+r.status));try{await pushDisable()}catch(e){}try{await SB.auth.signOut()}catch(e){}syStop();
+try{Object.keys(localStorage).filter(function(k){return k.indexOf("plaka-")==0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+alert("Account eliminato. I tuoi dati online sono stati cancellati.");location.replace(location.pathname)}catch(e){acMsg("Non sono riuscito a eliminare l'account ("+((e&&e.message)||e)+"). Riprova o scrivi all'assistenza.",1)}}
+function acOpen(){acMsg("");var B=$("#acB");B.textContent="";var I=$("#acI");document.querySelectorAll("#acm .acpf,#acm .acx").forEach(function(x){x.remove()});
+if(!SB){$("#acT").textContent="Account";$("#acF").style.display="none";I.textContent="Il servizio online non e configurato: l'app funziona e salva i dati sul dispositivo.";acBtn(B,"Copia di sicurezza","gb",bkSave);acBtn(B,"Ripristina una copia","gb",bkLoad);acBtn(B,"Chiudi","pb",function(){$("#acm").style.display="none"})}
+else if(SY.recovery){$("#acT").textContent="Scegli una nuova password";$("#acF").style.display="none";I.textContent=SY.email?"Account "+SY.email:"";acPassForm(B,"");acBtn(B,"Chiudi","gb",function(){SY.recovery=false;$("#acm").style.display="none"})}
+else if(SY.on){$("#acT").textContent="Il tuo account";$("#acF").style.display="none";I.textContent=SY.email+" - i dati si sincronizzano tra i tuoi dispositivi.";
+acBtn(B,"Attiva notifiche su questo dispositivo","gb",function(){pushEnable()});acBtn(B,"Cambia password","gb",function(){if(!$("#acm .acpf"))acPassForm(B,"Nuova password")});
+acBtn(B,"Copia di sicurezza","gb",bkSave);acBtn(B,"Ripristina una copia","gb",bkLoad);
+acBtn(B,"Esci","gb",async function(){try{await SB.auth.signOut()}catch(e){}syStop();$("#acm").style.display="none"});
+var del=acBtn(B,"Elimina account","gb acdel",acDelete);acBtn(B,"Chiudi","pb",function(){$("#acm").style.display="none"})}
+else{$("#acT").textContent="Accedi";$("#acF").style.display="";I.textContent="Con l'account i tuoi dati si sincronizzano tra telefono e computer e ricevi i promemoria sul telefono.";
+acBtn(B,"Continua senza account","gb",function(){try{localStorage.setItem("plaka-skip","1")}catch(e){}$("#acm").style.display="none"});acBtn(B,"Crea account","gb",function(){acGo(true)});acBtn(B,"Accedi","pb",function(){acGo(false)});
+var x=el("div","acx");var fg=el("button","lnk","Password dimenticata?");fg.onclick=acForgot;x.appendChild(fg);B.parentNode.insertBefore(x,B.nextSibling)}
+$("#acm").style.display="flex"}
+// link di recupero password dall'email: #access_token=...&type=recovery
+(function(){var h=location.hash||"";if(!/type=recovery|error_description=/.test(h)||!SB)return;var q=new URLSearchParams(h.slice(1));history.replaceState(null,"",location.pathname+location.search);
+if(q.get("error_description")){setTimeout(function(){acOpen();acMsg("Il link non e piu valido ("+q.get("error_description")+"). Richiedine uno nuovo con “Password dimenticata”.",1)},300);return}
+var at=q.get("access_token"),rt=q.get("refresh_token");if(!at||!rt)return;SB.auth.setSession({access_token:at,refresh_token:rt}).then(function(r){var s=r&&r.data&&r.data.session;if(r.error||!s)throw r.error||new Error("sessione");SY.recovery=true;if(!SY.on)syStart(s);try{$("#sp").style.display="none"}catch(e){}acOpen()}).catch(function(e){acOpen();acMsg("Il link non funziona piu: richiedine uno nuovo.",1)})})();
 
 // ---- assistente AI online (Gemini tramite Supabase) - solo nella versione installabile
 if(!window.claude){
