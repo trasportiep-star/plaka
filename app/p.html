@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Preventivo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0FA697">
+<link rel="icon" href="favicon-32.png" sizes="32x32">
+<style>
+@font-face{font-family:'Plus Jakarta Sans';src:url(fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Bricolage Grotesque';src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format('woff2');font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+:root{--bg:#EEF4F6;--panel:rgba(255,255,255,.72);--solid:#fff;--ink:#10233A;--mut:#5B6B80;--line:#D9E3EA;--brand:#0C8C82;--ok:#16A36A;--no:#E5484D;--grad:linear-gradient(120deg,#0FB5A6 0%,#2A8BE0 55%,#7C5CFF 100%);--btn:linear-gradient(135deg,#10B5A6,#2A8BE0);--btnink:#fff;--sh:0 1px 2px rgba(16,35,58,.05),0 14px 40px rgba(16,35,58,.1)}
+@media (prefers-color-scheme:dark){:root{--bg:#060A14;--panel:rgba(16,24,42,.66);--solid:#0E1526;--ink:#E7F0FF;--mut:#8FA2C2;--line:#1C2A45;--brand:#36E3D1;--ok:#4ADE80;--no:#FF7B7F;--btn:linear-gradient(135deg,#2EE6D6,#6EA8FF);--btnink:#04121A;--sh:0 12px 40px rgba(0,0,0,.5)}}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;min-height:100vh;font:15px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:transparent;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;padding:0 0 40px}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none}
+body::before{width:60vmax;height:60vmax;left:-18vmax;top:-20vmax;background:radial-gradient(circle,#5EEAD4,rgba(94,234,212,0) 65%)}
+body::after{width:56vmax;height:56vmax;right:-20vmax;bottom:-22vmax;background:radial-gradient(circle,#A5B4FC,rgba(165,180,252,0) 65%)}
+@media (prefers-color-scheme:dark){body::before{background:radial-gradient(circle,#0EA5A0,rgba(14,165,160,0) 62%);opacity:.4}body::after{background:radial-gradient(circle,#7C3AED,rgba(124,58,237,0) 62%);opacity:.35}}
+.top{background:var(--grad);color:#fff;padding:18px 16px 56px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+.top .wrap{display:flex;gap:14px;align-items:center}
+.lg{background:#fff;border-radius:14px;padding:6px;max-height:64px;max-width:160px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.az b{display:block;font:800 22px 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.01em}.az span{display:block;font-size:13px;opacity:.88}
+.card{background:var(--panel);-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);padding:20px;margin-top:-40px}
+.hd{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+h1{font:800 26px 'Bricolage Grotesque',system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+.mut{color:var(--mut);font-size:13.5px}
+.to{text-align:right}.to b{display:block}
+.ogg{margin:14px 0 6px;font-size:16px}.ogg b{font-weight:700}
+.rows{margin:14px 0;border-top:1px solid var(--line)}
+.r{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.r .n{font-weight:600;overflow-wrap:anywhere}.r .q{color:var(--mut);font-size:13px}.r .a{font-weight:700;text-align:right;grid-row:1/3;grid-column:2;align-self:center;white-space:nowrap}
+.tt{margin-left:auto;max-width:340px;display:flex;flex-direction:column;gap:4px}.tt div{display:flex;justify-content:space-between;gap:20px}
+.tt .big{margin-top:6px;padding-top:8px;border-top:1px solid var(--line);font-size:18px}.tt .big b{font:800 30px 'Bricolage Grotesque',system-ui,sans-serif;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.no{white-space:pre-wrap;background:color-mix(in srgb,var(--solid) 60%,transparent);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:16px;font-size:14px}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{font:inherit;cursor:pointer}
+.pb{flex:1 1 220px;border:0;border-radius:14px;padding:15px 20px;font-weight:800;font-size:16px;color:var(--btnink);background:var(--btn);box-shadow:0 10px 26px rgba(42,139,224,.3);transition:transform .15s}.pb:hover{transform:translateY(-1px)}
+.gb{flex:0 1 auto;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:14px;padding:14px 18px;font-weight:700}
+.gb.no2{color:var(--no)}
+a.gb{text-decoration:none;display:inline-flex;align-items:center;gap:8px}.gb.wa{color:#128C7E;border-color:color-mix(in srgb,#25D366 45%,var(--line))}.gb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-color-scheme:dark){.gb.wa{color:#4ADE80}}
+.ct{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap;align-items:center}.ct>span{width:100%;font-size:13.5px;color:var(--mut)}
+.done .ct{justify-content:center}.done .ct>span{text-align:center}
+.frm{display:none;flex-direction:column;gap:10px;margin-top:18px;border-top:1px solid var(--line);padding-top:16px}.frm.on{display:flex}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:color-mix(in srgb,var(--solid) 80%,transparent);border:1px solid var(--line);border-radius:12px;padding:12px}
+input:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+label{font-size:13px;font-weight:600;color:var(--mut)}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}.ck input{width:20px;height:20px;flex:none;margin-top:2px}
+.msg{min-height:20px;font-size:14px;color:var(--no)}
+.done{text-align:center;padding:26px 10px}.done>svg{width:88px;height:88px}.done h2{font:800 26px 'Bricolage Grotesque',system-ui,sans-serif;margin:10px 0 4px}
+.ring{stroke-dasharray:240;stroke-dashoffset:240;animation:dr .7s ease-out forwards}.tick{stroke-dasharray:60;stroke-dashoffset:60;animation:dr .45s .55s ease-out forwards}@keyframes dr{to{stroke-dashoffset:0}}
+.badge{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}.badge.a{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.badge.r{background:color-mix(in srgb,var(--no) 16%,transparent);color:var(--no)}.badge.x{background:#f2b13426;color:#b7791f}
+.foot{text-align:center;margin-top:22px;font-size:12.5px;color:var(--mut)}.foot a{color:var(--brand)}
+.load{text-align:center;padding:60px 10px;color:var(--mut)}
+@media (max-width:520px){.to{text-align:left}}
+@media print{body::before,body::after,.act,.frm,.foot,.ct{display:none}.top{background:#fff!important;color:#000;padding:10px 0}.card{box-shadow:none;border:0;margin-top:0;backdrop-filter:none;background:#fff}.tt .big b{color:#000;-webkit-text-fill-color:#000;background:none}}
+@media (prefers-reduced-motion:reduce){.ring,.tick{animation:none;stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap" id="az"></div></div>
+<div class="wrap"><div class="card" id="c"><div class="load">Carico il preventivo...</div></div>
+<div class="foot">Preventivo inviato con <a href="../?ref=preventivo" target="_blank" rel="noopener">Giornex</a>, l’app gratuita per artigiani</div></div>
+<script src="config.js"></script>
+<script>
+(function(){
+var C=window.PLAKA_CFG||{},tok=(new URLSearchParams(location.search).get("t")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,40),API=(C.url||"")+"/functions/v1/smooth-responder?pq="+encodeURIComponent(tok);
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function eur(v){try{return new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(v||0)}catch(e){return(v||0).toFixed(2)+" €"}}
+function r2(v){return Math.round((v+Number.EPSILON)*100)/100}
+function num(v){return String(Math.round(v*1000)/1000).replace(".",",")}
+function waN(t){var d=String(t||"").replace(/[^\d+]/g,"");if(d.indexOf("00")==0)d=d.slice(2);d=d.replace(/\+/g,"");if(/^3\d{8,9}$/.test(d)||/^0\d{5,10}$/.test(d))d="39"+d;return d.length>=8?d:""}
+var IC={wa:'<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.6c.3 2.9 3.3 6 6.6 6.6l1.1-1.4-1.9-1-1 .7c-1-.5-2-1.5-2.5-2.5l.7-1-1-1.9z"/>',tel:'<path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/>',em:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'};
+function lk(cls,ic,t,href){var a=el("a","gb "+cls);a.href=href;if(/^https:/.test(href)){a.target="_blank";a.rel="noopener"}var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");s.innerHTML=IC[ic];a.appendChild(s);a.appendChild(el("span",null,t));return a}
+// contatti dell'azienda: WhatsApp, chiamata, email
+function contacts(q,title,waText){var az=q.az||{},n=waN(az.tel),em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(az.em||"")?az.em:"";if(!n&&!em&&!az.tel)return null;var c=el("div","ct");c.appendChild(el("span",null,title));
+if(n)c.appendChild(lk("wa","wa","Scrivi su WhatsApp","https://wa.me/"+n+"?text="+encodeURIComponent(waText)));if(az.tel)c.appendChild(lk("","tel","Chiama","tel:"+String(az.tel).replace(/[^\d+]/g,"")));if(em)c.appendChild(lk("","em","Email","mailto:"+em+"?subject="+encodeURIComponent("Preventivo "+(q.num||""))+"&body="+encodeURIComponent(waText)));return c}
+function itD(k){var p=String(k||"").split("-");return p.length==3?p[2]+"/"+p[1]+"/"+p[0]:k}
+var Cd=document.getElementById("c"),AZ=document.getElementById("az");
+function err(t){Cd.textContent="";var d=el("div","load",t);Cd.appendChild(d)}
+if(!tok||!C.url){err("Link non valido. Chiedi a chi ti ha mandato il preventivo di inviartelo di nuovo.");return}
+function draw(o){var q=o.q||{},az=q.az||{};document.title="Preventivo "+(q.num||"")+(az.n?" - "+az.n:"");AZ.textContent="";
+if(az.logo&&/^data:image\/(png|jpeg|webp);base64,/.test(az.logo)){var im=el("img","lg");im.alt="";im.src=az.logo;AZ.appendChild(im)}
+var a=el("div","az");a.appendChild(el("b",null,az.n||"Preventivo"));[az.ind,az.pi?"P.IVA "+az.pi:"",[az.tel,az.em].filter(Boolean).join("  -  ")].filter(Boolean).forEach(function(t){a.appendChild(el("span",null,t))});AZ.appendChild(a);
+Cd.textContent="";var hd=el("div","hd"),l=el("div");l.appendChild(el("h1",null,"Preventivo n. "+(q.num||"")));var exp="";if(q.d&&q.val){var dd=new Date(q.d+"T12:00:00");dd.setDate(dd.getDate()+q.val);exp=dd.toISOString().slice(0,10)}
+l.appendChild(el("div","mut","Del "+itD(q.d)+(exp?"  -  valido fino al "+itD(exp):"")));hd.appendChild(l);var rt=el("div","to");rt.appendChild(el("span","mut","Per"));rt.appendChild(el("b",null,q.cn||"-"));hd.appendChild(rt);Cd.appendChild(hd);
+if(o.status=="a"||o.status=="r"){var bg=el("div");bg.style.marginTop="10px";bg.appendChild(el("span","badge "+o.status,o.status=="a"?"Accettato"+(o.acc_name?" da "+o.acc_name:"")+(o.answered_at?" il "+new Date(o.answered_at).toLocaleDateString("it-IT"):""):"Rifiutato"));Cd.appendChild(bg)}
+else if(exp&&exp<new Date().toISOString().slice(0,10)){var bx=el("div");bx.style.marginTop="10px";bx.appendChild(el("span","badge x","Validità scaduta: puoi comunque accettarlo, verrà confermato da "+(az.n||"chi l'ha inviato")));Cd.appendChild(bx)}
+if(q.ti){var og=el("div","ogg");og.appendChild(el("span","mut","Oggetto: "));og.appendChild(el("b",null,q.ti));Cd.appendChild(og)}
+var R=el("div","rows"),imp=0,g={};(q.r||[]).forEach(function(x){var v=r2(x.q*x.p*(1-(x.sc||0)/100));imp+=v;g[x.iv]=(g[x.iv]||0)+v;var r=el("div","r");r.appendChild(el("div","n",x.n));r.appendChild(el("div","q",num(x.q)+" "+x.u+" x "+eur(x.p)+(x.sc?"  -  sconto "+num(x.sc)+"%":"")+"  -  IVA "+x.iv+"%"));r.appendChild(el("div","a",eur(v)));R.appendChild(r)});Cd.appendChild(R);
+var T=el("div","tt"),iva=0,ln=function(a,b,c){var d=el("div",c||"");d.appendChild(el("span",null,a));d.appendChild(el("b",null,b));T.appendChild(d)};ln("Imponibile",eur(r2(imp)));Object.keys(g).sort(function(a,b){return b-a}).forEach(function(k){var t=r2(g[k]*k/100);iva+=t;if(+k>0)ln("IVA "+k+"%",eur(t))});ln("Totale",eur(r2(imp+iva)),"big");Cd.appendChild(T);
+if(q.no){var no=el("div","no",q.no);Cd.appendChild(no)}
+if(o.status=="i")answerUi(q,r2(imp+iva));else{var ac=el("div","act"),pr=el("button","gb","Stampa o salva PDF");pr.onclick=function(){print()};ac.appendChild(pr);Cd.appendChild(ac)}
+var ct=contacts(q,o.status=="i"?"Hai una domanda o preferisci confermare a voce?":"Contatta "+(az.n||"l'azienda"),"Buongiorno, la contatto per il preventivo n. "+(q.num||"")+(q.ti?" ("+q.ti+")":"")+".");if(ct)Cd.appendChild(ct)}
+function answerUi(q,tot){var ac=el("div","act"),ok=el("button","pb","Accetto il preventivo"),no=el("button","gb no2","Non accetto"),pr=el("button","gb","Stampa");ac.appendChild(ok);ac.appendChild(no);ac.appendChild(pr);Cd.appendChild(ac);pr.onclick=function(){print()};
+var F=el("div","frm"),lb=el("label",null,"Nome e cognome (come firma)"),nm=el("input");nm.autocomplete="name";nm.placeholder="Mario Rossi";var lb2=el("label",null,"Nota per l'azienda (facoltativa)"),nt=el("textarea");nt.rows=2;nt.placeholder="es. Possiamo iniziare a gennaio?";
+var cw=el("label","ck"),cb=el("input");cb.type="checkbox";cw.appendChild(cb);cw.appendChild(el("span",null,"Ho letto il preventivo e accetto lavori, importo di "+eur(tot)+" e condizioni indicate."));var ms=el("div","msg"),go=el("button","pb","Conferma");
+[lb,nm,lb2,nt,cw,ms,go].forEach(function(x){F.appendChild(x)});Cd.appendChild(F);var mode="";
+ok.onclick=function(){mode="a";F.classList.add("on");cw.style.display="";lb.textContent="Nome e cognome (come firma)";go.textContent="Conferma accettazione";nm.focus()};
+no.onclick=function(){mode="r";F.classList.add("on");cw.style.display="none";lb.textContent="Il tuo nome (facoltativo)";lb2.textContent="Motivo (facoltativo)";go.textContent="Invia risposta";nt.focus()};
+go.onclick=function(){ms.textContent="";var n=nm.value.trim();if(mode=="a"&&n.length<2){ms.textContent="Scrivi nome e cognome per confermare.";nm.focus();return}if(mode=="a"&&!cb.checked){ms.textContent="Spunta la casella per confermare.";return}
+go.disabled=true;go.textContent="Invio...";fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({answer:mode,name:n,note:nt.value.trim()})}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){if(!x.ok)throw new Error(x.j&&x.j.error||"errore");done(x.j.status||mode,q,n,tot)}).catch(function(){go.disabled=false;go.textContent="Riprova";ms.textContent="Non riesco a inviare la risposta. Controlla la connessione e riprova."})}}
+function done(st,q,who,tot){Cd.textContent="";var d=el("div","done");var ok=st=="a";d.innerHTML=ok?'<svg viewBox="0 0 88 88"><circle class="ring" cx="44" cy="44" r="38" fill="none" stroke="currentColor" stroke-width="5"/><path class="tick" d="M27 45l11 11 23-24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>':'<svg viewBox="0 0 88 88"><circle class="ring" cx="44" cy="44" r="38" fill="none" stroke="currentColor" stroke-width="5"/><path class="tick" d="M32 32l24 24M56 32L32 56" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>';
+d.style.color=ok?"var(--ok)":"var(--mut)";var h=el("h2",null,ok?"Preventivo accettato!":"Risposta inviata");h.style.color="var(--ink)";d.appendChild(h);d.appendChild(el("div","mut",ok?((q.az&&q.az.n)||"L'azienda")+" ha ricevuto la tua conferma e ti contatterà a breve.":"Grazie per averci risposto."));
+var ct=contacts(q,ok?"Vuoi avvisare anche su WhatsApp? Il messaggio è già pronto:":"Vuoi parlarne?",ok?"Buongiorno, ho appena accettato il preventivo n. "+(q.num||"")+(q.ti?" ("+q.ti+")":"")+" di "+eur(tot)+"."+(who?" "+who:""):"Buongiorno, ho visto il preventivo n. "+(q.num||"")+" e vorrei parlarne.");if(ct){var tl=ct.querySelectorAll("a");for(var i=1;i<tl.length;i++)if(ok)tl[i].remove();if(ok&&tl[0]&&!/wa\.me/.test(tl[0].href))ct=null;else if(ok&&tl[0])tl[0].lastChild.textContent="Avvisa su WhatsApp"}if(ct)d.appendChild(ct);Cd.appendChild(d)}
+fetch(API).then(function(r){return r.json().then(function(j){return{ok:r.ok,s:r.status,j:j}})}).then(function(x){if(!x.ok){err(x.s==404?"Questo preventivo non esiste più o il link non è corretto.":"Non riesco a caricare il preventivo. Riprova tra poco.");return}draw(x.j)}).catch(function(){err("Non riesco a caricare il preventivo. Controlla la connessione e riprova.")});
+})();
+</script>
+</body>
+</html>
