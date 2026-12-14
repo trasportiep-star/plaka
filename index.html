@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&](v|t|k|cal)=/.test(location.search))location.replace("app/"+location.search+location.hash)}catch(e){}</script>
+<script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&](v|t|k|cal)=/.test(location.search))location.replace("app/"+(location.search||"?src=home")+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Giornex: preventivi su WhatsApp, tariffario e scadenze per artigiani</title>
 <meta name="description" content="L'app per artigiani, gratis per iniziare: fai il preventivo dal tariffario, lo mandi su WhatsApp, SMS o email e il cliente lo accetta online con un tocco. Più scadenze, agenda e promemoria.">
@@ -20,6 +20,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/giornex-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Giornex">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Giornex","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android, Windows, macOS","inLanguage":"it","description":"App per artigiani: preventivi da inviare su WhatsApp, SMS o email con accettazione online, tariffario con margini, scadenze, agenda e promemoria.","offers":[{"@type":"Offer","name":"Gratis","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro mensile","price":"9.90","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro annuale","price":"99","priceCurrency":"EUR"}]}</script>
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -248,7 +253,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <p class="intro">Niente fogli di Word, niente calcoli dell'IVA a mano, niente telefonate per sapere se il cliente ha deciso.</p>
     <ol class="steps">
       <li><h3>Scegli le voci dal tariffario</h3><p>I tuoi prezzi sono già salvati: tocchi le voci, metti le quantità e Giornex calcola sconti, IVA e totale.</p></li>
-      <li><h3>Mandalo come preferisci</h3><p>WhatsApp, SMS, email o PDF col tuo logo. Se il cliente è con te, lo fai accettare subito sul tuo schermo.</p></li>
+      <li><h3>Mandalo come preferisci</h3><p>WhatsApp, SMS, email o PDF, con il tuo logo se hai Pro. Se il cliente è con te, lo fai accettare subito sul tuo schermo.</p></li>
       <li><h3>Il cliente accetta, tu lo sai subito</h3><p>Apre il link, accetta con un tocco e a te arriva la notifica. Chi non risponde finisce tra i preventivi da sollecitare.</p></li>
     </ol>
   </div>
@@ -260,7 +265,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
     <p class="intro">Le immagini qui sotto sono l'app vera, come la vedi sul telefono.</p>
     <div class="feat"><div><h3>Sai sempre chi richiamare e cosa scade</h3><p>Appena apri Giornex vedi la tua giornata: cose da fare, appuntamenti, preventivi da sollecitare e scadenze vicine. Scrivi "chiamare Rossi domani alle 15" e il promemoria è fatto.</p></div><div class="shot"><img src="img/home.webp" width="390" height="844" alt="La schermata iniziale di Giornex con le cose da fare di oggi, i preventivi da sollecitare e le scadenze" loading="lazy"></div></div>
     <div class="feat"><div><h3>Un tariffario che ti dice quanto guadagni</h3><p>Scrivi una volta i prezzi di lavori e materiali, divisi per categoria. Se segni quanto ti costano, Giornex ti mostra il margine di ogni voce.</p><ul><li>Prezzi aumentati in un colpo, per esempio del 5%</li><li>Spunti le voci e il preventivo è pronto</li></ul></div><div class="shot"><img src="img/tariffario.webp" width="390" height="844" alt="Il tariffario di Giornex con categorie, prezzi, IVA e margine di ogni voce" loading="lazy"></div></div>
-    <div class="feat"><div><h3>Il cliente riceve un preventivo da azienda seria</h3><p>Con il tuo logo, i tuoi dati e le condizioni di pagamento. Lo legge dal telefono, lo accetta scrivendo il suo nome e, se vuole, ti avvisa anche su WhatsApp. Non deve scaricare niente.</p></div><div class="shot"><img src="img/cliente.webp" width="390" height="844" alt="La pagina che vede il cliente, con il preventivo e il pulsante per accettarlo" loading="lazy"></div></div>
+    <div class="feat"><div><h3>Il cliente riceve un preventivo da azienda seria</h3><p>Con i tuoi dati, le condizioni di pagamento e, con Pro, il tuo logo in alto. Lo legge dal telefono, lo accetta scrivendo il suo nome e, se vuole, ti avvisa anche su WhatsApp. Non deve scaricare niente.</p></div><div class="shot"><img src="img/cliente.webp" width="390" height="844" alt="La pagina che vede il cliente, con il preventivo e il pulsante per accettarlo" loading="lazy"></div></div>
     <div class="feat"><div><h3>Scadenze che non ti scappano più</h3><p>Assicurazione e revisione del furgone, F24, certificazioni, contratti: Giornex ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso. Le ritrovi anche nel calendario del telefono.</p></div><div class="shot"><img src="img/scadenze.webp" width="390" height="844" alt="Le scadenze in Giornex: F24, certificazione F-Gas, bollo e assicurazione del furgone" loading="lazy"></div></div>
   </div>
 </section>
@@ -289,7 +294,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
         <p class="pname">Pro mensile</p>
         <p class="big">9,90 €</p>
         <p class="psub">al mese + IVA<br>12,08 € al mese IVA inclusa</p>
-        <ul><li>Preventivi illimitati</li><li>Il cliente riceve il preventivo senza la scritta Giornex</li><li>Assistente che ti aiuta a scrivere e calcolare</li><li>Disdici quando vuoi</li></ul>
+        <ul><li>Preventivi illimitati</li><li>Il tuo logo in alto su ogni preventivo</li><li>Assistente che ti aiuta a scrivere e calcolare</li><li>Disdici quando vuoi</li></ul>
         <a class="btn go" href="app/?piano=mensile">Scegli Pro mensile</a>
       </div>
       <div class="pbox pro">

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F2436">
+<title>Pannello di controllo Giornex</title>
+<link rel="icon" href="../app/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../app/giornex-180.png">
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url(../fonts/bricolage-grotesque-latin-standard-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url(../fonts/plus-jakarta-sans-latin-wght-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{
+  --ink:#0F2436;--ink-2:#3C5266;--mut:#6B7F90;--paper:#EEF3F5;--sheet:#FFFFFF;--line:#D5E0E5;
+  --water:#0FA89B;--water-d:#0B867C;--water-l:#E7F6F4;--pencil:#F2B134;--pencil-l:#FFF7E3;--yes:#17A866;--no:#D9534F;--blue:#2A7FD4;
+  --display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:15px/1.5 var(--body);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--ink);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 16px 0}
+.top .in{max-width:1180px;margin:0 auto}
+.bar{display:flex;align-items:center;gap:12px;min-height:44px}
+.bar img{width:30px;height:30px;border-radius:8px}
+.bar h1{font:700 19px/1.1 var(--display);margin:0;flex:1;min-width:0}
+.bar h1 small{display:block;font:500 12px/1.3 var(--body);color:#AFC3CF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:0;background:rgba(255,255,255,.1);color:#fff;border-radius:10px;min-height:38px;padding:0 12px;font-weight:600;font-size:14px}
+.ib:hover{background:rgba(255,255,255,.18)}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;margin-top:8px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{border:0;background:transparent;color:#AFC3CF;padding:10px 14px 12px;font-weight:700;font-size:15px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs button[aria-selected=true]{color:#fff;border-bottom-color:var(--water)}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 60px}
+h2{font:700 22px/1.2 var(--display);margin:26px 0 12px}
+h2:first-child{margin-top:4px}
+h3{font:700 16px/1.3 var(--body);margin:0}
+.sub{color:var(--mut);font-size:13px;margin:-6px 0 14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.kpi{background:var(--sheet);border-radius:14px;padding:14px 16px;box-shadow:0 1px 0 var(--line)}
+.kpi .n{font:700 30px/1.1 var(--display);letter-spacing:-.01em}
+.kpi .l{font-size:13px;color:var(--ink-2);margin-top:4px}
+.kpi .d{font-size:12px;color:var(--mut);margin-top:2px}
+.kpi.money{background:var(--ink);color:#fff}.kpi.money .l,.kpi.money .d{color:#AFC3CF}
+.grid2{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:860px){.grid2{grid-template-columns:1fr 1fr}}
+.card{background:var(--sheet);border-radius:16px;padding:16px;box-shadow:0 1px 0 var(--line)}
+.chart svg{display:block;width:100%;height:auto}
+.chart .tot{font-size:13px;color:var(--mut);margin-top:2px}
+.funnel{display:grid;gap:8px;margin-top:10px}
+.fr{display:grid;grid-template-columns:150px 1fr 56px;align-items:center;gap:10px;font-size:14px}
+.fr .tr{height:14px;background:var(--paper);border-radius:7px;overflow:hidden}.fr .tr i{display:block;height:100%;background:var(--water);border-radius:7px}
+.fr b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tools input,.tools select{min-height:42px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;background:var(--sheet)}
+.tools input{flex:1;min-width:180px}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.p-sub{background:#DDF3E7;color:#0E7A46}.p-comp{background:#E3ECF7;color:#1F5E9E}.p-trial{background:var(--water-l);color:var(--water-d)}.p-free{background:#EDF1F3;color:var(--ink-2)}.p-f{background:var(--pencil-l);color:#8A5A00}
+.em{word-break:break-all;font-weight:600}
+.dim{color:var(--mut);font-size:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;border-radius:12px;border:0;font-weight:700;font-size:14px;text-decoration:none}
+.btn.go{background:var(--water);color:#fff}.btn.go:hover{background:var(--water-d)}
+.btn.gh{background:var(--sheet);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+.btn.del{color:var(--no)}
+.leads{display:grid;gap:12px}
+.lead{background:var(--sheet);border-radius:16px;box-shadow:0 1px 0 var(--line);overflow:hidden}
+.lead summary{list-style:none;display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer}
+.lead summary::-webkit-details-marker{display:none}
+.lead .cnt{flex:none;min-width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font:700 19px var(--display);background:var(--paper)}
+.lead.hot .cnt{background:var(--pencil-l);color:#8A5A00}
+.lead .why{font-size:13px;color:var(--mut)}
+.lead .body{padding:0 16px 16px}
+.msg{background:var(--paper);border-radius:12px;padding:12px;font-size:14px;white-space:pre-wrap;margin:8px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ul{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.ul li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-top:1px solid var(--line);padding-top:6px}
+form.nw{display:grid;gap:12px}
+label.f{display:grid;gap:5px;font-weight:600;font-size:14px}
+label.f input,label.f select,label.f textarea{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--sheet);font-weight:400;min-height:44px}
+label.f textarea{min-height:90px;resize:vertical}
+.hint{font-weight:400;font-size:12px;color:var(--mut)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:600;min-height:40px}.chk input{width:22px;height:22px;accent-color:var(--water)}
+.prev{background:#E7F6F4;box-shadow:inset 0 0 0 1.5px #A9DDD6;border-radius:16px;padding:14px 16px}
+.prev b{display:block;font-size:16px}.prev p{margin:6px 0 0;font-size:14px;color:var(--ink-2)}
+.prev .btn{margin-top:10px}
+.nl{display:grid;gap:10px;margin-top:8px}
+.ni{background:var(--sheet);border-radius:14px;padding:12px 14px;box-shadow:0 1px 0 var(--line)}
+.ni.off{opacity:.6}
+.gate{max-width:420px;margin:60px auto;background:var(--sheet);border-radius:18px;padding:24px;box-shadow:0 1px 0 var(--line)}
+.gate h2{margin-top:0}
+.gate input{width:100%;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:10px}
+.err{color:var(--no);font-size:14px;min-height:20px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;z-index:20;max-width:calc(100% - 32px)}
+.muted{color:var(--mut)}
+.load{padding:40px 0;text-align:center;color:var(--mut)}
+@media(max-width:720px){
+  table.resp thead{display:none}
+  table.resp tr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  table.resp td{border:0;padding:0}
+  table.resp td.num{text-align:left}
+  .fr{grid-template-columns:110px 1fr 44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <div class="bar"><img src="../app/giornex-180.png" alt=""><h1>Pannello di controllo<small id="who">Giornex</small></h1>
+    <button class="ib" id="reload" hidden>Aggiorna</button><a class="ib" href="../app/" style="display:inline-flex;align-items:center;text-decoration:none">App</a></div>
+  <nav class="tabs" role="tablist" id="tabs" hidden>
+    <button role="tab" data-t="numeri" aria-selected="true">Numeri</button>
+    <button role="tab" data-t="vendite" aria-selected="false">Da contattare</button>
+    <button role="tab" data-t="iscritti" aria-selected="false">Iscritti</button>
+    <button role="tab" data-t="novita" aria-selected="false">Novità e offerte</button>
+    <button role="tab" data-t="agg" aria-selected="false">Aggiornamenti</button>
+  </nav>
+</div></header>
+<main id="main"><div class="load">Carico i dati...</div></main>
+<script src="../app/config.js"></script>
+<script src="../app/vendor/supabase.js"></script>
+<script>
+(function(){
+"use strict";
+var CFG=window.PLAKA_CFG||{},FN=CFG.url+"/functions/v1/smooth-responder",SB=null,S=null,D=null,TAB="numeri",NEWS=[];
+var PRICE_M=9.90,PRICE_Y=99;
+var $=function(q){return document.querySelector(q)};
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=String(txt);return e}
+function eur(n){return n.toLocaleString("it-IT",{style:"currency",currency:"EUR"})}
+function pct(a,b){return b?Math.round(a/b*100)+"%":"–"}
+function dt(s){if(!s)return"–";var d=new Date(s);return d.toLocaleDateString("it-IT",{day:"numeric",month:"short",year:"2-digit"})}
+function ago(s){if(!s)return"mai";var g=Math.floor((Date.now()-Date.parse(s))/864e5);return g<=0?"oggi":g==1?"ieri":g+" giorni fa"}
+function toast(t){var x=el("div","toast",t);document.body.appendChild(x);setTimeout(function(){x.remove()},2600)}
+function copy(t,ok){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){toast(ok||"Copiato")}).catch(function(){prompt("Copia da qui:",t)})}
+async function call(body){var r=await fetch(FN,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+S.access_token,apikey:CFG.anon},body:JSON.stringify(body)});var j=null;try{j=await r.json()}catch(e){}if(!r.ok){var e=new Error((j&&j.error)||("errore "+r.status));e.status=r.status;throw e}return j}
+function M(){return $("#main")}
+
+// ---------- accesso
+function gate(msg){$("#tabs").hidden=true;$("#reload").hidden=true;var m=M();m.textContent="";var g=el("div","gate");g.appendChild(el("h2",null,"Accedi al pannello"));
+g.appendChild(el("p","muted","Usa lo stesso account di Giornex. Il pannello si apre solo per il titolare."));
+var f=el("form");var e=el("input");e.type="email";e.placeholder="Email";e.autocomplete="email";e.required=true;var p=el("input");p.type="password";p.placeholder="Password";p.autocomplete="current-password";p.required=true;
+var er=el("div","err",msg||"");var b=el("button","btn go","Accedi");b.type="submit";b.style.width="100%";f.appendChild(e);f.appendChild(p);f.appendChild(er);f.appendChild(b);g.appendChild(f);m.appendChild(g);
+f.onsubmit=async function(ev){ev.preventDefault();er.textContent="";b.disabled=true;try{var r=await SB.auth.signInWithPassword({email:e.value.trim(),password:p.value});if(r.error)throw r.error;S=r.data.session;start()}catch(x){er.textContent=/invalid/i.test(x.message||"")?"Email o password errati.":"Accesso non riuscito: "+(x.message||"")}b.disabled=false}}
+async function start(){$("#who").textContent=S.user.email;M().innerHTML='<div class="load">Carico i dati...</div>';
+try{await call({admin:"check"})}catch(e){if(e.status===403){var m=M();m.textContent="";var g=el("div","gate");g.appendChild(el("h2",null,"Accesso riservato"));g.appendChild(el("p","muted","Questo pannello è solo per il titolare di Giornex. Sei collegato come "+S.user.email+"."));var o=el("button","btn gh","Esci e cambia account");o.onclick=async function(){await SB.auth.signOut();S=null;gate()};g.appendChild(o);m.appendChild(g);return}gate("Non riesco a collegarmi: "+e.message);return}
+$("#tabs").hidden=false;$("#reload").hidden=false;await load()}
+async function load(){try{D=await call({admin:"stats"});try{NEWS=(await call({admin:"news_list"})).news||[]}catch(e){NEWS=[]}calc();render()}catch(e){M().textContent="";M().appendChild(el("p","err","Errore nel caricare i dati: "+e.message))}}
+
+// ---------- calcoli
+var K={};
+function calc(){var U=D.users.filter(function(u){return u.src!=="comp"}),now=Date.now(),d7=now-7*864e5,d30=now-30*864e5;
+K.U=U;K.tot=U.length;K.new7=U.filter(function(u){return Date.parse(u.created)>=d7}).length;K.new30=U.filter(function(u){return Date.parse(u.created)>=d30}).length;
+var today=new Date().toISOString().slice(0,10),w=new Date(d7).toISOString().slice(0,10),m30=new Date(d30).toISOString().slice(0,10);
+K.act1=U.filter(function(u){return u.last_seen===today}).length;K.act7=U.filter(function(u){return u.last_seen&&u.last_seen>=w}).length;K.act30=U.filter(function(u){return u.last_seen&&u.last_seen>=m30}).length;
+K.subM=U.filter(function(u){return u.src==="sub"&&u.interval==="month"}).length;K.subY=U.filter(function(u){return u.src==="sub"&&u.interval==="year"}).length;K.sub=U.filter(function(u){return u.src==="sub"}).length;
+K.mrr=K.subM*PRICE_M+K.subY*PRICE_Y/12;K.trial=U.filter(function(u){return u.src==="trial"}).length;K.free=U.filter(function(u){return u.src==="free"}).length;
+K.found=D.users.filter(function(u){return u.founder}).length;K.qm=U.reduce(function(a,u){return a+u.q_month},0);K.qt=U.reduce(function(a,u){return a+u.q_total},0);
+K.qa=U.reduce(function(a,u){return a+u.q_acc},0);K.qr=U.reduce(function(a,u){return a+u.q_rej},0);K.push=U.filter(function(u){return u.push}).length;
+K.f1=U.filter(function(u){return u.q_total>0}).length;K.f2=U.filter(function(u){return u.q_acc>0}).length;
+var sg={};D.users.forEach(function(u){var d=u.created.slice(0,10);sg[d]=(sg[d]||0)+1});K.signups=sg}
+function series(map,days){var out=[];for(var i=days-1;i>=0;i--){var d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);out.push([d,map[d]||0])}return out}
+function bars(title,data,color){var c=el("div","card chart");c.appendChild(el("h3",null,title));var tot=data.reduce(function(a,x){return a+x[1]},0);c.appendChild(el("div","tot","Totale ultimi "+data.length+" giorni: "+tot));
+var W=600,H=150,pad=22,mx=Math.max(1,Math.max.apply(null,data.map(function(x){return x[1]}))),bw=(W-4)/data.length;
+var ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+(H+pad));svg.setAttribute("role","img");svg.setAttribute("aria-label",title+": "+tot+" in "+data.length+" giorni");
+var base=document.createElementNS(ns,"line");base.setAttribute("x1",0);base.setAttribute("x2",W);base.setAttribute("y1",H);base.setAttribute("y2",H);base.setAttribute("stroke","#D5E0E5");svg.appendChild(base);
+data.forEach(function(x,i){var h=x[1]/mx*(H-18);var r=document.createElementNS(ns,"rect");r.setAttribute("x",2+i*bw+bw*.15);r.setAttribute("width",Math.max(1,bw*.7));r.setAttribute("y",H-h);r.setAttribute("height",Math.max(x[1]?2:0,h));r.setAttribute("rx",2);r.setAttribute("fill",color);
+var t=document.createElementNS(ns,"title");t.textContent=new Date(x[0]).toLocaleDateString("it-IT",{day:"numeric",month:"short"})+": "+x[1];r.appendChild(t);svg.appendChild(r)});
+[0,Math.floor(data.length/2),data.length-1].forEach(function(i){var t=document.createElementNS(ns,"text");t.setAttribute("x",Math.min(W-30,Math.max(0,2+i*bw)));t.setAttribute("y",H+16);t.setAttribute("font-size","12");t.setAttribute("fill","#6B7F90");t.textContent=new Date(data[i][0]).toLocaleDateString("it-IT",{day:"numeric",month:"short"});svg.appendChild(t)});
+var mt=document.createElementNS(ns,"text");mt.setAttribute("x",W-2);mt.setAttribute("y",12);mt.setAttribute("text-anchor","end");mt.setAttribute("font-size","12");mt.setAttribute("fill","#6B7F90");mt.textContent="max "+mx;svg.appendChild(mt);
+c.appendChild(svg);return c}
+function kpi(n,l,d,cls){var k=el("div","kpi"+(cls?" "+cls:""));k.appendChild(el("div","n",n));k.appendChild(el("div","l",l));if(d)k.appendChild(el("div","d",d));return k}
+function planPill(u){var s=el("span","pill p-"+u.src,{sub:u.interval==="year"?"Pro annuale":"Pro mensile",comp:"Titolare",trial:u.founder?"Socio "+u.founder:"In prova",free:"Gratis"}[u.src]);if(u.src==="trial"&&u.founder)s.className="pill p-f";return s}
+
+// ---------- schede
+function render(){document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===TAB?"true":"false")});var m=M();m.textContent="";
+({numeri:vNumeri,vendite:vVendite,iscritti:vIscritti,novita:vNovita,agg:vAgg})[TAB](m)}
+function vNumeri(m){m.appendChild(el("h2",null,"Come sta andando"));m.appendChild(el("p","sub","Dati aggiornati al "+new Date(D.now).toLocaleString("it-IT")+". Il tuo account non è contato."));
+var g=el("div","kpis");
+g.appendChild(kpi(eur(K.mrr),"Incasso al mese (IVA esclusa)",K.sub+" paganti: "+K.subM+" mensili, "+K.subY+" annuali","money"));
+g.appendChild(kpi(K.tot,"Iscritti",K.new7+" negli ultimi 7 giorni"));
+g.appendChild(kpi(K.act7,"Attivi negli ultimi 7 giorni",K.act1+" oggi, "+K.act30+" in 30 giorni"));
+g.appendChild(kpi(K.found+" / "+D.founders_total,"Soci fondatori",(D.founders_total-K.found)+" posti rimasti"));
+g.appendChild(kpi(K.trial,"In prova Pro","soci compresi"));
+g.appendChild(kpi(K.free,"Sul piano Gratis",pct(K.sub,K.tot)+" degli iscritti paga"));
+g.appendChild(kpi(K.qm,"Preventivi inviati questo mese",K.qt+" in tutto"));
+g.appendChild(kpi(pct(K.qa,K.qa+K.qr),"Preventivi accettati",K.qa+" sì e "+K.qr+" no dai clienti"));
+g.appendChild(kpi(K.push,"Con le notifiche attive","su "+K.tot+" iscritti"));
+m.appendChild(g);
+m.appendChild(el("h2",null,"Andamento"));var c=el("div","grid2");
+c.appendChild(bars("Nuovi iscritti al giorno",series(K.signups,30),"#0FA89B"));
+c.appendChild(bars("Persone che hanno aperto l'app",series(D.active_daily,30),"#2A7FD4"));
+c.appendChild(bars("Preventivi inviati online",series(D.quotes_daily,30),"#F2B134"));
+c.appendChild(bars("Preventivi accettati dai clienti",series(D.accepted_daily,30),"#17A866"));m.appendChild(c);
+m.appendChild(el("h2",null,"Dall'iscrizione al pagamento"));var f=el("div","card");f.appendChild(el("p","dim","Quanti iscritti arrivano a ogni passo. Dove la barra crolla c'è da lavorare."));var fu=el("div","funnel");
+[["Iscritti",K.tot],["Hanno inviato un preventivo",K.f1],["Hanno avuto un sì",K.f2],["Pagano Pro",K.sub]].forEach(function(x){var r=el("div","fr");r.appendChild(el("span",null,x[0]));var t=el("div","tr"),i=el("i");i.style.width=(K.tot?x[1]/K.tot*100:0)+"%";t.appendChild(i);r.appendChild(t);r.appendChild(el("b",null,x[1]));fu.appendChild(r)});f.appendChild(fu);m.appendChild(f);
+m.appendChild(el("h2",null,"Da dove arrivano"));var src={};K.U.forEach(function(u){var k=u.ref||"non registrato";var o=src[k]||(src[k]={n:0,p:0,q:0});o.n++;if(u.src==="sub")o.p++;if(u.q_total)o.q++});
+var card=el("div","card"),t=el("table"),th=el("thead"),hr=el("tr");["Provenienza","Iscritti","Usano i preventivi","Paganti"].forEach(function(h,i){var x=el("th",i?"num":"",h);hr.appendChild(x)});th.appendChild(hr);t.appendChild(th);var tb=el("tbody");
+Object.keys(src).sort(function(a,b){return src[b].n-src[a].n}).forEach(function(k){var r=el("tr");r.appendChild(el("td",null,srcName(k)));r.appendChild(el("td","num",src[k].n));r.appendChild(el("td","num",src[k].q));r.appendChild(el("td","num",src[k].p));tb.appendChild(r)});
+if(!K.U.length){var r=el("tr"),td=el("td","muted","Ancora nessun iscritto.");td.colSpan=4;r.appendChild(td);tb.appendChild(r)}t.appendChild(tb);card.appendChild(t);
+card.appendChild(el("p","dim","Per sapere quanto rende ogni canale, nei link che pubblichi aggiungi ?ref= seguito da un nome, per esempio giornex.com/?ref=fb-idraulici."));m.appendChild(card)}
+function srcName(k){return({"fb":"Facebook","ig":"Instagram","tiktok":"TikTok","diretto":"Diretto (link scritto a mano)","sito-hero":"Sito, bottone in alto","sito-fine":"Sito, bottone in fondo","sito-gratis":"Sito, piano Gratis","preventivo":"Dal piè di pagina di un preventivo","non registrato":"Non registrato (iscritti prima di oggi)"})[k]||k}
+
+// liste per vendere
+function leads(){var U=K.U,now=Date.now(),D3=3*864e5;return[
+{t:"Hanno finito i preventivi gratis",why:"Piano Gratis, 3 preventivi su 3 usati questo mese: sono i più pronti a pagare.",hot:1,u:U.filter(function(u){return u.src==="free"&&u.q_month>=D.free_quotes}),
+ msg:"Ciao, sono il titolare di Giornex. Ho visto che questo mese hai già usato tutti e 3 i preventivi gratuiti: vuol dire che l'app ti serve davvero!\nCon Giornex Pro hai preventivi illimitati, il tuo logo in alto su ogni preventivo e l'assistente che li scrive per te. Costa 9,90 € al mese + IVA, oppure 99 € all'anno + IVA (2 mesi gratis).\nLo attivi da Account > Passa a Giornex Pro. Se hai domande rispondimi pure qui."},
+{t:"Prova Pro in scadenza",why:"La prova finisce entro 3 giorni. Ricordaglielo prima che torni a Gratis.",hot:1,u:U.filter(function(u){return u.src==="trial"&&!u.founder&&Date.parse(u.trial_end)-now<=D3}),
+ msg:"Ciao, la tua prova di Giornex Pro finisce tra pochi giorni. Se vuoi continuare con preventivi illimitati e il tuo logo sui preventivi, puoi attivare Pro da Account > Passa a Giornex Pro: 9,90 € al mese o 99 € all'anno, + IVA.\nSe qualcosa non ti convince, dimmelo: mi aiuta a migliorare l'app."},
+{t:"Soci fondatori in scadenza",why:"I 3 mesi gratis finiscono entro 14 giorni. Offrigli di restare.",hot:1,u:U.filter(function(u){return u.src==="trial"&&u.founder&&Date.parse(u.trial_end)-now<=14*864e5}),
+ msg:"Ciao, sei stato tra i primi 100 soci fondatori di Giornex, grazie! I tuoi 3 mesi di Pro gratis finiscono a breve.\nPer restare su Pro: Account > Passa a Giornex Pro. Con l'annuale (99 €) risparmi 19,80 € rispetto al mensile."},
+{t:"Usano tanto ma non pagano",why:"Non sono su Pro ma hanno aperto l'app almeno 5 giorni o inviato almeno 5 preventivi.",u:U.filter(function(u){return u.src!=="sub"&&(u.days_active>=5||u.q_total>=5)}),
+ msg:"Ciao, vedo che usi Giornex spesso, mi fa piacere! Se vuoi provare le funzioni Pro (preventivi illimitati, il tuo logo sui preventivi, assistente che scrive le voci) le trovi in Account > Passa a Giornex Pro."},
+{t:"Mensili da passare all'annuale",why:"Pagano il mensile: con l'annuale risparmiano 19,80 € e tu incassi subito l'anno.",u:U.filter(function(u){return u.src==="sub"&&u.interval==="month"&&!u.cancel}),
+ msg:"Ciao, grazie per usare Giornex Pro! Lo sapevi che con il piano annuale paghi 99 € invece di 118,80 € (+ IVA)? Risparmi 19,80 € all'anno. Puoi cambiare da Account > Gestisci abbonamento."},
+{t:"Pagamento non riuscito",why:"L'ultimo rinnovo non è passato: rischiano di perdere Pro.",hot:1,u:U.filter(function(u){return u.past_due}),
+ msg:"Ciao, l'ultimo pagamento di Giornex Pro non è andato a buon fine. Per non perdere Pro aggiorna la carta da Account > Gestisci abbonamento. Grazie!"},
+{t:"Hanno disdetto",why:"Pro resta attivo fino alla scadenza: chiedigli perché, è oro per migliorare.",u:U.filter(function(u){return u.src==="sub"&&u.cancel}),
+ msg:"Ciao, ho visto che hai disdetto Giornex Pro. Mi diresti in una riga cosa non andava? Leggo tutto personalmente e lo uso per migliorare l'app."},
+{t:"Iscritti ma non la usano",why:"Iscritti da più di 2 giorni, nessun preventivo e al massimo un'apertura. Mandagli un aiuto per partire.",u:U.filter(function(u){return u.q_total===0&&u.days_active<=1&&now-Date.parse(u.created)>2*864e5}),
+ msg:"Ciao, ti sei iscritto a Giornex ma forse non hai ancora avuto tempo di provarlo. In 2 minuti: apri Preventivi, tocca +, scrivi le voci e premi Invia: il cliente lo riceve su WhatsApp e lo accetta con un tocco.\nSe ti blocchi da qualche parte rispondimi qui, ti aiuto io."}]}
+function vVendite(m){m.appendChild(el("h2",null,"Chi contattare oggi"));m.appendChild(el("p","sub","Ogni lista ha già il messaggio pronto. Copia gli indirizzi, incolla il testo e invia dalla tua email. Scrivi solo a chi è iscritto a Giornex."));
+var L=el("div","leads");leads().forEach(function(x){var d=el("details","lead"+(x.hot&&x.u.length?" hot":""));var s=el("summary");s.appendChild(el("span","cnt",x.u.length));var w=el("div");w.appendChild(el("h3",null,x.t));w.appendChild(el("div","why",x.why));s.appendChild(w);d.appendChild(s);
+var b=el("div","body");if(!x.u.length)b.appendChild(el("p","muted","Nessuno per ora."));else{var r=el("div","row");var c1=el("button","btn gh sm","Copia gli indirizzi email");c1.onclick=function(){copy(x.u.map(function(u){return u.email}).join(", "),"Indirizzi copiati")};r.appendChild(c1);
+var c2=el("button","btn gh sm","Copia il messaggio");c2.onclick=function(){copy(x.msg,"Messaggio copiato")};r.appendChild(c2);
+if(x.u.length===1){var a=el("a","btn go sm","Scrivi");a.href="mailto:"+encodeURIComponent(x.u[0].email)+"?subject="+encodeURIComponent("Giornex")+"&body="+encodeURIComponent(x.msg);r.appendChild(a)}b.appendChild(r);
+b.appendChild(el("div","msg",x.msg));var ul=el("ul","ul");x.u.slice(0,100).forEach(function(u){var li=el("li");li.appendChild(el("span","em",u.email));li.appendChild(el("span","dim",u.q_month+" prev. questo mese, usata "+ago(u.last_seen)));ul.appendChild(li)});b.appendChild(ul)}
+d.appendChild(b);L.appendChild(d)});m.appendChild(L)}
+
+var QF="",PF="";
+function vIscritti(m){m.appendChild(el("h2",null,"Iscritti"));var tl=el("div","tools");var q=el("input");q.type="search";q.placeholder="Cerca per email o provenienza";q.value=QF;
+var sel=el("select");[["","Tutti i piani"],["sub","Paganti"],["trial","In prova"],["founder","Soci fondatori"],["free","Gratis"]].forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];sel.appendChild(op)});sel.value=PF;
+var ex=el("button","btn gh","Scarica CSV");tl.appendChild(q);tl.appendChild(sel);tl.appendChild(ex);m.appendChild(tl);var box=el("div","card");m.appendChild(box);
+function list(){QF=q.value;PF=sel.value;var s=QF.toLowerCase().trim();var U=K.U.filter(function(u){if(PF==="founder"&&!u.founder)return false;if(PF&&PF!=="founder"&&u.src!==PF)return false;return!s||u.email.toLowerCase().indexOf(s)>-1||(u.ref||"").toLowerCase().indexOf(s)>-1}).sort(function(a,b){return Date.parse(b.created)-Date.parse(a.created)});
+box.textContent="";box.appendChild(el("p","dim",U.length+(U.length==1?" iscritto":" iscritti")));var t=el("table","resp"),th=el("thead"),hr=el("tr");["Email","Piano","Iscritto","Ultimo uso","Preventivi (mese / tot)","Provenienza"].forEach(function(h,i){hr.appendChild(el("th",i==4?"num":"",h))});th.appendChild(hr);t.appendChild(th);var tb=el("tbody");
+U.slice(0,500).forEach(function(u){var r=el("tr"),e=el("td");var a=el("a","em",u.email);a.href="mailto:"+encodeURIComponent(u.email);e.appendChild(a);if(!u.confirmed){e.appendChild(el("div","dim","email non confermata"))}r.appendChild(e);var p=el("td");p.appendChild(planPill(u));r.appendChild(p);
+r.appendChild(el("td","dim",dt(u.created)));r.appendChild(el("td","dim",ago(u.last_seen)));r.appendChild(el("td","num",u.q_month+" / "+u.q_total));r.appendChild(el("td","dim",srcName(u.ref||"non registrato")));tb.appendChild(r)});t.appendChild(tb);box.appendChild(t);return U}
+q.oninput=list;sel.onchange=list;ex.onclick=function(){var U=list();var rows=[["email","piano","socio","iscritto","ultimo_uso","preventivi_mese","preventivi_totali","accettati","provenienza"]].concat(U.map(function(u){return[u.email,u.src==="sub"?"pro-"+u.interval:u.src,u.founder||"",u.created.slice(0,10),u.last_seen||"",u.q_month,u.q_total,u.q_acc,u.ref||""]}));
+var csv=rows.map(function(r){return r.map(function(v){v=String(v);if(/^[=+\-@]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'}).join(";")}).join("\r\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+csv],{type:"text/csv"}));a.download="iscritti-giornex-"+new Date().toISOString().slice(0,10)+".csv";a.click()};list()}
+
+// novità
+var AUD=[["all","Tutti"],["nopay","Tutti quelli che non pagano"],["guest","Chi usa l'app senza account"],["free","Piano Gratis"],["trial","In prova (soci compresi)"],["pro","Paganti"]];
+var LNK=[["","Nessun bottone"],["#pro","Apri la scelta del piano Pro"],["#preventivi","Apri Preventivi"],["#tariffario","Apri Tariffario"],["#agenda","Apri Agenda"],["#scadenze","Apri Scadenze"],["#account","Apri Account"],["url","Un sito (link esterno)"]];
+function audName(a){var x=AUD.filter(function(y){return y[0]===a})[0];return x?x[1]:a}
+function vNovita(m,edit){m.appendChild(el("h2",null,edit?"Modifica la novità":"Scrivi una novità o un'offerta"));m.appendChild(el("p","sub","Compare in alto nella Home dell'app, solo alle persone che scegli. Chi la chiude non la rivede."));
+var n=edit||{title:"",body:"",cta:"",link:"",aud:"all",active:true,until:null};var g=el("div","grid2"),fc=el("div","card"),f=el("form","nw");
+function fld(lbl,node,hint){var l=el("label","f");l.appendChild(document.createTextNode(lbl));l.appendChild(node);if(hint)l.appendChild(el("span","hint",hint));f.appendChild(l);return node}
+var ti=el("input");ti.maxLength=80;ti.value=n.title;fld("Titolo",ti,"Corto e chiaro, per esempio: Nuovo: importa il listino da Excel");
+var bo=el("textarea");bo.maxLength=400;bo.value=n.body;fld("Testo",bo,"Una o due frasi.");
+var au=el("select");AUD.forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];au.appendChild(op)});au.value=n.aud;fld("Chi la vede",au);
+var lk=el("select");LNK.forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];lk.appendChild(op)});var isUrl=/^https:/.test(n.link);lk.value=isUrl?"url":n.link;fld("Bottone",lk);
+var ur=el("input");ur.type="url";ur.placeholder="https://...";ur.value=isUrl?n.link:"";var urL=fld("Indirizzo del sito",ur);
+var ct=el("input");ct.maxLength=30;ct.value=n.cta;fld("Scritta sul bottone",ct,"Per esempio: Scopri Pro, Prova adesso");
+var un=el("input");un.type="date";un.value=n.until?n.until.slice(0,10):"";fld("Mostrala fino al (facoltativo)",un);
+var ac=el("label","chk"),acb=el("input");acb.type="checkbox";acb.checked=n.active!==false;ac.appendChild(acb);ac.appendChild(document.createTextNode("Attiva (visibile nell'app)"));f.appendChild(ac);
+var er=el("div","err");f.appendChild(er);var r=el("div","row"),sv=el("button","btn go",edit?"Salva le modifiche":"Pubblica nell'app");sv.type="submit";r.appendChild(sv);if(edit){var an=el("button","btn gh","Annulla");an.type="button";an.onclick=function(){render()};r.appendChild(an)}f.appendChild(r);fc.appendChild(f);g.appendChild(fc);
+var pc=el("div","card");pc.appendChild(el("h3",null,"Anteprima"));pc.appendChild(el("p","dim","Così la vedono nell'app."));var pv=el("div","prev");pc.appendChild(pv);g.appendChild(pc);m.appendChild(g);
+function link(){return lk.value==="url"?ur.value.trim():lk.value}
+function up(){urL.parentNode.style.display=lk.value==="url"?"":"none";ct.parentNode.style.display=lk.value?"":"none";pv.textContent="";pv.appendChild(el("b",null,ti.value||"Titolo della novità"));if(bo.value)pv.appendChild(el("p",null,bo.value));if(lk.value&&ct.value){var b=el("span","btn go sm",ct.value);pv.appendChild(b)}}
+[ti,bo,ct,ur].forEach(function(x){x.oninput=up});lk.onchange=up;up();
+f.onsubmit=async function(ev){ev.preventDefault();er.textContent="";var L=link();if(!ti.value.trim()){er.textContent="Scrivi un titolo.";return}if(lk.value==="url"&&!/^https:\/\/\S+$/.test(L)){er.textContent="L'indirizzo deve iniziare con https://";return}if(lk.value&&!ct.value.trim()){er.textContent="Scrivi la scritta sul bottone.";return}
+sv.disabled=true;try{await call({admin:"news_save",news:{id:edit?edit.id:0,title:ti.value,body:bo.value,cta:lk.value?ct.value:"",link:L,aud:au.value,active:acb.checked,until:un.value?un.value+"T23:59:59":null}});NEWS=(await call({admin:"news_list"})).news||[];toast(edit?"Novità aggiornata":"Novità pubblicata");render()}catch(x){er.textContent="Non salvata: "+x.message;sv.disabled=false}};
+if(edit)return;
+m.appendChild(el("h2",null,"Novità pubblicate"));var nl=el("div","nl");if(!NEWS.length)nl.appendChild(el("p","muted","Nessuna novità per ora."));
+NEWS.forEach(function(x){var exp=x.until&&Date.parse(x.until)<Date.now();var c=el("div","ni"+(x.active&&!exp?"":" off"));c.appendChild(el("h3",null,x.title));if(x.body)c.appendChild(el("p","dim",x.body));
+c.appendChild(el("p","dim",audName(x.aud)+", "+(exp?"scaduta":x.active?"attiva":"spenta")+", creata il "+dt(x.created_at)+(x.until?", fino al "+dt(x.until):"")));var r=el("div","row");
+var tg=el("button","btn gh sm",x.active?"Spegni":"Accendi");tg.onclick=async function(){tg.disabled=true;try{await call({admin:"news_save",news:Object.assign({},x,{active:!x.active})});NEWS=(await call({admin:"news_list"})).news||[];render()}catch(e){toast("Errore: "+e.message);tg.disabled=false}};r.appendChild(tg);
+var ed=el("button","btn gh sm","Modifica");ed.onclick=function(){var mm=M();mm.textContent="";vNovita(mm,x);window.scrollTo(0,0)};r.appendChild(ed);
+var dl=el("button","btn gh sm del","Elimina");dl.onclick=async function(){if(!confirm("Eliminare la novità \""+x.title+"\"?"))return;try{await call({admin:"news_del",id:x.id});NEWS=NEWS.filter(function(y){return y.id!==x.id});render()}catch(e){toast("Errore: "+e.message)}};r.appendChild(dl);c.appendChild(r);nl.appendChild(c)});m.appendChild(nl)}
+
+// aggiornamenti
+function vAgg(m){m.appendChild(el("h2",null,"Aggiornamenti"));m.appendChild(el("p","sub","Versione dell'app pubblicata e ultime modifiche al sito e all'app."));var c=el("div","card"),v=el("p",null,"Controllo la versione...");c.appendChild(v);m.appendChild(c);
+fetch("../app/sw.js?nocache="+Date.now()).then(function(r){return r.text()}).then(function(t){var x=t.match(/giornex-v(\d+)/);v.textContent=x?"Versione dell'app online: "+x[1]+". Chi ha l'app aperta riceve l'aggiornamento al prossimo avvio.":"Versione non trovata."}).catch(function(){v.textContent="Non riesco a leggere la versione."});
+var c2=el("div","card");c2.style.marginTop="12px";c2.appendChild(el("h3",null,"Ultime modifiche pubblicate"));var ul=el("ul","ul");c2.appendChild(ul);m.appendChild(c2);
+fetch("https://api.github.com/repos/trasportiep-star/plaka/commits?per_page=10").then(function(r){return r.json()}).then(function(a){if(!Array.isArray(a))throw 0;a.forEach(function(x){var li=el("li");li.appendChild(el("span",null,(x.commit.message||"").split("\n")[0]));li.appendChild(el("span","dim",dt(x.commit.author&&x.commit.author.date)));ul.appendChild(li)})}).catch(function(){ul.appendChild(el("li","muted","Elenco non disponibile ora."))});
+var c3=el("div","card");c3.style.marginTop="12px";c3.appendChild(el("h3",null,"Vuoi avvisare tutti di una novità?"));c3.appendChild(el("p","dim","Scrivila in Novità e offerte: compare nella Home dell'app."));var b=el("button","btn go sm","Scrivi una novità");b.onclick=function(){TAB="novita";render()};c3.appendChild(b);m.appendChild(c3)}
+
+document.getElementById("tabs").addEventListener("click",function(e){var b=e.target.closest("button[data-t]");if(!b)return;TAB=b.dataset.t;render();window.scrollTo(0,0)});
+document.getElementById("reload").onclick=function(){M().innerHTML='<div class="load">Aggiorno...</div>';load()};
+try{SB=window.supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}})}catch(e){M().textContent="Servizio non disponibile.";return}
+SB.auth.getSession().then(function(r){S=r.data&&r.data.session;if(S)start();else gate()});
+SB.auth.onAuthStateChange(function(ev,s){if(s)S=s;if(ev==="SIGNED_OUT"){S=null;gate()}});
+})();
+</script>
+</body>
+</html>

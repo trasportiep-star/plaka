@@ -221,8 +221,10 @@ async function handleQuotePublic(req, tok) {
   if (!row) return j({ error: "not_found" }, 404);
   if (req.method === "GET") {
     let pro = false;
-    try { const { data: au } = await db.auth.admin.getUserById(row.user_id); if (au && au.user) pro = (await planFor(db, au.user)).plan === "pro"; } catch (_e) { pro = false; }
-    return j({ q: row.data, status: row.status, acc_name: row.acc_name, answered_at: row.answered_at, pro });
+    try { const { data: au } = await db.auth.admin.getUserById(row.user_id); if (au && au.user) pro = (await planFor(db, au.user, false)).plan === "pro"; } catch (_e) { pro = false; }
+    const q = row.data && typeof row.data === "object" ? { ...row.data } : {};
+    if (!pro && q.az && typeof q.az === "object") q.az = { ...q.az, logo: "" };
+    return j({ q, status: row.status, acc_name: row.acc_name, answered_at: row.answered_at, pro });
   }
   let body; try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
   const ok = body && body.answer === "a" ? "a" : body && body.answer === "r" ? "r" : "";
@@ -242,7 +244,8 @@ async function handleQuotePublic(req, tok) {
 
 // ---- abbonamenti: prova di 14 giorni, piano Gratis (3 preventivi online al mese) e Pro via Stripe
 const TRIAL_DAYS = 14, FREE_QUOTES = 3, FOUNDER_SEATS = 100, FOUNDER_DAYS = 90;
-async function founderSeat(db, uid) {
+async function founderSeat(db, uid, claim = true) {
+  if (!claim) { try { const { data } = await db.from("billing_founders").select("seat,created_at").eq("user_id", uid).maybeSingle(); return data ? { seat: Number(data.seat), at: data.created_at } : null; } catch (_e) { return null; } }
   try { const { data, error } = await db.rpc("claim_founder", { p_uid: uid, p_max: FOUNDER_SEATS }); if (error) return null; return data ? { seat: Number(data.seat), at: data.at } : null; }
   catch (_e) { return null; }
 }
@@ -251,7 +254,7 @@ async function foundersLeft(db) {
   catch (_e) { return null; }
 }
 function monthStartIso() { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString(); }
-async function planFor(db, user) {
+async function planFor(db, user, claim = true) {
   const uid = user.id;
   const [{ data: comp }, { data: bc }] = await Promise.all([
     db.from("billing_comp").select("user_id").eq("user_id", uid).maybeSingle(),
@@ -262,7 +265,7 @@ async function planFor(db, user) {
   const created = Date.parse(user.created_at || "") || Date.now();
   let trialEnd = new Date(created + TRIAL_DAYS * 864e5).toISOString();
   const subOk = !!(sub && ["active", "trialing", "past_due"].indexOf(sub.status) > -1 && (!sub.period_end || Date.parse(sub.period_end) + 3 * 864e5 > Date.now()));
-  const fs = comp || subOk ? null : await founderSeat(db, uid);
+  const fs = comp || subOk ? null : await founderSeat(db, uid, claim);
   if (fs) { const fe = (Date.parse(fs.at || "") || Date.now()) + FOUNDER_DAYS * 864e5; if (fe > Date.parse(trialEnd)) trialEnd = new Date(fe).toISOString(); }
   const inTrial = Date.now() < Date.parse(trialEnd);
   const source = comp ? "comp" : subOk ? "sub" : inTrial ? "trial" : "free";
@@ -313,6 +316,98 @@ async function handleStripe(req) {
   return j({ received: true });
 }
 
+
+// ---- PANNELLO DI CONTROLLO (solo per gli utenti in app_admins)
+const NEWS_AUD = ["all", "guest", "free", "trial", "pro", "nopay"];
+function dayIso(t) { return new Date(t).toISOString().slice(0, 10); }
+async function allRows(db, table, cols, build) {
+  const out = []; const step = 1000;
+  for (let from = 0; from < 50000; from += step) {
+    let q = db.from(table).select(cols); if (build) q = build(q);
+    const { data, error } = await q.range(from, from + step - 1);
+    if (error) return out; out.push(...(data || [])); if (!data || data.length < step) break;
+  }
+  return out;
+}
+async function isAdmin(db, uid) {
+  try { const { data, error } = await db.from("app_admins").select("user_id").eq("user_id", uid).maybeSingle(); return !error && !!data; } catch (_e) { return false; }
+}
+async function adminStats(db) {
+  const users = [];
+  for (let page = 1; page <= 50; page++) {
+    const { data, error } = await db.auth.admin.listUsers({ page, perPage: 1000 });
+    if (error || !data) break; const list = data.users || []; users.push(...list); if (list.length < 1000) break;
+  }
+  const since = dayIso(Date.now() - 90 * 864e5);
+  const [comp, cust, subs, founders, quotes, days, push] = await Promise.all([
+    allRows(db, "billing_comp", "user_id"),
+    allRows(db, "billing_customers", "user_id,customer"),
+    allRows(db, "billing_subs", "customer,status,interval,period_end,cancel_at_period_end"),
+    allRows(db, "billing_founders", "user_id,seat,created_at"),
+    allRows(db, "quotes_pub", "user_id,status,created_at,answered_at"),
+    allRows(db, "app_days", "user_id,day", (q) => q.gte("day", since)),
+    allRows(db, "push_subs", "user_id"),
+  ]);
+  const now = Date.now(), m0 = Date.parse(monthStartIso());
+  const compS = new Set(comp.map((r) => r.user_id));
+  const custOf = new Map(cust.map((r) => [r.user_id, r.customer]));
+  const subOf = new Map(subs.map((r) => [r.customer, r]));
+  const fOf = new Map(founders.map((r) => [r.user_id, r]));
+  const pushS = new Set(push.map((r) => r.user_id));
+  const qBy = new Map(), seen = new Map();
+  for (const q of quotes) { const o = qBy.get(q.user_id) || { t: 0, m: 0, a: 0, r: 0 }; o.t++; if (Date.parse(q.created_at) >= m0) o.m++; if (q.status === "a") o.a++; if (q.status === "r") o.r++; qBy.set(q.user_id, o); }
+  for (const d of days) { const p = seen.get(d.user_id); if (!p || d.day > p.last) seen.set(d.user_id, { last: d.day, n: (p ? p.n : 0) + 1 }); else p.n++; }
+  const rows = users.map((u) => {
+    const sub = subOf.get(custOf.get(u.id) || "") || null;
+    const subOk = !!(sub && ["active", "trialing", "past_due"].indexOf(sub.status) > -1 && (!sub.period_end || Date.parse(sub.period_end) + 3 * 864e5 > now));
+    const f = fOf.get(u.id) || null;
+    let te = (Date.parse(u.created_at) || now) + TRIAL_DAYS * 864e5;
+    if (f) te = Math.max(te, (Date.parse(f.created_at) || now) + FOUNDER_DAYS * 864e5);
+    const src = compS.has(u.id) ? "comp" : subOk ? "sub" : te > now ? "trial" : "free";
+    const q = qBy.get(u.id) || { t: 0, m: 0, a: 0, r: 0 }, sn = seen.get(u.id);
+    const md = u.user_metadata || {};
+    return { id: u.id, email: u.email || "", created: u.created_at, confirmed: !!(u.email_confirmed_at || u.confirmed_at), last_login: u.last_sign_in_at || null,
+      last_seen: sn ? sn.last : null, days_active: sn ? sn.n : 0, ref: typeof md.ref === "string" ? md.ref.slice(0, 60) : "", src, trial_end: new Date(te).toISOString(),
+      founder: f ? f.seat : null, interval: subOk ? sub.interval : null, cancel: subOk ? !!sub.cancel_at_period_end : false, past_due: subOk && sub.status === "past_due",
+      q_month: q.m, q_total: q.t, q_acc: q.a, q_rej: q.r, push: pushS.has(u.id) };
+  });
+  const qDaily = {}, aDaily = {}, dau = {};
+  for (const q of quotes) { const d = dayIso(Date.parse(q.created_at)); if (d >= since) qDaily[d] = (qDaily[d] || 0) + 1; if (q.status === "a" && q.answered_at) { const a = dayIso(Date.parse(q.answered_at)); if (a >= since) aDaily[a] = (aDaily[a] || 0) + 1; } }
+  for (const d of days) dau[d.day] = (dau[d.day] || 0) + 1;
+  return { now: new Date(now).toISOString(), users: rows, quotes_daily: qDaily, accepted_daily: aDaily, active_daily: dau, founders_total: FOUNDER_SEATS, trial_days: TRIAL_DAYS, free_quotes: FREE_QUOTES };
+}
+function cleanNews(n) {
+  const t = (v, k) => (typeof v === "string" ? v.trim().slice(0, k) : "");
+  const link = t(n.link, 300);
+  const okLink = !link || /^https:\/\/[^\s]+$/.test(link) || /^#(pro|account|preventivi|tariffario|agenda|scadenze)$/.test(link);
+  const out = { title: t(n.title, 80), body: t(n.body, 400), cta: t(n.cta, 30), link: okLink ? link : "", aud: NEWS_AUD.indexOf(n.aud) > -1 ? n.aud : "all", active: n.active !== false,
+    until: n.until && !isNaN(Date.parse(n.until)) ? new Date(n.until).toISOString() : null };
+  return out.title ? out : null;
+}
+async function handleAdmin(db, user, body) {
+  const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json" } });
+  if (!(await isAdmin(db, user.id))) return j({ error: "forbidden" }, 403);
+  const a = String(body.admin || "");
+  if (a === "check") return j({ ok: true });
+  if (a === "stats") return j(await adminStats(db));
+  if (a === "news_list") { const { data, error } = await db.from("app_news").select("*").order("created_at", { ascending: false }).limit(100); return error ? j({ error: "db" }, 500) : j({ news: data || [] }); }
+  if (a === "news_save") {
+    const n = cleanNews(body.news || {}); if (!n) return j({ error: "title" }, 400);
+    const id = Number(body.news && body.news.id) || 0;
+    const r = id ? await db.from("app_news").update(n).eq("id", id) : await db.from("app_news").insert(n);
+    return r.error ? j({ error: "db" }, 500) : j({ ok: true });
+  }
+  if (a === "news_del") { const id = Number(body.id) || 0; if (!id) return j({ error: "bad" }, 400); const r = await db.from("app_news").delete().eq("id", id); return r.error ? j({ error: "db" }, 500) : j({ ok: true }); }
+  return j({ error: "bad" }, 400);
+}
+async function publicNews(db) {
+  try {
+    const { data, error } = await db.from("app_news").select("id,title,body,cta,link,aud,until,created_at").eq("active", true).order("created_at", { ascending: false }).limit(10);
+    if (error) return [];
+    return (data || []).filter((n) => !n.until || Date.parse(n.until) > Date.now()).slice(0, 5).map(({ until: _u, ...n }) => n);
+  } catch (_e) { return []; }
+}
+
 async function handleAi(req) {
   const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json" } });
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
@@ -324,7 +419,13 @@ async function handleAi(req) {
   if (ue || !u || !u.user) return j({ error: "login" }, 401);
   let body;
   try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
-  if (body && body.plan) return j(await planFor(db, u.user));
+  if (body && body.admin) return await handleAdmin(db, u.user, body);
+  if (body && body.plan) {
+    try { await db.from("app_days").upsert({ user_id: u.user.id, day: dayIso(Date.now()) }, { onConflict: "user_id,day", ignoreDuplicates: true }); } catch (_e) { /* statistiche: non bloccare */ }
+    const pl = await planFor(db, u.user);
+    if (await isAdmin(db, u.user.id)) pl.admin = true;
+    return j(pl);
+  }
   if (body && body.deleteAccount) {
     const uid = u.user.id;
     const pl = await planFor(db, u.user);
@@ -394,6 +495,7 @@ Deno.serve(async (req) => {
   try {
     const qs = new URL(req.url).searchParams;
     if (qs.get("pq")) return await handleQuotePublic(req, qs.get("pq"));
+    if (req.method === "GET" && qs.get("news")) { const db = svc(); const news = db ? await publicNews(db) : []; return new Response(JSON.stringify({ news }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=120" } }); }
     if (req.method === "GET" && qs.get("soci")) { const db = svc(); const left = db ? await foundersLeft(db) : null; return new Response(JSON.stringify({ left, total: FOUNDER_SEATS }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } }); }
     if (req.method === "GET") { const c = qs.get("cal"); if (c) return await handleCalFeed(c); return new Response("ok"); }
     if (req.headers.get("x-cron-secret")) return await handle(req);

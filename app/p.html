@@ -53,17 +53,17 @@ label{font-size:13px;font-weight:600;color:var(--mut)}
 .done{text-align:center;padding:26px 10px}.done>svg{width:88px;height:88px}.done h2{font:800 26px 'Bricolage Grotesque',system-ui,sans-serif;margin:10px 0 4px}
 .ring{stroke-dasharray:240;stroke-dashoffset:240;animation:dr .7s ease-out forwards}.tick{stroke-dasharray:60;stroke-dashoffset:60;animation:dr .45s .55s ease-out forwards}@keyframes dr{to{stroke-dashoffset:0}}
 .badge{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px}.badge.a{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.badge.r{background:color-mix(in srgb,var(--no) 16%,transparent);color:var(--no)}.badge.x{background:#f2b13426;color:#b7791f}
-.foot{text-align:center;margin-top:22px;font-size:12.5px;color:var(--mut)}.foot a{color:var(--brand)}
+.foot{text-align:center;margin-top:22px;font-size:12.5px;color:var(--mut)}.foot a{color:var(--brand);font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:7px;vertical-align:middle}.foot img{border-radius:6px;display:block}
 .load{text-align:center;padding:60px 10px;color:var(--mut)}
 @media (max-width:520px){.to{text-align:left}}
-@media print{body::before,body::after,.act,.frm,.foot,.ct{display:none}.top{background:#fff!important;color:#000;padding:10px 0}.card{box-shadow:none;border:0;margin-top:0;backdrop-filter:none;background:#fff}.tt .big b{color:#000;-webkit-text-fill-color:#000;background:none}}
+@media print{body::before,body::after,.act,.frm,.ct{display:none}.top{background:#fff!important;color:#000;padding:10px 0}.card{box-shadow:none;border:0;margin-top:0;backdrop-filter:none;background:#fff}.tt .big b{color:#000;-webkit-text-fill-color:#000;background:none}}
 @media (prefers-reduced-motion:reduce){.ring,.tick{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
 <div class="top"><div class="wrap" id="az"></div></div>
 <div class="wrap"><div class="card" id="c"><div class="load">Carico il preventivo...</div></div>
-<div class="foot">Preventivo inviato con <a href="../?ref=preventivo" target="_blank" rel="noopener">Giornex</a>, l’app gratuita per artigiani</div></div>
+<div class="foot"><a href="../?ref=preventivo" target="_blank" rel="noopener"><img src="giornex-192.png" alt="" width="24" height="24">Preventivo inviato con Giornex</a><span>, l’app per artigiani</span></div></div>
 <script src="config.js"></script>
 <script>
 (function(){
@@ -83,7 +83,7 @@ var Cd=document.getElementById("c"),AZ=document.getElementById("az");
 function err(t){Cd.textContent="";var d=el("div","load",t);Cd.appendChild(d)}
 if(!tok||!C.url){err("Link non valido. Chiedi a chi ti ha mandato il preventivo di inviartelo di nuovo.");return}
 function draw(o){var q=o.q||{},az=q.az||{};document.title="Preventivo "+(q.num||"")+(az.n?" - "+az.n:"");AZ.textContent="";
-if(az.logo&&/^data:image\/(png|jpeg|webp);base64,/.test(az.logo)){var im=el("img","lg");im.alt="";im.src=az.logo;AZ.appendChild(im)}
+if(o.pro===true&&az.logo&&/^data:image\/(png|jpeg|webp);base64,/.test(az.logo)){var im=el("img","lg");im.alt="";im.src=az.logo;AZ.appendChild(im)}
 var a=el("div","az");a.appendChild(el("b",null,az.n||"Preventivo"));[az.ind,az.pi?"P.IVA "+az.pi:"",[az.tel,az.em].filter(Boolean).join("  -  ")].filter(Boolean).forEach(function(t){a.appendChild(el("span",null,t))});AZ.appendChild(a);
 Cd.textContent="";var hd=el("div","hd"),l=el("div");l.appendChild(el("h1",null,"Preventivo n. "+(q.num||"")));var exp="";if(q.d&&q.val){var dd=new Date(q.d+"T12:00:00");dd.setDate(dd.getDate()+q.val);exp=dd.toISOString().slice(0,10)}
 l.appendChild(el("div","mut","Del "+itD(q.d)+(exp?"  -  valido fino al "+itD(exp):"")));hd.appendChild(l);var rt=el("div","to");rt.appendChild(el("span","mut","Per"));rt.appendChild(el("b",null,q.cn||"-"));hd.appendChild(rt);Cd.appendChild(hd);
@@ -93,7 +93,6 @@ if(q.ti){var og=el("div","ogg");og.appendChild(el("span","mut","Oggetto: "));og.
 var R=el("div","rows"),imp=0,g={};(q.r||[]).forEach(function(x){var v=r2(x.q*x.p*(1-(x.sc||0)/100));imp+=v;g[x.iv]=(g[x.iv]||0)+v;var r=el("div","r");r.appendChild(el("div","n",x.n));r.appendChild(el("div","q",num(x.q)+" "+x.u+" x "+eur(x.p)+(x.sc?"  -  sconto "+num(x.sc)+"%":"")+"  -  IVA "+x.iv+"%"));r.appendChild(el("div","a",eur(v)));R.appendChild(r)});Cd.appendChild(R);
 var T=el("div","tt"),iva=0,ln=function(a,b,c){var d=el("div",c||"");d.appendChild(el("span",null,a));d.appendChild(el("b",null,b));T.appendChild(d)};ln("Imponibile",eur(r2(imp)));Object.keys(g).sort(function(a,b){return b-a}).forEach(function(k){var t=r2(g[k]*k/100);iva+=t;if(+k>0)ln("IVA "+k+"%",eur(t))});ln("Totale",eur(r2(imp+iva)),"big");Cd.appendChild(T);
 if(q.no){var no=el("div","no",q.no);Cd.appendChild(no)}
-if(o.pro){var ft=document.querySelector(".foot");if(ft)ft.remove()}
 if(o.status=="i")answerUi(q,r2(imp+iva));else{var ac=el("div","act"),pr=el("button","gb","Stampa o salva PDF");pr.onclick=function(){print()};ac.appendChild(pr);Cd.appendChild(ac)}
 var ct=contacts(q,o.status=="i"?"Hai una domanda o preferisci confermare a voce?":"Contatta "+(az.n||"l'azienda"),"Buongiorno, la contatto per il preventivo n. "+(q.num||"")+(q.ti?" ("+q.ti+")":"")+".");if(ct)Cd.appendChild(ct)}
 function answerUi(q,tot){var ac=el("div","act"),ok=el("button","pb","Accetto il preventivo"),no=el("button","gb no2","Non accetto"),pr=el("button","gb","Stampa");ac.appendChild(ok);ac.appendChild(no);ac.appendChild(pr);Cd.appendChild(ac);pr.onclick=function(){print()};

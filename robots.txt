@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /app/p.html
+Disallow: /admin/
 Sitemap: https://giornex.com/sitemap.xml

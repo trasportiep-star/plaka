@@ -381,6 +381,18 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}input:focus,sel
 .pltag{font-style:normal;font-size:11.5px;font-weight:700;color:#0B6B4B;background:#DDF4E7;border-radius:999px;padding:2px 8px;margin-left:auto}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pltag{color:#4ADE80;background:rgba(74,222,128,.14)}}
 .plper{grid-template-columns:1fr}.plo{padding:12px 14px;gap:3px}
+/* Resta collegato */
+.acst{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--ink,inherit);cursor:pointer;user-select:none;min-height:40px}
+.acst input{width:22px!important;height:22px;margin:0;flex:none;accent-color:#0FA89B}
+/* Novità dal pannello di controllo */
+.nwc{position:relative;margin:14px 0 4px;padding:14px 44px 14px 16px;border-radius:16px;background:#E7F6F4;box-shadow:inset 0 0 0 1.5px #A9DDD6;color:#0F2436}
+.nwc b{display:block;font-size:16px;line-height:1.3}
+.nwc p{margin:6px 0 0;font-size:14px;line-height:1.45;color:#3C5266}
+.nwc .pb{margin-top:10px;min-height:40px}
+.nwc .nwx{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:transparent;font-size:22px;color:#3C5266;cursor:pointer;border-radius:10px}
+/* logo azienda riservato a Pro */
+.azlock{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:#FFF7E3;box-shadow:inset 0 0 0 1.5px #F2D38A;font-size:14px;line-height:1.4}
+.azlock .pb{justify-self:start;margin-top:4px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 </defs></svg>
@@ -444,7 +456,7 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}input:focus,sel
 <div><label for="rbi">Indirizzo</label><input type="text" id="rbi" maxlength="160" autocomplete="off" placeholder="Via, numero, citta"></div>
 <div><label for="rbo">Note</label><textarea id="rbo" rows="2" maxlength="500"></textarea></div>
 <div class="row"><button class="gb" id="rbdel" style="color:var(--fire);margin-right:auto">Elimina</button><button class="gb" id="rbx">Annulla</button><button class="pb" id="rbs">Salva</button></div></div></div>
-<div id="vP" class="mv"><div class="tdb"><button class="pb" id="pvAdd">+ Nuovo preventivo</button><button class="gb" id="pvLi">Tariffario</button><button class="gb" id="pvAz">Dati azienda</button><input id="pvq" type="search" placeholder="Cerca numero, cliente, oggetto..." autocomplete="off" style="flex:1 1 200px"></div><div id="plb"></div><div id="pvk" class="pvk"></div><div class="tdf" id="pvf"></div><div id="pvl" class="mvl"></div></div>
+<div id="vP" class="mv"><div class="tdb"><button class="pb" id="pvAdd">+ Nuovo preventivo</button><button class="gb" id="pvLi">Tariffario</button><button class="gb" id="pvAz">La tua azienda</button><input id="pvq" type="search" placeholder="Cerca numero, cliente, oggetto..." autocomplete="off" style="flex:1 1 200px"></div><div id="plb"></div><div id="pvk" class="pvk"></div><div class="tdf" id="pvf"></div><div id="pvl" class="mvl"></div></div>
 <div class="tdo" id="pvm"><div class="box pvbox" id="pvmb"></div></div>
 <div class="tdo" id="lip"><div class="box" id="lipb"></div></div>
 <div class="tdo" id="azm"><div class="box" id="azmb"></div></div>
@@ -472,7 +484,7 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}input:focus,sel
 <label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="tix3"> Festivi nazionali (anno in corso e prossimo)</label>
 <div class="row"><button class="gb" id="tixx">Chiudi</button><button class="pb" id="tixd">Scarica .ics</button></div></div></div>
 <div class="tdo" id="acm"><div class="box"><b id="acT">Accedi</b><div id="acI" style="font-size:13px;color:var(--mut);line-height:1.4"></div>
-<div id="acF"><input type="email" id="acE" placeholder="Email" autocomplete="email" autocapitalize="off" style="width:100%;margin-bottom:8px"><input type="password" id="acP" placeholder="Password (almeno 8 caratteri)" autocomplete="current-password" style="width:100%"></div>
+<div id="acF"><input type="email" id="acE" placeholder="Email" autocomplete="email" autocapitalize="off" style="width:100%;margin-bottom:8px"><input type="password" id="acP" placeholder="Password (almeno 8 caratteri)" autocomplete="current-password" style="width:100%"><label class="acst"><input type="checkbox" id="acS" checked> Resta collegato su questo dispositivo</label></div>
 <div id="acM" style="font-size:13px"></div>
 <div class="row" id="acB"></div></div></div>
 <div id="cfm"><div class="box"><b>Formattazione condizionale</b><div id="cfl"></div>
@@ -1129,7 +1141,7 @@ var s=el("button","gb","Continua senza account");s.onclick=function(){try{localS
 $("#acm").style.display="flex"}
 async function acGo(create){var em=$("#acE").value.trim(),pw=$("#acP").value;if(!em||pw.length<8){acMsg("Scrivi l'email e una password di almeno 8 caratteri.",1);return}acMsg("Un attimo...");
 try{var r=create?await SB.auth.signUp({email:em,password:pw}):await SB.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error;
-if(!r.data.session){acMsg("Account creato. Controlla la tua email e conferma il link, poi premi Accedi.");return}$("#acP").value="";$("#acm").style.display="none";syStart(r.data.session)}catch(e){acMsg(acErr(e),1)}}
+acStay();if(!r.data.session){acMsg("Account creato. Controlla la tua email e conferma il link, poi premi Accedi.");return}$("#acP").value="";$("#acm").style.display="none";syStart(r.data.session)}catch(e){acMsg(acErr(e),1)}}
 $("#acE").onkeydown=$("#acP").onkeydown=function(e){if(e.key=="Enter")acGo(false)};
 $("#bAcc").onclick=acOpen;
 // ---- notifiche push
@@ -1150,8 +1162,15 @@ $("#sp").style.display="none";if(v=="c"){show("C");return}if(v=="t"){show("T");r
 if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message",function(e){var d=e.data||{};if(d.type=="open"&&d.url){try{var u=new URL(d.url,location.href);history.replaceState(null,"","?"+u.searchParams.toString());urlAct()}catch(x){}}});
 $("#tdnb").onclick=function(){pushEnable()};
 // ---- avvio account
+// "Resta collegato": se tolto, l'accesso vale finché l'app resta aperta
+var STAND=false;try{STAND=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||/[?&]src=home/.test(location.search)}catch(e){}
+function acStay(){var k=true;try{k=$("#acS").checked}catch(e){}try{if(k)localStorage.removeItem("gx-nostay");else{localStorage.setItem("gx-nostay","1");sessionStorage.setItem("gx-alive","1")}}catch(e){}}
+function acStayExpired(){try{return localStorage.getItem("gx-nostay")==="1"&&!sessionStorage.getItem("gx-alive")}catch(e){return false}}
 (function(){try{if(!window.supabase||!CFG.url||!CFG.anon)return;SB=supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-SB.auth.getSession().then(function(r){var s=r.data&&r.data.session;if(s)syStart(s);else{$("#bAcc").textContent="Accedi";var sk="";try{sk=localStorage.getItem("plaka-skip")}catch(e){}if(!sk)$("#go").addEventListener("click",function f(){$("#go").removeEventListener("click",f);setTimeout(acOpen,300)})}});
+SB.auth.getSession().then(async function(r){var s=r.data&&r.data.session;if(s&&acStayExpired()){try{await SB.auth.signOut({scope:"local"})}catch(e){}try{localStorage.removeItem("gx-nostay")}catch(e){}s=null}
+if(s)syStart(s);else{$("#bAcc").textContent="Accedi";var sk="";try{sk=localStorage.getItem("plaka-skip")}catch(e){}if(sk)return;
+if(STAND){try{$("#sp").style.display="none";localStorage.setItem("plaka-seen","1")}catch(e){}}
+if($("#sp").style.display=="flex")$("#go").addEventListener("click",function f(){$("#go").removeEventListener("click",f);setTimeout(acOpen,300)});else if(STAND)setTimeout(function(){if(!SY.on&&$("#acm").style.display!="flex")acOpen()},350)}});
 SB.auth.onAuthStateChange(function(ev,sess){if(ev=="SIGNED_OUT")syStop();else if(sess&&!SY.on&&ev=="TOKEN_REFRESHED")syStart(sess)})}catch(e){}})();
 // ---- start
 // ---- start
@@ -1301,7 +1320,7 @@ var late=(SC||[]).filter(function(x){return tdDiff(x.d)<0}).length,soon=SC?scSoo
 var qsol=(QV&&QV.pv?QV.pv:[]).filter(function(x){return pvLate(x)}).length,qacc=(QV&&QV.pv?QV.pv:[]).filter(function(x){return x.st=="a"&&x.ans&&Date.now()-x.ans<3*864e5}).length;if(qacc)add(qacc+(qacc==1?" preventivo accettato":" preventivi accettati"),"good",function(){PF="a";show("P")});if(qsol)add(qsol+(qsol==1?" preventivo da sollecitare":" preventivi da sollecitare"),"warm",function(){PF="sol";show("P")});
 if(late)add(late+(late==1?" scadenza superata":" scadenze superate"),"hot",function(){MF="presto";show("M")});else if(soon)add(soon+(soon==1?" scadenza entro 30 giorni":" scadenze entro 30 giorni"),"warm",function(){MF="presto";show("M")});
 var x=nextHol();if(x)add("Prossimo festivo: "+x.n+(x.g==0?" (oggi)":x.g==1?" (domani)":" tra "+x.g+" giorni"),"cool",function(){show("C")});
-if(typeof plChip=="function")plChip(add);P.appendChild(row)}
+if(typeof plChip=="function")plChip(add);P.appendChild(row);if(typeof nwCard=="function")nwCard(P)}
 if(VIEW=="H")hubInfo();
 
 document.querySelectorAll("#bn button").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});document.querySelectorAll("#bn button").forEach(function(b){b.classList.toggle("on",b.dataset.v==VIEW)});
@@ -1413,18 +1432,18 @@ if(!QV.li.length){var e=el("div","tdv","Il tariffario \u00e8 vuoto. ");var b=el(
 var last=null;a.forEach(function(x){var g=x.c||"Senza categoria";if(hc&&g!==last){L.appendChild(el("div","tagh",g));last=g}var r=el("button","lipr");r.appendChild(el("span",null,x.n));r.appendChild(el("b",null,eur(x.p)+" / "+x.u));r.onclick=function(){cb(x);$("#lip").style.display="none"};L.appendChild(r)})};q.oninput=draw;draw();
 var rw=el("div","row");var nb=el("button","gb","+ Nuova voce");nb.onclick=function(){$("#lip").style.display="none";taEdit(null,cb)};var c=el("button","gb","Chiudi");c.onclick=function(){$("#lip").style.display="none"};rw.appendChild(nb);rw.appendChild(c);B.appendChild(rw);$("#lip").style.display="flex";setTimeout(function(){q.focus()},50)}
 // ---- dati azienda
-function azOpen(){var A=QV.az,B=$("#azmb");B.textContent="";B.appendChild(el("b",null,"Dati della tua azienda"));B.appendChild(el("div","mt","Compaiono sui preventivi e sulla pagina che vede il cliente."));
+function azOpen(){var A=QV.az,B=$("#azmb");B.textContent="";B.appendChild(el("b",null,"La tua azienda"));B.appendChild(el("div","mt","Questi dati compaiono sui preventivi e sulla pagina che vede il cliente. In fondo a ogni preventivo c'è il logo Giornex."));
 var F={};[["n","Nome azienda","Idraulica Rossi"],["pi","Partita IVA",""],["ind","Indirizzo","Via Roma 1, Trento"],["tel","Telefono",""],["em","Email",""]].forEach(function(a){var d=el("div"),l=el("label",null,a[1]),i=el("input");i.value=A[a[0]]||"";i.placeholder=a[2];F[a[0]]=i;d.appendChild(l);d.appendChild(i);B.appendChild(d)});
 var lg=el("div","azlg"),im=el("img");im.alt="Logo";if(A.logo)im.src=A.logo;else im.style.display="none";var up=el("button","gb",A.logo?"Cambia logo":"Carica il tuo logo"),rm=el("button","gb","Togli");rm.style.display=A.logo?"":"none";var fi=el("input");fi.type="file";fi.accept="image/*";fi.style.display="none";
 up.onclick=function(){fi.click()};rm.onclick=function(){A.logo="";im.style.display="none";rm.style.display="none";up.textContent="Carica il tuo logo"};
 fi.onchange=function(){var f=fi.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(){var g=new Image();g.onload=function(){var mx=420,mh=200,k=Math.min(1,mx/g.width,mh/g.height),c=document.createElement("canvas");c.width=Math.max(1,Math.round(g.width*k));c.height=Math.max(1,Math.round(g.height*k));c.getContext("2d").drawImage(g,0,0,c.width,c.height);var u=c.toDataURL("image/png");if(u.length>190000)u=c.toDataURL("image/jpeg",.85);A.logo=u;im.src=u;im.style.display="";rm.style.display="";up.textContent="Cambia logo"};g.src=rd.result};rd.readAsDataURL(f)};
-lg.appendChild(im);lg.appendChild(up);lg.appendChild(rm);lg.appendChild(fi);B.appendChild(el("label",null,"Logo"));B.appendChild(lg);
+lg.appendChild(im);lg.appendChild(up);lg.appendChild(rm);lg.appendChild(fi);B.appendChild(el("label",null,"Il tuo logo"));if(plPro()){B.appendChild(lg);B.appendChild(el("div","mt","Compare in alto a sinistra su ogni preventivo."))}else{var lk=el("div","azlock");lk.appendChild(el("b",null,"Incluso in Giornex Pro"));lk.appendChild(el("span",null,A.logo?"Il logo che hai caricato tornerà sui preventivi quando attivi Pro.":"Con Pro il tuo logo compare in alto a sinistra su ogni preventivo, nel PDF e nella pagina del cliente."));var lb=el("button","pb","Scopri Pro");lb.onclick=function(){$("#azm").style.display="none";plOpen("logo")};lk.appendChild(lb);B.appendChild(lk)}
 var d2=el("div","g2"),ivs=el("select");IVA.forEach(function(v){var o=el("option",null,v+"%");o.value=v;ivs.appendChild(o)});ivs.value=String(A.iv||22);var sol=el("input");sol.type="number";sol.min=1;sol.max=30;sol.value=A.sol||3;
 var w1=el("div");w1.appendChild(el("label",null,"IVA predefinita"));w1.appendChild(ivs);var w2=el("div");w2.appendChild(el("label",null,"Sollecita dopo (giorni)"));w2.appendChild(sol);d2.appendChild(w1);d2.appendChild(w2);B.appendChild(d2);
 var cd=el("textarea");cd.rows=3;cd.value=A.cond||"";cd.placeholder="es. Pagamento: 30% all'accettazione, saldo a fine lavori. Prezzi IVA esclusa.";var w3=el("div");w3.appendChild(el("label",null,"Condizioni predefinite"));w3.appendChild(cd);B.appendChild(w3);
-var rw=el("div","row"),x=el("button","gb","Annulla"),s=el("button","pb","Salva");x.onclick=function(){$("#azm").style.display="none"};s.onclick=function(){["n","pi","ind","tel","em"].forEach(function(k){A[k]=F[k].value.trim().slice(0,k=="ind"?200:120)});A.iv=+ivs.value;A.sol=Math.max(1,Math.min(30,parseInt(sol.value)||3));A.cond=cd.value.slice(0,2000);QV.az=qClean({az:A}).az;pvSave();$("#azm").style.display="none";pvToast("Dati azienda salvati");if(VIEW=="P")pvRender()};rw.appendChild(x);rw.appendChild(s);B.appendChild(rw);$("#azm").style.display="flex"}
+var rw=el("div","row"),x=el("button","gb","Annulla"),s=el("button","pb","Salva");x.onclick=function(){$("#azm").style.display="none"};s.onclick=function(){["n","pi","ind","tel","em"].forEach(function(k){A[k]=F[k].value.trim().slice(0,k=="ind"?200:120)});A.iv=+ivs.value;A.sol=Math.max(1,Math.min(30,parseInt(sol.value)||3));A.cond=cd.value.slice(0,2000);QV.az=qClean({az:A}).az;pvSave();$("#azm").style.display="none";pvToast("Dati della tua azienda salvati");if(VIEW=="P")pvRender()};rw.appendChild(x);rw.appendChild(s);B.appendChild(rw);$("#azm").style.display="flex"}
 // ---- pubblicazione, invio e PDF
-function pvSnap(x){return{num:x.num,ti:x.ti,d:x.d,val:x.val,no:x.no,cn:x.cn,az:{n:QV.az.n,pi:QV.az.pi,ind:QV.az.ind,tel:QV.az.tel,em:QV.az.em,logo:QV.az.logo},r:x.r}}
+function pvSnap(x){return{num:x.num,ti:x.ti,d:x.d,val:x.val,no:x.no,cn:x.cn,az:{n:QV.az.n,pi:QV.az.pi,ind:QV.az.ind,tel:QV.az.tel,em:QV.az.em,logo:plPro()?QV.az.logo:""},r:x.r}}
 async function pvPublish(x){var s=null;try{s=SB&&(await SB.auth.getSession()).data.session}catch(e){}if(!s)return null;
 var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({publishQuote:{qid:x.id,data:pvSnap(x)}})});var j={};try{j=await r.json()}catch(e){}
 if(r.status==402&&j.error=="limit"){var le=new Error("limite del piano Gratis");le.code="limit";throw le}if(!r.ok||!j.token)throw new Error(j.error||("risposta "+r.status));x.tok=j.token;if(j.status=="a"&&x.st!="a")x.st="a";else if(x.st!="a"&&x.st!="r")x.st="i";if(x.st=="i"&&!x.sent)x.sent=Date.now();x.upd=Date.now();pvSave();pvMeta(x);return pvLink(x)}
@@ -1476,8 +1495,10 @@ else if(R.kind=="pdf"){var n=pvNum(x),b2=el("button","pb","Apri WhatsApp");b2.on
 else if(R.kind=="oth"){var b4=el("button","pb","Condividi");b4.onclick=function(){navigator.share({text:R.msg,title:"Preventivo "+x.num}).then(function(){fin("Preventivo inviato")},function(){})};rw.appendChild(b4)}
 else{var b5=el("button","pb","Copia");b5.onclick=function(){ta.focus();ta.select();if(pvCopyTxt(R.msg))fin("Messaggio copiato: incollalo dove vuoi");else pvToast("Seleziona il testo e copialo a mano")};rw.appendChild(b5)}
 box.appendChild(rw);B.appendChild(box)}
-function pvPdfMake(x){return libPdf().then(function(){var J=window.jspdf.jsPDF,doc=new J({unit:"mm",format:"a4"}),A=QV.az,t=pvTot(x),W=210,y=16,C=[11,131,120];
-if(A.logo){try{var p=doc.getImageProperties(A.logo),h=18,w=Math.min(60,p.width*h/p.height);doc.addImage(A.logo,"PNG",14,y-4,w,h)}catch(e){}}
+// logo Giornex per il piè di pagina dei PDF
+var PVGX=null;function pvGx(){if(!PVGX)PVGX=fetch("giornex-192.png").then(function(r){return r.ok?r.blob():null}).then(function(b){return b?new Promise(function(ok){var f=new FileReader();f.onload=function(){ok(f.result)};f.onerror=function(){ok("")};f.readAsDataURL(b)}):""}).catch(function(){return""});return PVGX}
+function pvPdfMake(x){var GX="";return pvGx().then(function(g){GX=g||"";return libPdf()}).then(function(){var J=window.jspdf.jsPDF,doc=new J({unit:"mm",format:"a4"}),A=QV.az,t=pvTot(x),W=210,y=16,C=[11,131,120];
+if(A.logo&&plPro()){try{var p=doc.getImageProperties(A.logo),h=18,w=Math.min(60,p.width*h/p.height);doc.addImage(A.logo,"PNG",14,y-4,w,h)}catch(e){}}
 doc.setFont("helvetica","bold");doc.setFontSize(15);doc.setTextColor(21,48,46);doc.text(A.n||"",W-14,y,{align:"right"});doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(92,114,112);var yy=y+5;[A.ind,(A.pi?"P.IVA "+A.pi:""),[A.tel,A.em].filter(Boolean).join("  -  ")].filter(Boolean).forEach(function(l){doc.text(l,W-14,yy,{align:"right"});yy+=4.5});
 y=Math.max(yy,y+22)+6;doc.setDrawColor(C[0],C[1],C[2]);doc.setLineWidth(.8);doc.line(14,y,W-14,y);y+=9;
 doc.setFont("helvetica","bold");doc.setFontSize(18);doc.setTextColor(C[0],C[1],C[2]);doc.text("Preventivo n. "+x.num,14,y);doc.setFontSize(10);doc.setTextColor(21,48,46);doc.setFont("helvetica","normal");doc.text("Data: "+itD(x.d)+(x.val?"   -   Valido "+x.val+" giorni":""),14,y+6);
@@ -1488,7 +1509,7 @@ y=doc.lastAutoTable.finalY+8;var row=function(a,b,big){doc.setFont("helvetica",b
 if(y>250){doc.addPage();y=20}row("Imponibile",eur(t.imp));t.g.forEach(function(z){row("IVA "+z.iv+"%",eur(z.t))});y+=1;doc.setDrawColor(C[0],C[1],C[2]);doc.setLineWidth(.4);doc.line(W-64,y-4,W-14,y-4);row("Totale",eur(t.tot),true);
 if(x.no){y+=4;if(y>255){doc.addPage();y=20}doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(21,48,46);doc.text("Note e condizioni",14,y);y+=5;doc.setFont("helvetica","normal");doc.setFontSize(9);var ls=doc.splitTextToSize(x.no,W-28);doc.text(ls,14,y);y+=ls.length*4.2}
 var lk=pvLink(x);if(lk&&x.st=="i"){y+=6;if(y>275){doc.addPage();y=20}doc.setFontSize(9.5);doc.setTextColor(C[0],C[1],C[2]);doc.textWithLink("Accetta questo preventivo online: "+lk,14,y,{url:lk})}
-y=287;doc.setFontSize(8);doc.setTextColor(150,165,163);doc.text("Preventivo creato con Giornex",W/2,y,{align:"center"});
+var np=doc.getNumberOfPages();for(var pg=1;pg<=np;pg++){doc.setPage(pg);var ft="Preventivo creato con Giornex, l'app per artigiani - giornex.com";doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(120,138,136);var tw=doc.getTextWidth(ft),lw=GX?6:0,x0=(W-tw-lw-(GX?2:0))/2;if(GX){try{doc.addImage(GX,"PNG",x0,284.2,lw,lw)}catch(e){lw=0}}doc.textWithLink(ft,x0+(lw?lw+2:0),288,{url:"https://giornex.com/?ref=pdf"})}
 var name="Preventivo-"+x.num.replace(/[^\w-]/g,"")+(x.cn?"-"+x.cn.replace(/[^\w ]/g,"").trim().replace(/\s+/g,"-").slice(0,30):"")+".pdf",blob=doc.output("blob");var f=null;try{f=new File([blob],name,{type:"application/pdf"})}catch(e){}return{blob:blob,name:name,file:f}})}
 function pvPdf(x){if(!x)return;pvPdfMake(x).then(function(o){var dl=function(){DL.save({filename:o.name,data:o.blob}).then(function(){pvToast("PDF pronto: "+o.name)},function(){pvToast("Non riesco a salvare il PDF")})};if(o.file&&navigator.canShare&&navigator.canShare({files:[o.file]})&&tdIsPhone()){navigator.share({files:[o.file],title:"Preventivo "+x.num}).catch(function(e){if(!e||e.name!="AbortError")dl()})}else dl()},function(){pvToast("Non riesco a creare il PDF: controlla la connessione.")})}
 // ---- stato dal server: chi ha accettato o rifiutato
@@ -1570,7 +1591,7 @@ function plPro(){if(!plMine()||PL.plan!=="pro")return false;if(PL.source==="tria
 function plMonthCount(){var n=new Date(),k=n.getFullYear()*12+n.getMonth();return QV.pv.filter(function(x){var t=x.ct||Date.parse(x.d)||0,d=new Date(t);return d.getFullYear()*12+d.getMonth()===k}).length}
 function plCanNew(){return plPro()||plMonthCount()<PLF}
 async function plFetch(force){if(!SB||!SY.on)return PL;if(!force&&plMine()&&Date.now()-PLT<60000)return PL;var s=null;try{s=(await SB.auth.getSession()).data.session}catch(e){}if(!s)return PL;
-try{var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({plan:true})});if(!r.ok)return PL;var j=await r.json();if(!j||!j.plan)return PL;j.uid=SY.uid;PL=j;PLT=Date.now();plSave();plUi();if(PLWANT){PLPER=PLWANT;plWantDone();try{$("#acm").style.display="none"}catch(e){}plOpen("scelta")}}catch(e){}return PL}
+try{var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({plan:true})});if(!r.ok)return PL;var j=await r.json();if(!j||!j.plan)return PL;j.uid=SY.uid;PL=j;if(typeof nwRef=="function")nwRef(s);PLT=Date.now();plSave();plUi();if(PLWANT){PLPER=PLWANT;plWantDone();try{$("#acm").style.display="none"}catch(e){}plOpen("scelta")}}catch(e){}return PL}
 function plUi(){try{if(VIEW=="H")hubInfo();if(VIEW=="P")pvRender();if($("#plm").style.display=="flex")plOpen(PLWHY)}catch(e){}}
 // riga in Home
 // soci fondatori: posti rimasti (i primi 100 hanno Pro gratis per 3 mesi)
@@ -1584,13 +1605,13 @@ function plBar(L){if(!SB||plPro())return;var u=plMonthCount(),b=el("div","plbar"
 // finestra Giornex Pro
 var PLWHY="";
 function plOpen(why){PLWHY=why||"";var B=$("#plmb");B.textContent="";var hd=el("div","pvmh");hd.appendChild(el("b",null,"Giornex Pro"));var cx=el("button","pvx","×");cx.setAttribute("aria-label","Chiudi");cx.onclick=function(){$("#plm").style.display="none"};hd.appendChild(cx);B.appendChild(hd);
-var msg={limit:"Hai usato i "+PLF+" preventivi gratuiti di questo mese. Con Pro sono illimitati.",ai:"L'assistente è incluso in Giornex Pro.",trial:plMine()&&PL.source==="trial"?(PL.founder?"Sei socio fondatore n. "+PL.founder+": hai Pro gratis fino al "+plDate(PL.trial_end)+". Grazie per esserci dall'inizio!":"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Attiva Pro per continuare senza interruzioni."):"",free:"Con il piano Gratis hai "+PLF+" preventivi al mese.",scelta:plMine()&&PL.source==="trial"?(PL.founder?"Sei socio fondatore: hai Pro gratis fino al "+plDate(PL.trial_end)+". Puoi scegliere il piano adesso o alla fine dei 3 mesi.":"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Puoi attivare Pro adesso o alla fine della prova."):""}[PLWHY]||"";
+var msg={logo:"Il tuo logo sui preventivi è incluso in Giornex Pro.",limit:"Hai usato i "+PLF+" preventivi gratuiti di questo mese. Con Pro sono illimitati.",ai:"L'assistente è incluso in Giornex Pro.",trial:plMine()&&PL.source==="trial"?(PL.founder?"Sei socio fondatore n. "+PL.founder+": hai Pro gratis fino al "+plDate(PL.trial_end)+". Grazie per esserci dall'inizio!":"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Attiva Pro per continuare senza interruzioni."):"",free:"Con il piano Gratis hai "+PLF+" preventivi al mese.",scelta:plMine()&&PL.source==="trial"?(PL.founder?"Sei socio fondatore: hai Pro gratis fino al "+plDate(PL.trial_end)+". Puoi scegliere il piano adesso o alla fine dei 3 mesi.":"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Puoi attivare Pro adesso o alla fine della prova."):""}[PLWHY]||"";
 var st=plMine()?PL:null;
 if(st&&st.source==="sub"&&st.sub){var box=el("div","plnow");box.appendChild(el("b",null,"Hai Giornex Pro"+(st.sub.interval=="year"?" annuale":st.sub.interval=="month"?" mensile":"")));box.appendChild(el("span",null,st.sub.cancel?"Disdetto: resta attivo fino al "+plDate(st.sub.period_end)+".":st.sub.status=="past_due"?"L'ultimo pagamento non è andato a buon fine: aggiorna la carta per non perdere Pro.":"Si rinnova il "+plDate(st.sub.period_end)+"."));B.appendChild(box);
 var A0=el("div","row"),pg=el("button","pb","Gestisci abbonamento");pg.onclick=plPortal;A0.appendChild(pg);B.appendChild(A0);B.appendChild(el("div","plsm","Da qui cambi la carta, scarichi le ricevute o disdici. Ricarica l'app dopo una modifica."));$("#plm").style.display="flex";return}
 if(st&&st.source==="comp"){var bx=el("div","plnow");bx.appendChild(el("b",null,"Hai Giornex Pro"));bx.appendChild(el("span",null,"Incluso nel tuo account."));B.appendChild(bx);$("#plm").style.display="flex";return}
 if(msg)B.appendChild(el("div","plwhy",msg));
-var ul=el("ul","plul");["Preventivi illimitati, con accettazione online e notifica","Il preventivo che riceve il cliente senza la scritta Giornex","Assistente che ti aiuta a scrivere e calcolare","Tutto il resto: tariffario, scadenze, agenda, fogli e sincronizzazione"].forEach(function(t){ul.appendChild(el("li",null,t))});B.appendChild(ul);
+var ul=el("ul","plul");["Preventivi illimitati, con accettazione online e notifica","Il tuo logo in alto su ogni preventivo, nel PDF e nella pagina del cliente","Assistente che ti aiuta a scrivere e calcolare","Tutto il resto: tariffario, scadenze, agenda, fogli e sincronizzazione"].forEach(function(t){ul.appendChild(el("li",null,t))});B.appendChild(ul);
 B.appendChild(el("div","plh","Scegli il piano"));var g=el("div","plper");g.setAttribute("role","radiogroup");var opt=function(k,t,p,s,s2,tag){var on=PLPER==k,b=el("button","plo"+(on?" on":""));b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",on?"true":"false");var top=el("span","plot");top.appendChild(el("span","plck"));top.appendChild(el("b",null,t));if(tag)top.appendChild(el("i","pltag",tag));b.appendChild(top);b.appendChild(el("span","plpr",p));b.appendChild(el("small",null,s));b.appendChild(el("small",null,s2));b.onclick=function(){PLPER=k;plOpen(PLWHY)};g.appendChild(b)};
 opt("y","Pro annuale","99 € all'anno","+ IVA, come 8,25 € al mese","120,78 € IVA inclusa","Risparmi 19,80 €");opt("m","Pro mensile","9,90 € al mese","+ IVA, disdici quando vuoi","12,08 € IVA inclusa","");B.appendChild(g);
 var A=el("div","row"),go=el("button","pb plgo",SY.on?(PLPER=="y"?"Attiva Pro annuale: 99 € + IVA":"Attiva Pro mensile: 9,90 € + IVA"):"Accedi per attivare Pro");go.onclick=function(){plBuy(PLPER)};A.appendChild(go);B.appendChild(A);
@@ -1608,6 +1629,20 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)plFe
 setTimeout(function(){if(PLWANT&&SB&&!SY.on){try{acOpen();$("#acm").style.display="flex";acMsg("Crea l'account gratuito o accedi: poi scegli e attivi il piano Pro.")}catch(e){}}},2200);
 (function plBoot(){var last=null;setInterval(function(){if(SY.on&&SY.uid!==last){last=SY.uid;plFetch(true)}if(!SY.on)last=null},2500)})();
 setTimeout(function(){if(!SY.on)plSoci()},1500);
+
+// ---- NOVITÀ in Home (scritte dal pannello di controllo) + provenienza dell'iscritto
+var NW=[],NWX=[];try{NWX=JSON.parse(localStorage.getItem("gx-news-x")||"[]")}catch(e){NWX=[]}
+(function(){try{var q=new URLSearchParams(location.search),rf=(q.get("ref")||q.get("utm_source")||"").slice(0,60);if(rf&&!localStorage.getItem("gx-ref"))localStorage.setItem("gx-ref",rf)}catch(e){}})();
+function nwSeg(){if(typeof PL==="undefined")return"";if(!SB||!SY.on)return"guest";if(!plMine())return"";if(PL.source==="comp"||PL.source==="sub")return"pro";if(PL.source==="trial"&&plPro())return"trial";return"free"}
+function nwFor(n){var g=nwSeg();if(n.aud==="all")return true;if(!g)return false;if(n.aud==="nopay")return g!=="pro";return n.aud===g}
+async function nwFetch(){if(typeof CFG==="undefined"||!CFG.url)return;try{var r=await fetch(CFG.url+"/functions/v1/smooth-responder?news=1");if(!r.ok)return;var j=await r.json();NW=Array.isArray(j.news)?j.news:[];if(VIEW=="H")hubInfo()}catch(e){}}
+function nwGo(link){if(!link)return;var m={"#pro":function(){plOpen("scelta")},"#account":function(){acOpen()},"#preventivi":function(){show("P")},"#tariffario":function(){show("L")},"#agenda":function(){show("C")},"#scadenze":function(){show("M")}}[link];if(m){m();return}if(/^https:\/\//.test(link))window.open(link,"_blank","noopener")}
+function nwCard(P){if(!NW||!NWX)return;var n=NW.filter(function(x){return NWX.indexOf(x.id)<0&&nwFor(x)})[0];if(!n)return;var c=el("div","nwc");c.setAttribute("role","status");
+var x=el("button","nwx","×");x.setAttribute("aria-label","Chiudi la novità");x.onclick=function(){NWX.push(n.id);try{localStorage.setItem("gx-news-x",JSON.stringify(NWX.slice(-50)))}catch(e){}hubInfo()};c.appendChild(x);
+c.appendChild(el("b",null,n.title));if(n.body)c.appendChild(el("p",null,n.body));if(n.cta&&n.link){var b=el("button","pb",n.cta);b.onclick=function(){nwGo(n.link)};c.appendChild(b)}P.appendChild(c)}
+// la prima volta che l'utente apre l'app con l'account, salva da dove è arrivato
+var NWREF=0;async function nwRef(s){if(NWREF||!s||!s.user)return;NWREF=1;var md=s.user.user_metadata||{};if(md.ref)return;var rf="";try{rf=localStorage.getItem("gx-ref")||""}catch(e){}try{await SB.auth.updateUser({data:{ref:rf||"diretto"}})}catch(e){}}
+setTimeout(nwFetch,1200);document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-(window.NWT||0)>30*60000){window.NWT=Date.now();nwFetch()}});
 
 // ---- account da prodotto: password dimenticata, cambio password, copia di sicurezza, eliminazione account
 function acBtn(B,txt,cls,fn){var b=el("button",cls||"gb",txt);b.onclick=fn;B.appendChild(b);return b}
@@ -1635,7 +1670,7 @@ if(!SB){$("#acT").textContent="Account";$("#acF").style.display="none";I.textCon
 else if(SY.recovery){$("#acT").textContent="Scegli una nuova password";$("#acF").style.display="none";I.textContent=SY.email?"Account "+SY.email:"";acPassForm(B,"");acBtn(B,"Chiudi","gb",function(){SY.recovery=false;$("#acm").style.display="none"})}
 else if(SY.on){$("#acT").textContent="Il tuo account";$("#acF").style.display="none";I.textContent=SY.email+" - i dati si sincronizzano tra i tuoi dispositivi.";
 acBtn(B,plPro()?(plMine()&&PL.source==="trial"?(PL.founder?"Socio fondatore: Pro gratis fino al ":"Giornex Pro: prova fino al ")+plDate(PL.trial_end):"Giornex Pro attivo"):"Passa a Giornex Pro","pb acpl",function(){$("#acm").style.display="none";plOpen(plMine()&&PL.source==="trial"?"trial":"")});
-acBtn(B,"Attiva notifiche su questo dispositivo","gb",function(){pushEnable()});acBtn(B,"Cambia password","gb",function(){if(!$("#acm .acpf"))acPassForm(B,"Nuova password")});
+acBtn(B,"La tua azienda e il tuo logo","gb",function(){$("#acm").style.display="none";azOpen()});if(plMine()&&PL.admin)acBtn(B,"Pannello di controllo","gb acadm",function(){location.href="../admin/"});acBtn(B,"Attiva notifiche su questo dispositivo","gb",function(){pushEnable()});acBtn(B,"Cambia password","gb",function(){if(!$("#acm .acpf"))acPassForm(B,"Nuova password")});
 acBtn(B,"Copia di sicurezza","gb",bkSave);acBtn(B,"Ripristina una copia","gb",bkLoad);
 acBtn(B,"Esci","gb",async function(){try{await SB.auth.signOut()}catch(e){}syStop();$("#acm").style.display="none"});
 var del=acBtn(B,"Elimina account","gb acdel",acDelete);acBtn(B,"Chiudi","pb",function(){$("#acm").style.display="none"})}

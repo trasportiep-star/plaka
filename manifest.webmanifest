@@ -1,0 +1,17 @@
+{
+ "name": "Giornex",
+ "short_name": "Giornex",
+ "description": "Preventivi su WhatsApp, tariffario, agenda e scadenze per artigiani.",
+ "id": "/app/",
+ "start_url": "/app/?src=home",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#0FA697",
+ "theme_color": "#0FA697",
+ "lang": "it",
+ "icons": [
+  {"src": "/app/giornex-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "/app/giornex-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "/app/giornex-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}
