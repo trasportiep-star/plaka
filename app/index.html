@@ -373,6 +373,14 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}input:focus,sel
 @media (max-width:420px){.plper{grid-template-columns:1fr}}
 #plb{padding:8px 12px 0}#plb:empty{display:none}#plb .plbar{margin:0 0 4px}
 @media (max-width:760px){#plb{padding:8px 10px 0}}
+.plh{font-weight:700;font-size:14.5px;margin-top:2px}
+.plot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;width:100%}
+.plck{flex:none;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.plo.on .plck{border-color:var(--brand);background:var(--brand)}.plo.on .plck::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.plo .plot b{font-size:14.5px;color:var(--ink)}
+.pltag{font-style:normal;font-size:11.5px;font-weight:700;color:#0B6B4B;background:#DDF4E7;border-radius:999px;padding:2px 8px;margin-left:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pltag{color:#4ADE80;background:rgba(74,222,128,.14)}}
+.plper{grid-template-columns:1fr}.plo{padding:12px 14px;gap:3px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 </defs></svg>
@@ -1552,6 +1560,8 @@ if(VIEW&&VIEW!="H")navPush(VIEW);
 
 // ---- PIANO: Gratis (3 preventivi al mese) / Pro (prova 14 giorni, poi 9,90 €/mese o 99 €/anno + IVA) con Stripe
 var PL=null,PLT=0,PLF=3,PLPOLL=0,PLPER="y";try{PL=JSON.parse(localStorage.getItem("plaka-plan")||"null")}catch(e){PL=null}
+var PLWANT=null;(function(){var u="";try{u=((performance.getEntriesByType("navigation")||[])[0]||{}).name||""}catch(e){}u=u||location.href;var m=/[?&]piano=(mensile|annuale)/.exec(u);try{if(m)sessionStorage.setItem("gx-piano",m[1]=="mensile"?"m":"y");PLWANT=sessionStorage.getItem("gx-piano")}catch(e){if(m)PLWANT=m[1]=="mensile"?"m":"y"}if(PLWANT)PLPER=PLWANT})();
+function plWantDone(){PLWANT=null;try{sessionStorage.removeItem("gx-piano")}catch(e){}}
 function plSave(){try{localStorage.setItem("plaka-plan",JSON.stringify(PL))}catch(e){}}
 function plDate(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}
 function plDays(iso){return Math.max(0,Math.ceil((Date.parse(iso)-Date.now())/864e5))}
@@ -1560,7 +1570,7 @@ function plPro(){if(!plMine()||PL.plan!=="pro")return false;if(PL.source==="tria
 function plMonthCount(){var n=new Date(),k=n.getFullYear()*12+n.getMonth();return QV.pv.filter(function(x){var t=x.ct||Date.parse(x.d)||0,d=new Date(t);return d.getFullYear()*12+d.getMonth()===k}).length}
 function plCanNew(){return plPro()||plMonthCount()<PLF}
 async function plFetch(force){if(!SB||!SY.on)return PL;if(!force&&plMine()&&Date.now()-PLT<60000)return PL;var s=null;try{s=(await SB.auth.getSession()).data.session}catch(e){}if(!s)return PL;
-try{var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({plan:true})});if(!r.ok)return PL;var j=await r.json();if(!j||!j.plan)return PL;j.uid=SY.uid;PL=j;PLT=Date.now();plSave();plUi()}catch(e){}return PL}
+try{var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({plan:true})});if(!r.ok)return PL;var j=await r.json();if(!j||!j.plan)return PL;j.uid=SY.uid;PL=j;PLT=Date.now();plSave();plUi();if(PLWANT){PLPER=PLWANT;plWantDone();try{$("#acm").style.display="none"}catch(e){}plOpen("scelta")}}catch(e){}return PL}
 function plUi(){try{if(VIEW=="H")hubInfo();if(VIEW=="P")pvRender();if($("#plm").style.display=="flex")plOpen(PLWHY)}catch(e){}}
 // riga in Home
 function plChip(add){if(!SB)return;if(!SY.on){add("Crea l'account: 14 giorni di Pro gratis","good",function(){acOpen();$("#acm").style.display="flex"});return}if(!plMine())return;
@@ -1571,17 +1581,17 @@ function plBar(L){if(!SB||plPro())return;var u=plMonthCount(),b=el("div","plbar"
 // finestra Giornex Pro
 var PLWHY="";
 function plOpen(why){PLWHY=why||"";var B=$("#plmb");B.textContent="";var hd=el("div","pvmh");hd.appendChild(el("b",null,"Giornex Pro"));var cx=el("button","pvx","×");cx.setAttribute("aria-label","Chiudi");cx.onclick=function(){$("#plm").style.display="none"};hd.appendChild(cx);B.appendChild(hd);
-var msg={limit:"Hai usato i "+PLF+" preventivi gratuiti di questo mese. Con Pro sono illimitati.",ai:"L'assistente è incluso in Giornex Pro.",trial:plMine()&&PL.source==="trial"?"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Attiva Pro per continuare senza interruzioni.":"",free:"Con il piano Gratis hai "+PLF+" preventivi al mese."}[PLWHY]||"";
+var msg={limit:"Hai usato i "+PLF+" preventivi gratuiti di questo mese. Con Pro sono illimitati.",ai:"L'assistente è incluso in Giornex Pro.",trial:plMine()&&PL.source==="trial"?"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Attiva Pro per continuare senza interruzioni.":"",free:"Con il piano Gratis hai "+PLF+" preventivi al mese.",scelta:plMine()&&PL.source==="trial"?"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Puoi attivare Pro adesso o alla fine della prova.":""}[PLWHY]||"";
 var st=plMine()?PL:null;
 if(st&&st.source==="sub"&&st.sub){var box=el("div","plnow");box.appendChild(el("b",null,"Hai Giornex Pro"+(st.sub.interval=="year"?" annuale":st.sub.interval=="month"?" mensile":"")));box.appendChild(el("span",null,st.sub.cancel?"Disdetto: resta attivo fino al "+plDate(st.sub.period_end)+".":st.sub.status=="past_due"?"L'ultimo pagamento non è andato a buon fine: aggiorna la carta per non perdere Pro.":"Si rinnova il "+plDate(st.sub.period_end)+"."));B.appendChild(box);
 var A0=el("div","row"),pg=el("button","pb","Gestisci abbonamento");pg.onclick=plPortal;A0.appendChild(pg);B.appendChild(A0);B.appendChild(el("div","plsm","Da qui cambi la carta, scarichi le ricevute o disdici. Ricarica l'app dopo una modifica."));$("#plm").style.display="flex";return}
 if(st&&st.source==="comp"){var bx=el("div","plnow");bx.appendChild(el("b",null,"Hai Giornex Pro"));bx.appendChild(el("span",null,"Incluso nel tuo account."));B.appendChild(bx);$("#plm").style.display="flex";return}
 if(msg)B.appendChild(el("div","plwhy",msg));
 var ul=el("ul","plul");["Preventivi illimitati, con accettazione online e notifica","Il preventivo che riceve il cliente senza la scritta Giornex","Assistente che ti aiuta a scrivere e calcolare","Tutto il resto: tariffario, scadenze, agenda, fogli e sincronizzazione"].forEach(function(t){ul.appendChild(el("li",null,t))});B.appendChild(ul);
-var g=el("div","plper");var opt=function(k,t,p,s){var b=el("button","plo"+(PLPER==k?" on":""));b.type="button";b.setAttribute("aria-pressed",PLPER==k?"true":"false");b.appendChild(el("b",null,t));var pr=el("span","plpr",p);b.appendChild(pr);b.appendChild(el("small",null,s));b.onclick=function(){PLPER=k;plOpen(PLWHY)};g.appendChild(b)};
-opt("y","Annuale","99 € all'anno","+ IVA, 2 mesi gratis rispetto al mensile");opt("m","Mensile","9,90 € al mese","+ IVA, disdici quando vuoi");B.appendChild(g);
-var A=el("div","row"),go=el("button","pb plgo",SY.on?"Passa a Pro":"Accedi per passare a Pro");go.onclick=function(){plBuy(PLPER)};A.appendChild(go);B.appendChild(A);
-B.appendChild(el("div","plsm","Pagamento sicuro con carta tramite Stripe. Prezzi IVA esclusa."));
+B.appendChild(el("div","plh","Scegli il piano"));var g=el("div","plper");g.setAttribute("role","radiogroup");var opt=function(k,t,p,s,s2,tag){var on=PLPER==k,b=el("button","plo"+(on?" on":""));b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",on?"true":"false");var top=el("span","plot");top.appendChild(el("span","plck"));top.appendChild(el("b",null,t));if(tag)top.appendChild(el("i","pltag",tag));b.appendChild(top);b.appendChild(el("span","plpr",p));b.appendChild(el("small",null,s));b.appendChild(el("small",null,s2));b.onclick=function(){PLPER=k;plOpen(PLWHY)};g.appendChild(b)};
+opt("y","Pro annuale","99 € all'anno","+ IVA, come 8,25 € al mese","120,78 € IVA inclusa","Risparmi 19,80 €");opt("m","Pro mensile","9,90 € al mese","+ IVA, disdici quando vuoi","12,08 € IVA inclusa","");B.appendChild(g);
+var A=el("div","row"),go=el("button","pb plgo",SY.on?(PLPER=="y"?"Attiva Pro annuale: 99 € + IVA":"Attiva Pro mensile: 9,90 € + IVA"):"Accedi per attivare Pro");go.onclick=function(){plBuy(PLPER)};A.appendChild(go);B.appendChild(A);
+B.appendChild(el("div","plsm","Pagamento sicuro con carta tramite Stripe. Disdici quando vuoi da Gestisci abbonamento."));
 var ms=el("div","msg");ms.id="plmsg";B.appendChild(ms);$("#plm").style.display="flex"}
 function plBuy(per){if(!SB){pvToast("Il servizio online non è configurato.");return}if(!SY.on){$("#plm").style.display="none";acOpen();$("#acm").style.display="flex";acMsg("Accedi o crea l'account gratuito, poi torna su Giornex Pro.");return}
 var link=per=="y"?CFG.payY:CFG.payM;if(!link||!/^https:\/\/(buy|checkout)\.stripe\.com\//.test(link)){$("#plmsg").textContent="I pagamenti non sono ancora attivi: riprova tra poco.";return}
@@ -1592,6 +1602,7 @@ function plWatch(){var was=plPro()&&PL.source==="sub",n=0;clearInterval(PLPOLL);
 // ---- collegamenti
 document.addEventListener("keydown",function(e){if(e.key=="Escape")$("#plm").style.display="none"});
 document.addEventListener("visibilitychange",function(){if(!document.hidden)plFetch()});
+setTimeout(function(){if(PLWANT&&SB&&!SY.on){try{acOpen();$("#acm").style.display="flex";acMsg("Crea l'account gratuito o accedi: poi scegli e attivi il piano Pro.")}catch(e){}}},2200);
 (function plBoot(){var last=null;setInterval(function(){if(SY.on&&SY.uid!==last){last=SY.uid;plFetch(true)}if(!SY.on)last=null},2500)})();
 
 // ---- account da prodotto: password dimenticata, cambio password, copia di sicurezza, eliminazione account

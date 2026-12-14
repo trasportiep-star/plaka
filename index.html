@@ -153,11 +153,14 @@ h2{font:800 clamp(30px,4.2vw,46px)/1.04 var(--display);font-stretch:86%;letter-s
 .pbox li{padding:7px 0 7px 30px;position:relative;border-top:1px solid var(--line);font-size:15.5px}
 .pbox li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2.5px solid var(--yes);border-bottom:2.5px solid var(--yes);transform:rotate(-45deg)}
 @media (max-width:820px){.price{grid-template-columns:1fr}}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
-.plans .pbox{display:flex;flex-direction:column}.plans .pbox ul{flex:1}
-.pbox .pname{font:700 18px/1 var(--display);font-stretch:92%;color:var(--ink-2);margin:0 0 10px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+.plans .pbox{display:flex;flex-direction:column;padding:26px}.plans .pbox ul{flex:1;margin-bottom:22px}.plans .btn{width:100%}
+.pbox .pname{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font:700 18px/1.2 var(--display);font-stretch:92%;color:var(--ink);margin:0 0 12px}
+.pbox p.big{font-size:52px;margin:0 0 6px}
+.pbox p.psub{margin:0 0 18px;color:var(--ink-2);font-size:15px;line-height:1.45;min-height:44px}
+.ptag{font:700 12.5px/1 var(--body);color:#0B6B4B;background:#DDF4E7;border-radius:999px;padding:5px 10px}
 .pbox.pro{border:2px solid var(--water);box-shadow:0 18px 40px -24px rgba(15,168,155,.55)}
-@media (max-width:820px){.plans{grid-template-columns:1fr}}
+@media (max-width:980px){.plans{grid-template-columns:1fr;max-width:520px}.pbox p.psub{min-height:0}}
 
 
 /* domande */
@@ -264,28 +267,39 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 <section aria-labelledby="h-price" id="prezzi">
   <div class="wrap">
-    <h2 id="h-price">Inizi gratis. Passi a Pro quando ti serve.</h2>
-    <p class="intro">Ogni nuovo account ha 14 giorni di Pro gratis, senza carta. Poi scegli tu.</p>
+    <h2 id="h-price">Scegli il piano che ti serve</h2>
+    <p class="intro">Ogni nuovo account parte con 14 giorni di Pro gratis, senza carta. Poi resti sul piano Gratis o scegli Pro.</p>
     <div class="plans">
       <div class="pbox">
-        <p class="pname">Gratis</p><p class="big">0 €</p><p>per sempre</p>
+        <p class="pname">Gratis</p>
+        <p class="big">0 €</p>
+        <p class="psub">per sempre</p>
         <ul><li>3 preventivi al mese, con accettazione online</li><li>Tariffario con margini</li><li>Scadenze, agenda e promemoria</li><li>Fogli di calcolo e sincronizzazione</li></ul>
-        <a class="btn ghost" href="app/?ref=sito-gratis" style="width:100%">Inizia gratis</a>
+        <a class="btn ghost" href="app/?ref=sito-gratis">Inizia gratis</a>
+      </div>
+      <div class="pbox">
+        <p class="pname">Pro mensile</p>
+        <p class="big">9,90 €</p>
+        <p class="psub">al mese + IVA<br>12,08 € al mese IVA inclusa</p>
+        <ul><li>Preventivi illimitati</li><li>Il cliente riceve il preventivo senza la scritta Giornex</li><li>Assistente che ti aiuta a scrivere e calcolare</li><li>Disdici quando vuoi</li></ul>
+        <a class="btn go" href="app/?piano=mensile">Scegli Pro mensile</a>
       </div>
       <div class="pbox pro">
-        <p class="pname">Pro</p><p class="big">9,90 €</p><p>al mese + IVA, oppure 99 € all'anno + IVA (2 mesi gratis)</p>
-        <ul><li>Preventivi illimitati</li><li>Il cliente riceve il preventivo senza la scritta Giornex</li><li>Assistente che ti aiuta a scrivere e calcolare</li><li>Tutto quello che c'è nel piano Gratis</li></ul>
-        <a class="btn go" href="app/?ref=sito-pro" style="width:100%">Prova Pro gratis per 14 giorni</a>
+        <p class="pname">Pro annuale <span class="ptag">Risparmi 19,80 €</span></p>
+        <p class="big">99 €</p>
+        <p class="psub">all'anno + IVA, come 8,25 € al mese<br>120,78 € all'anno IVA inclusa</p>
+        <ul><li>Tutto quello che c'è in Pro mensile</li><li>Due mesi gratis rispetto al mensile</li><li>Un solo pagamento all'anno</li><li>Disdici quando vuoi, resta attivo fino a fine anno</li></ul>
+        <a class="btn go" href="app/?piano=annuale">Scegli Pro annuale</a>
       </div>
     </div>
-    <p class="note">Disdici quando vuoi, direttamente dall'app. Pagamento sicuro con carta tramite Stripe.</p>
+    <p class="note">Il piano Pro si attiva dall'app dopo aver creato l'account. Pagamento sicuro con carta tramite Stripe. Disdici quando vuoi, direttamente dall'app.</p>
   </div>
 </section>
 
 <section id="domande" style="padding-top:0" aria-labelledby="h-faq">
   <div class="wrap faq">
     <h2 id="h-faq">Domande frequenti</h2>
-    <details><summary>Quanto costa?</summary><p>Il piano Gratis resta gratis per sempre, con 3 preventivi al mese. Pro costa 9,90 € al mese + IVA oppure 99 € all'anno + IVA, e lo provi gratis per 14 giorni senza inserire la carta. Disdici quando vuoi dall'app.</p></details>
+    <details><summary>Quanto costa?</summary><p>Il piano Gratis resta gratis per sempre, con 3 preventivi al mese. Pro costa 9,90 € al mese + IVA (12,08 € IVA inclusa) oppure 99 € all'anno + IVA (120,78 € IVA inclusa). Ogni nuovo account ha 14 giorni di Pro gratis, senza inserire la carta. Disdici quando vuoi dall'app.</p></details>
     <details><summary>Devo installare qualcosa?</summary><p>No. Giornex si apre dal browser del telefono o del computer. Se vuoi, la aggiungi alla schermata Home e la apri come una normale app.</p></details>
     <details><summary>Il mio cliente deve scaricare un'app?</summary><p>No. Riceve un link su WhatsApp, SMS o email, vede il preventivo e lo accetta con un tocco, da qualsiasi telefono.</p></details>
     <details><summary>Funziona anche senza internet?</summary><p>Sì, puoi consultare e preparare il lavoro anche senza connessione. Per inviare un preventivo online o sincronizzare i dati serve la rete.</p></details>
