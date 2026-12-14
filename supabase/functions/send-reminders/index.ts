@@ -241,7 +241,15 @@ async function handleQuotePublic(req, tok) {
 
 
 // ---- abbonamenti: prova di 14 giorni, piano Gratis (3 preventivi online al mese) e Pro via Stripe
-const TRIAL_DAYS = 14, FREE_QUOTES = 3;
+const TRIAL_DAYS = 14, FREE_QUOTES = 3, FOUNDER_SEATS = 100, FOUNDER_DAYS = 90;
+async function founderSeat(db, uid) {
+  try { const { data, error } = await db.rpc("claim_founder", { p_uid: uid, p_max: FOUNDER_SEATS }); if (error) return null; return data ? { seat: Number(data.seat), at: data.at } : null; }
+  catch (_e) { return null; }
+}
+async function foundersLeft(db) {
+  try { const { count, error } = await db.from("billing_founders").select("user_id", { count: "exact", head: true }); if (error) return null; return Math.max(0, FOUNDER_SEATS - (count || 0)); }
+  catch (_e) { return null; }
+}
 function monthStartIso() { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString(); }
 async function planFor(db, user) {
   const uid = user.id;
@@ -252,12 +260,14 @@ async function planFor(db, user) {
   let sub = null;
   if (bc && bc.customer) { const r = await db.from("billing_subs").select("status,interval,period_end,cancel_at_period_end").eq("customer", bc.customer).maybeSingle(); sub = r.data || null; }
   const created = Date.parse(user.created_at || "") || Date.now();
-  const trialEnd = new Date(created + TRIAL_DAYS * 864e5).toISOString();
+  let trialEnd = new Date(created + TRIAL_DAYS * 864e5).toISOString();
   const subOk = !!(sub && ["active", "trialing", "past_due"].indexOf(sub.status) > -1 && (!sub.period_end || Date.parse(sub.period_end) + 3 * 864e5 > Date.now()));
+  const fs = comp || subOk ? null : await founderSeat(db, uid);
+  if (fs) { const fe = (Date.parse(fs.at || "") || Date.now()) + FOUNDER_DAYS * 864e5; if (fe > Date.parse(trialEnd)) trialEnd = new Date(fe).toISOString(); }
   const inTrial = Date.now() < Date.parse(trialEnd);
   const source = comp ? "comp" : subOk ? "sub" : inTrial ? "trial" : "free";
   const { count } = await db.from("quotes_pub").select("qid", { count: "exact", head: true }).eq("user_id", uid).gte("created_at", monthStartIso());
-  return { plan: source === "free" ? "free" : "pro", source, trial_end: trialEnd, used: count || 0, limit: FREE_QUOTES, customer: !!(bc && bc.customer),
+  return { plan: source === "free" ? "free" : "pro", source, trial_end: trialEnd, used: count || 0, limit: FREE_QUOTES, customer: !!(bc && bc.customer), founder: fs ? fs.seat : null,
     sub: sub ? { status: sub.status, interval: sub.interval, period_end: sub.period_end, cancel: !!sub.cancel_at_period_end } : null };
 }
 function hexOf(buf) { return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
@@ -384,6 +394,7 @@ Deno.serve(async (req) => {
   try {
     const qs = new URL(req.url).searchParams;
     if (qs.get("pq")) return await handleQuotePublic(req, qs.get("pq"));
+    if (req.method === "GET" && qs.get("soci")) { const db = svc(); const left = db ? await foundersLeft(db) : null; return new Response(JSON.stringify({ left, total: FOUNDER_SEATS }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } }); }
     if (req.method === "GET") { const c = qs.get("cal"); if (c) return await handleCalFeed(c); return new Response("ok"); }
     if (req.headers.get("x-cron-secret")) return await handle(req);
     if (req.headers.get("stripe-signature")) return await handleStripe(req);

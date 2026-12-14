@@ -1573,15 +1573,18 @@ async function plFetch(force){if(!SB||!SY.on)return PL;if(!force&&plMine()&&Date
 try{var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({plan:true})});if(!r.ok)return PL;var j=await r.json();if(!j||!j.plan)return PL;j.uid=SY.uid;PL=j;PLT=Date.now();plSave();plUi();if(PLWANT){PLPER=PLWANT;plWantDone();try{$("#acm").style.display="none"}catch(e){}plOpen("scelta")}}catch(e){}return PL}
 function plUi(){try{if(VIEW=="H")hubInfo();if(VIEW=="P")pvRender();if($("#plm").style.display=="flex")plOpen(PLWHY)}catch(e){}}
 // riga in Home
-function plChip(add){if(!SB)return;if(!SY.on){add("Crea l'account: 14 giorni di Pro gratis","good",function(){acOpen();$("#acm").style.display="flex"});return}if(!plMine())return;
-if(PL.source==="trial"&&plPro()){var g=plDays(PL.trial_end);add(g<=1?"Prova Pro: ultimo giorno":"Prova Pro: ancora "+g+" giorni",g<=3?"warm":"cool",function(){plOpen("trial")})}
+// soci fondatori: posti rimasti (i primi 100 hanno Pro gratis per 3 mesi)
+var PLSOCI=null;async function plSoci(){if(typeof CFG==="undefined"||!CFG.url)return;try{var r=await fetch(CFG.url+"/functions/v1/smooth-responder?soci=1");if(!r.ok)return;var j=await r.json();if(typeof j.left==="number"){var was=PLSOCI;PLSOCI=j.left;if(was!==PLSOCI)plUi()}}catch(e){}}
+function plSociTxt(){return PLSOCI>0?"Crea l'account: Pro gratis per 3 mesi (restano "+PLSOCI+" posti)":"Crea l'account: 14 giorni di Pro gratis"}
+function plChip(add){if(!SB)return;if(!SY.on){add(plSociTxt(),"good",function(){acOpen();$("#acm").style.display="flex"});return}if(!plMine())return;
+if(PL.source==="trial"&&plPro()){var g=plDays(PL.trial_end),fd=PL.founder?"Socio fondatore: Pro gratis ":"Prova Pro: ";add(g<=1?fd+"ultimo giorno":fd+"ancora "+g+" giorni",g<=3?"warm":"cool",function(){plOpen("trial")})}
 else if(!plPro()){var u=plMonthCount();add("Piano Gratis: "+Math.min(u,PLF)+" di "+PLF+" preventivi questo mese",u>=PLF?"warm":"",function(){plOpen("free")})}}
 // riga sopra la lista dei preventivi
 function plBar(L){if(!SB||plPro())return;var u=plMonthCount(),b=el("div","plbar"+(u>=PLF?" full":""));var t=el("span");t.textContent=u>=PLF?"Hai usato i "+PLF+" preventivi gratuiti di questo mese.":"Piano Gratis: "+u+" di "+PLF+" preventivi questo mese.";b.appendChild(t);var k=el("button","pb",SY.on?"Passa a Pro":"Prova Pro gratis");k.onclick=function(){if(SY.on)plOpen(u>=PLF?"limit":"free");else{acOpen();$("#acm").style.display="flex"}};b.appendChild(k);L.appendChild(b)}
 // finestra Giornex Pro
 var PLWHY="";
 function plOpen(why){PLWHY=why||"";var B=$("#plmb");B.textContent="";var hd=el("div","pvmh");hd.appendChild(el("b",null,"Giornex Pro"));var cx=el("button","pvx","×");cx.setAttribute("aria-label","Chiudi");cx.onclick=function(){$("#plm").style.display="none"};hd.appendChild(cx);B.appendChild(hd);
-var msg={limit:"Hai usato i "+PLF+" preventivi gratuiti di questo mese. Con Pro sono illimitati.",ai:"L'assistente è incluso in Giornex Pro.",trial:plMine()&&PL.source==="trial"?"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Attiva Pro per continuare senza interruzioni.":"",free:"Con il piano Gratis hai "+PLF+" preventivi al mese.",scelta:plMine()&&PL.source==="trial"?"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Puoi attivare Pro adesso o alla fine della prova.":""}[PLWHY]||"";
+var msg={limit:"Hai usato i "+PLF+" preventivi gratuiti di questo mese. Con Pro sono illimitati.",ai:"L'assistente è incluso in Giornex Pro.",trial:plMine()&&PL.source==="trial"?(PL.founder?"Sei socio fondatore n. "+PL.founder+": hai Pro gratis fino al "+plDate(PL.trial_end)+". Grazie per esserci dall'inizio!":"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Attiva Pro per continuare senza interruzioni."):"",free:"Con il piano Gratis hai "+PLF+" preventivi al mese.",scelta:plMine()&&PL.source==="trial"?(PL.founder?"Sei socio fondatore: hai Pro gratis fino al "+plDate(PL.trial_end)+". Puoi scegliere il piano adesso o alla fine dei 3 mesi.":"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Puoi attivare Pro adesso o alla fine della prova."):""}[PLWHY]||"";
 var st=plMine()?PL:null;
 if(st&&st.source==="sub"&&st.sub){var box=el("div","plnow");box.appendChild(el("b",null,"Hai Giornex Pro"+(st.sub.interval=="year"?" annuale":st.sub.interval=="month"?" mensile":"")));box.appendChild(el("span",null,st.sub.cancel?"Disdetto: resta attivo fino al "+plDate(st.sub.period_end)+".":st.sub.status=="past_due"?"L'ultimo pagamento non è andato a buon fine: aggiorna la carta per non perdere Pro.":"Si rinnova il "+plDate(st.sub.period_end)+"."));B.appendChild(box);
 var A0=el("div","row"),pg=el("button","pb","Gestisci abbonamento");pg.onclick=plPortal;A0.appendChild(pg);B.appendChild(A0);B.appendChild(el("div","plsm","Da qui cambi la carta, scarichi le ricevute o disdici. Ricarica l'app dopo una modifica."));$("#plm").style.display="flex";return}
@@ -1604,6 +1607,7 @@ document.addEventListener("keydown",function(e){if(e.key=="Escape")$("#plm").sty
 document.addEventListener("visibilitychange",function(){if(!document.hidden)plFetch()});
 setTimeout(function(){if(PLWANT&&SB&&!SY.on){try{acOpen();$("#acm").style.display="flex";acMsg("Crea l'account gratuito o accedi: poi scegli e attivi il piano Pro.")}catch(e){}}},2200);
 (function plBoot(){var last=null;setInterval(function(){if(SY.on&&SY.uid!==last){last=SY.uid;plFetch(true)}if(!SY.on)last=null},2500)})();
+setTimeout(function(){if(!SY.on)plSoci()},1500);
 
 // ---- account da prodotto: password dimenticata, cambio password, copia di sicurezza, eliminazione account
 function acBtn(B,txt,cls,fn){var b=el("button",cls||"gb",txt);b.onclick=fn;B.appendChild(b);return b}
@@ -1630,7 +1634,7 @@ function acOpen(){acMsg("");var B=$("#acB");B.textContent="";var I=$("#acI");doc
 if(!SB){$("#acT").textContent="Account";$("#acF").style.display="none";I.textContent="Il servizio online non e configurato: l'app funziona e salva i dati sul dispositivo.";acBtn(B,"Copia di sicurezza","gb",bkSave);acBtn(B,"Ripristina una copia","gb",bkLoad);acBtn(B,"Chiudi","pb",function(){$("#acm").style.display="none"})}
 else if(SY.recovery){$("#acT").textContent="Scegli una nuova password";$("#acF").style.display="none";I.textContent=SY.email?"Account "+SY.email:"";acPassForm(B,"");acBtn(B,"Chiudi","gb",function(){SY.recovery=false;$("#acm").style.display="none"})}
 else if(SY.on){$("#acT").textContent="Il tuo account";$("#acF").style.display="none";I.textContent=SY.email+" - i dati si sincronizzano tra i tuoi dispositivi.";
-acBtn(B,plPro()?(plMine()&&PL.source==="trial"?"Giornex Pro: prova fino al "+plDate(PL.trial_end):"Giornex Pro attivo"):"Passa a Giornex Pro","pb acpl",function(){$("#acm").style.display="none";plOpen(plMine()&&PL.source==="trial"?"trial":"")});
+acBtn(B,plPro()?(plMine()&&PL.source==="trial"?(PL.founder?"Socio fondatore: Pro gratis fino al ":"Giornex Pro: prova fino al ")+plDate(PL.trial_end):"Giornex Pro attivo"):"Passa a Giornex Pro","pb acpl",function(){$("#acm").style.display="none";plOpen(plMine()&&PL.source==="trial"?"trial":"")});
 acBtn(B,"Attiva notifiche su questo dispositivo","gb",function(){pushEnable()});acBtn(B,"Cambia password","gb",function(){if(!$("#acm .acpf"))acPassForm(B,"Nuova password")});
 acBtn(B,"Copia di sicurezza","gb",bkSave);acBtn(B,"Ripristina una copia","gb",bkLoad);
 acBtn(B,"Esci","gb",async function(){try{await SB.auth.signOut()}catch(e){}syStop();$("#acm").style.display="none"});

@@ -54,6 +54,13 @@ a{color:var(--blue)}
 .top nav a{color:var(--ink-2);text-decoration:none;font-weight:600;font-size:15px}
 .top nav a:hover{color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:14px;font:700 16px/1 var(--body);text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s}
+.soci{margin:22px 0 0;max-width:34em;padding:14px 16px;border-radius:14px;background:#FFF7E3;box-shadow:inset 0 0 0 1.5px #F2D38A;color:var(--ink)}
+.soci b{font-family:var(--display);font-size:17px}
+.soci p{margin:4px 0 0;font-size:15px;color:var(--ink-2)}
+.soci .meter{height:8px;border-radius:8px;background:#F4E3B5;margin-top:10px;overflow:hidden}
+.soci .meter i{display:block;height:100%;width:0;background:var(--pencil);border-radius:8px;transition:width .8s ease}
+.soci[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.soci .meter i{transition:none}}
 .btn.go{background:var(--water);color:#fff;box-shadow:0 8px 22px rgba(15,168,155,.28)}
 .btn.go:hover{background:var(--water-d);transform:translateY(-1px)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
@@ -201,6 +208,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
       <p class="lead">Giornex è l'app per artigiani che tiene insieme prezzi, preventivi, scadenze e agenda. Il cliente apre il link, accetta con un tocco e a te arriva la notifica.</p>
       <div class="cta"><a class="btn go" href="app/?ref=sito-hero">Prova Giornex gratis</a><a class="btn ghost" href="#come">Guarda come funziona</a></div>
       <p class="note">Funziona su iPhone, Android e computer. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p>
+      <div class="soci" id="soci" aria-live="polite"><b>Soci fondatori: Pro gratis per 3 mesi</b><p>I primi 100 artigiani che creano l'account hanno Giornex Pro gratis per 3 mesi, senza carta.<span id="sociN"></span></p><div class="meter" aria-hidden="true"><i id="sociM"></i></div></div>
     </div>
     <div>
       <div class="stage">
@@ -268,7 +276,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <section aria-labelledby="h-price" id="prezzi">
   <div class="wrap">
     <h2 id="h-price">Scegli il piano che ti serve</h2>
-    <p class="intro">Ogni nuovo account parte con 14 giorni di Pro gratis, senza carta. Poi resti sul piano Gratis o scegli Pro.</p>
+    <p class="intro" id="sociP">I primi 100 iscritti hanno 3 mesi di Pro gratis, senza carta. Dopo i primi 100, ogni nuovo account parte con 14 giorni di Pro gratis. Poi resti sul piano Gratis o scegli Pro.</p>
     <div class="plans">
       <div class="pbox">
         <p class="pname">Gratis</p>
@@ -299,7 +307,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <section id="domande" style="padding-top:0" aria-labelledby="h-faq">
   <div class="wrap faq">
     <h2 id="h-faq">Domande frequenti</h2>
-    <details><summary>Quanto costa?</summary><p>Il piano Gratis resta gratis per sempre, con 3 preventivi al mese. Pro costa 9,90 € al mese + IVA (12,08 € IVA inclusa) oppure 99 € all'anno + IVA (120,78 € IVA inclusa). Ogni nuovo account ha 14 giorni di Pro gratis, senza inserire la carta. Disdici quando vuoi dall'app.</p></details>
+    <details><summary>Quanto costa?</summary><p>Il piano Gratis resta gratis per sempre, con 3 preventivi al mese. I primi 100 iscritti hanno Pro gratis per 3 mesi. Pro costa 9,90 € al mese + IVA (12,08 € IVA inclusa) oppure 99 € all'anno + IVA (120,78 € IVA inclusa). Ogni nuovo account ha 14 giorni di Pro gratis, senza inserire la carta. Disdici quando vuoi dall'app.</p></details>
     <details><summary>Devo installare qualcosa?</summary><p>No. Giornex si apre dal browser del telefono o del computer. Se vuoi, la aggiungi alla schermata Home e la apri come una normale app.</p></details>
     <details><summary>Il mio cliente deve scaricare un'app?</summary><p>No. Riceve un link su WhatsApp, SMS o email, vede il preventivo e lo accetta con un tocco, da qualsiasi telefono.</p></details>
     <details><summary>Funziona anche senza internet?</summary><p>Sì, puoi consultare e preparare il lavoro anche senza connessione. Per inviare un preventivo online o sincronizzare i dati serve la rete.</p></details>
@@ -312,7 +320,7 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 <section class="end" aria-labelledby="h-end">
   <div class="wrap">
     <h2 id="h-end">Il prossimo preventivo fallo con Giornex</h2>
-    <p class="intro">Ci vogliono due minuti per provarla, e i primi 14 giorni di Pro sono gratis. Se non ti serve, chiudi la pagina e basta.</p>
+    <p class="intro" id="sociE">Ci vogliono due minuti per provarla. Se sei tra i primi 100 iscritti hai 3 mesi di Pro gratis. Se non ti serve, chiudi la pagina e basta.</p>
     <div class="cta"><a class="btn go" href="app/?ref=sito-fine">Prova Giornex gratis</a></div>
   </div>
 </section>
@@ -346,6 +354,11 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!running)play()}else{running=false;timers.forEach(clearTimeout);timers=[];finalState()}},{threshold:.3});
   io.observe($("demo"));
 })();
+</script>
+<script>
+(function(){var T=100;function set(n){var b=document.getElementById("soci");if(n<=0){b.hidden=true;document.getElementById("sociP").textContent="Ogni nuovo account parte con 14 giorni di Pro gratis, senza carta. Poi resti sul piano Gratis o scegli Pro.";document.getElementById("sociE").textContent="Ci vogliono due minuti per provarla, e i primi 14 giorni di Pro sono gratis. Se non ti serve, chiudi la pagina e basta.";return}
+document.getElementById("sociN").textContent=" "+(n===1?"Resta 1 posto.":"Restano "+n+" posti.");document.getElementById("sociM").style.width=Math.max(4,Math.round((T-n)/T*100))+"%"}
+fetch("https://lfifvxxnvohzcfuwkroe.supabase.co/functions/v1/smooth-responder?soci=1").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j.left==="number"){T=j.total||100;set(j.left)}}).catch(function(){})})();
 </script>
 </body>
 </html>

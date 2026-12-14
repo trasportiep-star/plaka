@@ -1,5 +1,5 @@
 // Giornex - service worker: funzionamento offline + notifiche push
-const CACHE = "giornex-v11";
+const CACHE = "giornex-v12";
 const SHELL = ["./", "index.html", "config.js", "manifest.webmanifest", "giornex-192.png", "icon-512.png", "giornex-180.png", "giornex-maskable-512.png", "giornex-512.png", "favicon-32.png", "logo.svg", "vendor/jspdf.umd.min.js", "vendor/jspdf.plugin.autotable.min.js", "vendor/xlsx.full.min.js", "vendor/supabase.js", "fonts/plus-jakarta-sans-latin-wght-normal.woff2", "fonts/bricolage-grotesque-latin-standard-normal.woff2", "fonts/anton-latin-400-normal.woff2"];
 
 self.addEventListener("install", (e) => {
