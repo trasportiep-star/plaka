@@ -607,7 +607,7 @@ section.hero{padding:0}
   <div class="wrap">
     <a class="brand" href="#" aria-label="Giornex, inizio pagina"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF8A5B"/></linearGradient><clipPath id="gc"><rect width="512" height="300"/></clipPath></defs><rect x="16" y="16" width="480" height="480" rx="120" fill="url(#gb)"/><g clip-path="url(#gc)"><circle cx="256" cy="300" r="112" fill="url(#gs)"/></g><g stroke-linecap="round" stroke="#fff" stroke-width="26"><line x1="112" y1="300" x2="400" y2="300"/><line x1="160" y1="352" x2="352" y2="352" opacity=".85"/><line x1="208" y1="404" x2="304" y2="404" opacity=".7"/></g></svg><span>Giornex</span></a>
     <nav class="cnav" aria-label="Capitoli"><button data-s="0" class="on"><small>01</small>Per artigiani</button><button data-s="1"><small>02</small>Strumenti</button><button data-s="8"><small>03</small>Ovunque</button><button data-s="9"><small>04</small>Il sì</button><button data-s="10"><small>05</small>Prova</button></nav><span class="cpct" id="cpct">0%</span><button class="skip" id="skip">Salta intro</button>
-    <nav class="main" aria-label="Sezioni"><a href="#strumenti">Cosa fa</a><a href="#ovunque">Sincronizzazione</a><a href="#preventivi">Preventivi</a><a href="#prezzi">Prezzi</a><a class="btn go" href="app/?ref=sito">Apri Giornex</a></nav>
+    <nav class="main" aria-label="Sezioni"><a href="#strumenti">Cosa fa</a><a href="#ovunque">Sincronizzazione</a><a class="btn go" href="app/?ref=sito">Apri Giornex</a></nav>
   </div>
 </header>
 
@@ -854,153 +854,12 @@ section.hero{padding:0}
     </ul>
   </div>
 </section>
-
-<section id="preventivi" aria-labelledby="h-come">
-  <div class="wrap qsplit">
-    <div>
-      <h2 id="h-come" class="rv">Il preventivo parte su WhatsApp. Il sì ti arriva sul telefono.</h2>
-      <p class="intro rv">Niente fogli di Word, niente calcoli dell'IVA a mano, niente telefonate per sapere se il cliente ha deciso.</p>
-      <ol class="steps">
-        <li class="rv"><h3>Scegli le voci dal tariffario</h3><p>I tuoi prezzi sono già salvati: tocchi le voci, metti le quantità e Giornex calcola sconti, IVA e totale.</p></li>
-        <li class="rv" style="--d:.08s"><h3>Mandalo come preferisci</h3><p>WhatsApp, SMS, email o PDF, con il tuo logo se hai Pro. Se il cliente è con te, lo fai accettare subito sul tuo schermo.</p></li>
-        <li class="rv" style="--d:.16s"><h3>Il cliente accetta, tu lo sai subito</h3><p>Apre il link, accetta con un tocco e a te arriva la notifica. Chi non risponde finisce tra i preventivi da sollecitare.</p></li>
-      </ol>
-    </div>
-    <div class="rv">
-      <div class="stage">
-        <div class="phone" aria-hidden="true">
-          <div class="scr" id="demo">
-            <div class="notch"></div>
-            <div class="scene" id="s1">
-              <p class="qhd">Preventivo 2026-014</p>
-              <p class="qsub">Sostituzione caldaia, per Mario Rossi</p>
-              <div class="qrow"><span>Caldaia a condensazione 25 kW<small>1 pz, IVA 10%</small></span><b>1.890,00 €</b></div>
-              <div class="qrow"><span>Manodopera idraulico<small>6 ore da 38,00 €</small></span><b>228,00 €</b></div>
-              <div class="qrow"><span>Smaltimento vecchia caldaia<small>forfait</small></span><b>60,00 €</b></div>
-              <div class="qtot"><span>Totale IVA inclusa</span><b id="tot">0,00 €</b></div>
-              <div class="qsend" id="send">Invia al cliente su WhatsApp</div>
-            </div>
-            <div class="scene chat off" id="s2">
-              <div class="chd"><i>MR</i>Mario Rossi</div>
-              <div class="bub" id="bub">Buongiorno Mario, le invio il preventivo 2026-014 per la sostituzione della caldaia: totale 2.430,36 € IVA inclusa.<span class="lk"><b>Preventivo 2026-014</b><span>Lo vede e lo accetta qui con un tocco</span></span><span class="tk">09:14 ✓✓</span></div>
-            </div>
-            <div class="scene list off" id="s3">
-              <div class="card"><span class="tag" id="st">In attesa</span><b>Sostituzione caldaia</b>Mario Rossi, 2026-014<div class="amt">2.430,36 €</div></div>
-              <div class="card"><span class="tag ok">Accettato</span><b>Manutenzione annuale</b>Bar Centrale, 2026-011<div class="amt">109,80 €</div></div>
-              <div class="card"><span class="tag">In attesa</span><b>Rifacimento colonna scarico</b>Condominio Le Querce, 2026-013<div class="amt">761,77 €</div></div>
-            </div>
-            <div class="push" id="push"><svg viewBox="0 0 512 512"><rect width="512" height="512" rx="110" fill="#0FA89B"/><circle cx="256" cy="300" r="112" fill="#FFD166"/><rect y="300" width="512" height="212" fill="#0FA89B"/><g stroke="#fff" stroke-width="26" stroke-linecap="round"><line x1="112" y1="300" x2="400" y2="300"/><line x1="160" y1="352" x2="352" y2="352"/><line x1="208" y1="404" x2="304" y2="404"/></g></svg><div><b>Preventivo accettato!</b><span>Mario Rossi ha accettato il preventivo 2026-014, Sostituzione caldaia</span></div><em>ora</em></div>
-          </div>
-        </div>
-      </div>
-      <p class="scap">Lo prepari, lo mandi su WhatsApp e il cliente lo accetta dal suo telefono.</p>
-    </div>
-  </div>
-</section>
-
-<section id="funzioni" aria-labelledby="h-fun" style="padding-top:0">
-  <div class="wrap">
-    <h2 id="h-fun" class="rv">Com'è fatta dentro</h2>
-    <p class="intro rv">Le immagini qui sotto sono l'app vera, come la vedi sul telefono.</p>
-    <div class="feat"><div class="rv"><h3>La tua giornata, appena apri l'app</h3><p>Cose da fare, appuntamenti, preventivi da sollecitare e scadenze vicine, tutto nella prima schermata. Tocchi una riga e sei già dove serve.</p></div><div class="shot rv" style="--r:2deg"><img src="img/home.webp" width="390" height="844" alt="La schermata iniziale di Giornex con le cose da fare di oggi, i preventivi da sollecitare e le scadenze" loading="lazy"></div></div>
-    <div class="feat"><div class="rv"><h3>Un tariffario che ti dice quanto guadagni</h3><p>Scrivi una volta i prezzi di lavori e materiali, divisi per categoria. Se segni quanto ti costano, Giornex ti mostra il margine di ogni voce.</p><ul><li>Prezzi aumentati in un colpo, per esempio del 5%</li><li>Spunti le voci e il preventivo è pronto</li></ul></div><div class="shot rv" style="--r:-2deg"><img src="img/tariffario.webp" width="390" height="844" alt="Il tariffario di Giornex con categorie, prezzi, IVA e margine di ogni voce" loading="lazy"></div></div>
-    <div class="feat"><div class="rv"><h3>Cose da fare che si ricordano da sole</h3><p>Scrivi come parli: «chiamare Rossi domani alle 15», «ritirare piastrelle venerdì». Giornex capisce giorno e ora e ti avvisa con la suoneria, anche sul computer.</p></div><div class="shot rv" style="--r:2deg"><img src="img/todo.webp" width="390" height="844" alt="La lista delle cose da fare in Giornex con promemoria e orari" loading="lazy"></div></div>
-    <div class="feat"><div class="rv"><h3>Il calendario dei lavori, con i festivi già segnati</h3><p>Sopralluoghi, cantieri e appuntamenti in un colpo d'occhio, con i festivi nazionali in rosso. Se vuoi lo colleghi al calendario del telefono.</p></div><div class="shot rv" style="--r:-2deg"><img src="img/calendario.webp" width="390" height="844" alt="Il calendario di Giornex con appuntamenti e festivi" loading="lazy"></div></div>
-    <div class="feat"><div class="rv"><h3>Il cliente riceve un preventivo da azienda seria</h3><p>Con i tuoi dati, le condizioni di pagamento e, con Pro, il tuo logo in alto. Lo legge dal telefono, lo accetta scrivendo il suo nome e, se vuole, ti avvisa anche su WhatsApp. Non deve scaricare niente.</p></div><div class="shot rv" style="--r:2deg"><img src="img/cliente.webp" width="390" height="844" alt="La pagina che vede il cliente, con il preventivo e il pulsante per accettarlo" loading="lazy"></div></div>
-    <div class="feat"><div class="rv"><h3>Scadenze che non ti scappano più</h3><p>Assicurazione e revisione del furgone, F24, certificazioni, contratti: Giornex ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso. Le ritrovi anche nel calendario del telefono.</p></div><div class="shot rv" style="--r:-2deg"><img src="img/scadenze.webp" width="390" height="844" alt="Le scadenze in Giornex: F24, certificazione F-Gas, bollo e assicurazione del furgone" loading="lazy"></div></div>
-  </div>
-</section>
-
-<section class="trades" aria-labelledby="h-trades">
-  <div class="wrap">
-    <h2 id="h-trades" class="rv">Fatta per chi lavora in cantiere e a casa dei clienti</h2>
-    <p class="intro rv">Unità di misura, IVA al 10% e al 22%, forfait, ore e metri: Giornex parla la lingua dei mestieri.</p>
-    <ul class="tl rv"><li>Idraulici</li><li>Elettricisti</li><li>Imbianchini</li><li>Muratori</li><li>Piastrellisti</li><li>Falegnami</li><li>Serramentisti</li><li>Tecnici caldaie e clima</li><li>Giardinieri</li><li>Fabbri</li><li>Imprese di pulizie</li><li>Traslochi e piccoli trasporti</li></ul>
-  </div>
-</section>
-
-<section aria-labelledby="h-price" id="prezzi">
-  <div class="wrap">
-    <h2 id="h-price" class="rv">Scegli il piano che ti serve</h2>
-    <p class="intro" id="sociP">I primi 100 iscritti hanno 3 mesi di Pro gratis, senza carta. Dopo i primi 100, ogni nuovo account parte con 14 giorni di Pro gratis. Poi resti sul piano Gratis o scegli Pro.</p>
-    <div class="plans rv">
-      <div class="pbox">
-        <p class="pname">Gratis</p>
-        <p class="big">0 €</p>
-        <p class="psub">per sempre</p>
-        <ul><li>3 preventivi al mese, con accettazione online</li><li>Tariffario con margini</li><li>Scadenze, agenda e promemoria</li><li>Fogli di calcolo e sincronizzazione</li></ul>
-        <a class="btn ghost" href="app/?ref=sito-gratis">Inizia gratis</a>
-      </div>
-      <div class="pbox">
-        <p class="pname">Pro mensile</p>
-        <p class="big">9,90 €</p>
-        <p class="psub">al mese + IVA<br>12,08 € al mese IVA inclusa</p>
-        <ul><li>Preventivi illimitati</li><li>Il tuo logo in alto su ogni preventivo</li><li>Assistente che ti aiuta a scrivere e calcolare</li><li>Disdici quando vuoi</li></ul>
-        <a class="btn go" href="app/?piano=mensile">Scegli Pro mensile</a>
-      </div>
-      <div class="pbox pro">
-        <p class="pname">Pro annuale <span class="ptag">Risparmi 19,80 €</span></p>
-        <p class="big">99 €</p>
-        <p class="psub">all'anno + IVA, come 8,25 € al mese<br>120,78 € all'anno IVA inclusa</p>
-        <ul><li>Tutto quello che c'è in Pro mensile</li><li>Due mesi gratis rispetto al mensile</li><li>Un solo pagamento all'anno</li><li>Disdici quando vuoi, resta attivo fino a fine anno</li></ul>
-        <a class="btn go" href="app/?piano=annuale">Scegli Pro annuale</a>
-      </div>
-    </div>
-    <p class="note">Il piano Pro si attiva dall'app dopo aver creato l'account. Pagamento sicuro con carta tramite Stripe. Disdici quando vuoi, direttamente dall'app.</p>
-  </div>
-</section>
-
-<section id="domande" style="padding-top:0" aria-labelledby="h-faq">
-  <div class="wrap faq">
-    <h2 id="h-faq" class="rv">Domande frequenti</h2>
-    <details><summary>Cosa posso fare con Giornex?</summary><p>Preventivi da mandare su WhatsApp, SMS o email che il cliente accetta online, un tariffario con i tuoi prezzi e i margini, calendario, to-do con promemoria, scadenze con avvisi, rubrica di clienti e fornitori, fogli di calcolo compatibili con Excel e, con Pro, un assistente che ti aiuta a scrivere e calcolare.</p></details>
-    <details><summary>Quanto costa?</summary><p>Il piano Gratis resta gratis per sempre, con 3 preventivi al mese. I primi 100 iscritti hanno Pro gratis per 3 mesi. Pro costa 9,90 € al mese + IVA (12,08 € IVA inclusa) oppure 99 € all'anno + IVA (120,78 € IVA inclusa). Ogni nuovo account ha 14 giorni di Pro gratis, senza inserire la carta. Disdici quando vuoi dall'app.</p></details>
-    <details><summary>Devo installare qualcosa?</summary><p>No. Giornex si apre dal browser del telefono o del computer. Se vuoi, la aggiungi alla schermata Home e la apri come una normale app.</p></details>
-    <details><summary>Il mio cliente deve scaricare un'app?</summary><p>No. Riceve un link su WhatsApp, SMS o email, vede il preventivo e lo accetta con un tocco, da qualsiasi telefono.</p></details>
-    <details><summary>Funziona anche senza internet?</summary><p>Sì, puoi consultare e preparare il lavoro anche senza connessione. Per inviare un preventivo online o sincronizzare i dati serve la rete.</p></details>
-    <details><summary>Posso usarla sul telefono e sul computer insieme?</summary><p>Sì. Con l'account gratuito i dati si sincronizzano da soli tra telefono, tablet e computer: scrivi su uno e dopo pochi secondi lo ritrovi sugli altri. Le notifiche arrivano su tutti i dispositivi dove le attivi.</p></details>
-    <details><summary>Fa anche le fatture elettroniche?</summary><p>No, Giornex si occupa di quello che viene prima della fattura: prezzi, preventivi, appuntamenti e scadenze. Per la fattura elettronica continui a usare il tuo programma o il commercialista.</p></details>
-    <details><summary>Posso portare via i miei dati?</summary><p>Sì. Puoi scaricare una copia di tutti i tuoi dati quando vuoi, e cancellare l'account dalle impostazioni.</p></details>
-  </div>
-</section>
-
-<section class="end" aria-labelledby="h-end">
-  <div class="wrap">
-    <h2 id="h-end" class="rv">Metti in ordine il lavoro, a partire da oggi</h2>
-    <p class="intro" id="sociE">Ci vogliono due minuti per provarla. Se sei tra i primi 100 iscritti hai 3 mesi di Pro gratis. Se non ti serve, chiudi la pagina e basta.</p>
-    <div class="cta"><a class="btn go" href="app/?ref=sito-fine">Prova Giornex gratis</a></div>
-  </div>
-</section>
 </main>
 
 <footer><div class="wrap"><span>© 2026 Giornex</span><span>Preventivi, tariffario, calendario, to-do, scadenze e fogli di calcolo per artigiani</span></div></footer>
 
 <script>
-(function(){
-  var top=document.getElementById("top");
-  addEventListener("scroll",function(){top.classList.toggle("sc",scrollY>8)},{passive:true});
-  var $=function(i){return document.getElementById(i)};
-  var rows=[].slice.call(document.querySelectorAll(".qrow")),tot=$("tot"),send=$("send"),bub=$("bub"),push=$("push"),st=$("st");
-  var fmt=function(v){var p=v.toFixed(2).split(".");return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+p[1]+" \u20ac"};
-  var scene=function(n){["s1","s2","s3"].forEach(function(id,i){$(id).classList.toggle("off",i!==n)})};
-  var finalState=function(){rows.forEach(function(r){r.classList.add("in")});tot.textContent=fmt(2430.36);scene(2);st.textContent="Accettato";st.classList.add("ok");push.classList.add("in")};
-  if(matchMedia("(prefers-reduced-motion: reduce)").matches){finalState();return}
-  var timers=[],at=function(ms,f){timers.push(setTimeout(f,ms))},running=false;
-  var count=function(to,ms){var t0=performance.now();(function step(t){var k=Math.min(1,(t-t0)/ms);tot.textContent=fmt(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step)})(t0)};
-  var play=function(){running=true;timers.forEach(clearTimeout);timers=[];
-    scene(0);rows.forEach(function(r){r.classList.remove("in")});tot.textContent=fmt(0);bub.classList.remove("in");push.classList.remove("in");st.textContent="In attesa";st.classList.remove("ok");send.classList.remove("press");
-    rows.forEach(function(r,i){at(500+i*450,function(){r.classList.add("in")})});
-    at(1900,function(){count(2430.36,900)});
-    at(3300,function(){send.classList.add("press")});at(3600,function(){send.classList.remove("press")});
-    at(3900,function(){scene(1)});at(4400,function(){bub.classList.add("in")});
-    at(6900,function(){scene(2)});at(7700,function(){push.classList.add("in")});
-    at(8400,function(){st.textContent="Accettato";st.classList.add("ok")});
-    at(11800,function(){push.classList.remove("in")});
-    at(13200,function(){if(running)play()});
-  };
-  var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!running)play()}else{running=false;timers.forEach(clearTimeout);timers=[];finalState()}},{threshold:.3});
-  io.observe($("demo"));
-})();
+(function(){var top=document.getElementById("top");addEventListener("scroll",function(){top.classList.toggle("sc",scrollY>8)},{passive:true})})();
 </script>
 <script>
 /* comparsa delle sezioni allo scorrimento */
@@ -1205,7 +1064,7 @@ section.hero{padding:0}
 })();
 </script>
 <script>
-(function(){var T=100;function set(n){var b=document.getElementById("soci");if(n<=0){b.hidden=true;document.getElementById("sociP").textContent="Ogni nuovo account parte con 14 giorni di Pro gratis, senza carta. Poi resti sul piano Gratis o scegli Pro.";document.getElementById("sociE").textContent="Ci vogliono due minuti per provarla, e i primi 14 giorni di Pro sono gratis. Se non ti serve, chiudi la pagina e basta.";return}
+(function(){var T=100;function set(n){var b=document.getElementById("soci");if(n<=0){b.hidden=true;var sp=document.getElementById("sociP");if(sp)sp.textContent="Ogni nuovo account parte con 14 giorni di Pro gratis, senza carta. Poi resti sul piano Gratis o scegli Pro.";var se=document.getElementById("sociE");if(se)se.textContent="Ci vogliono due minuti per provarla, e i primi 14 giorni di Pro sono gratis. Se non ti serve, chiudi la pagina e basta.";return}
 document.getElementById("sociN").textContent=" "+(n===1?"Resta 1 posto.":"Restano "+n+" posti.");document.getElementById("sociM").style.width=Math.max(4,Math.round((T-n)/T*100))+"%"}
 fetch("https://lfifvxxnvohzcfuwkroe.supabase.co/functions/v1/smooth-responder?soci=1").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j.left==="number"){T=j.total||100;set(j.left)}}).catch(function(){})})();
 </script>
