@@ -165,7 +165,7 @@ K.mrr=K.subM*PRICE_M+K.subY*PRICE_Y/12;K.trial=U.filter(function(u){return u.src
 K.found=D.users.filter(function(u){return u.founder}).length;K.qm=U.reduce(function(a,u){return a+u.q_month},0);K.qt=U.reduce(function(a,u){return a+u.q_total},0);
 K.qa=U.reduce(function(a,u){return a+u.q_acc},0);K.qr=U.reduce(function(a,u){return a+u.q_rej},0);K.push=U.filter(function(u){return u.push}).length;
 K.f1=U.filter(function(u){return u.q_total>0}).length;K.f2=U.filter(function(u){return u.q_acc>0}).length;
-var sg={};D.users.forEach(function(u){var d=u.created.slice(0,10);sg[d]=(sg[d]||0)+1});K.signups=sg}
+var sg={};U.forEach(function(u){var d=u.created.slice(0,10);sg[d]=(sg[d]||0)+1});K.signups=sg}
 function series(map,days){var out=[];for(var i=days-1;i>=0;i--){var d=new Date(Date.now()-i*864e5).toISOString().slice(0,10);out.push([d,map[d]||0])}return out}
 function bars(title,data,color){var c=el("div","card chart");c.appendChild(el("h3",null,title));var tot=data.reduce(function(a,x){return a+x[1]},0);c.appendChild(el("div","tot","Totale ultimi "+data.length+" giorni: "+tot));
 var W=600,H=150,pad=22,mx=Math.max(1,Math.max.apply(null,data.map(function(x){return x[1]}))),bw=(W-4)/data.length;
