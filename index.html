@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js")</script>
+<script>document.documentElement.classList.add("js");try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}if(!location.hash)addEventListener("load",function(){scrollTo(0,0)})</script>
 <script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&](v|t|k|cal)=/.test(location.search))location.replace("app/"+(location.search||"?src=home")+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Giornex: preventivi, calendario, to-do e scadenze per artigiani</title>
@@ -594,6 +594,13 @@ section.hero{padding:0}
   .ghost-n,.sbar,.hint{display:none}
   .gxpin::after{display:none}
 }
+@media (max-width:820px) and (max-height:700px){
+  .ch .tg{display:none}
+  .ch h1,.ch h2{font-size:30px;margin-bottom:8px}
+  .ch p{font-size:14.5px;line-height:1.4;margin-bottom:12px}
+  .lab{margin-bottom:6px;font-size:12px}
+  .ch .cta .btn{min-height:42px}
+}
 /* senza animazioni: capitoli uno sotto l'altro, solo testo */
 .still #seq{height:auto}
 .still .gxpin{position:relative;height:auto;margin-top:0;padding:40px 0}
@@ -929,9 +936,9 @@ section.hero{padding:0}
   var ph=$("gxph"),vis=seq.querySelector(".gxvis"),syncw=$("gxsync");
   var fitState=0;
   function fit(){var w=innerWidth,h=innerHeight,mob=w<=820,vh,s;
-    if(mob){var c=chs[fitState]||chs[0];vh=Math.max(260,h-64-c.offsetHeight-34);vis.style.setProperty("--vh",vh+"px");s=Math.min(1,(vh-12)/640,(w-40)/320)}
+    if(mob){var c=chs[fitState]||chs[0];vh=Math.max(190,h-64-c.offsetHeight-30);vis.style.setProperty("--vh",vh+"px");s=Math.min(1,(vh-12)/640,(w-40)/320)}
     else{vis.style.removeProperty("--vh");s=Math.min(1,(h-64-36)/640,vis.clientWidth/330)}
-    ph.style.setProperty("--s",s.toFixed(3));syncw.style.setProperty("--s2",mob?Math.min(1,(vh-10)/(w*.82)).toFixed(3):"1")}
+    ph.style.setProperty("--s",s.toFixed(3));syncw.style.setProperty("--s2",mob?Math.min(1,(vh-10)/(w*.76+72)).toFixed(3):"1")}
   fit();addEventListener("resize",fit);
 
   /* ---- utilita' per le animazioni ---- */
