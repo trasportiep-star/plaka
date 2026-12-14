@@ -353,134 +353,268 @@ section.hero{padding:0}
   .ltoast,.ppush{transition:none}
 }
 
-/* ===== tema scuro stile "sequenza" ===== */
-body{background:#000;color:#E9F0F3}
-.top{background:rgba(0,0,0,.72);border-bottom-color:rgba(255,255,255,.08)}
-.top.sc{border-bottom-color:rgba(255,255,255,.12)}
-.brand{color:#fff}
-.top nav a{color:#AFC0CB}.top nav a:hover{color:#fff}
-.btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28)}
-.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px #fff}
-.btn.go{box-shadow:0 10px 30px rgba(15,168,155,.35)}
-h2{color:#fff}
-.intro,.feat p,.feat ul,.steps p,.tool p,.note,details p,footer,.pbox p,.scap,.syncap,.why p{color:#9FB1BD}
-.steps h3,.feat h3,.tool h3{color:#fff}
-section{border-top:1px solid rgba(255,255,255,.07)}
-.tool{background:#0A1015;box-shadow:0 0 0 1px rgba(255,255,255,.09)}
-.tool:hover{box-shadow:0 0 0 1px rgba(255,255,255,.18),0 24px 50px -24px rgba(15,168,155,.45)}
-.tool .ic{background:color-mix(in srgb,var(--c) 22%,transparent);color:color-mix(in srgb,var(--c) 70%,#fff)}
-.band{background:#04080B}
-.trades{background:#000}
-.feat{border-top-color:rgba(255,255,255,.08)}
-.shot img{border-color:#1C2833;box-shadow:0 30px 80px -30px rgba(15,168,155,.45)}
-.pbox{background:#0A1015;border-color:rgba(255,255,255,.12)}
-.pbox p.big,.pbox .pname{color:#fff}
-.pbox li{border-top-color:rgba(255,255,255,.09);color:#D5E0E6}
-.pbox.pro{border-color:var(--water)}
-.pbox p.psub{color:#8FA3AF}
-details{border-top-color:rgba(255,255,255,.12)}details:last-child{border-bottom-color:rgba(255,255,255,.12)}
-summary{color:#fff}summary::after{border-color:#9FB1BD}
-.end{background:#04080B;border-top-color:rgba(255,255,255,.08)}
-.soci{background:rgba(242,177,52,.08);box-shadow:inset 0 0 0 1.5px rgba(242,177,52,.45);color:#fff}
-.soci p{color:#E1D2A8}.soci .meter{background:rgba(242,177,52,.2)}
-.lin,.pscr,.scr{color:var(--ink)}
-.sync .lscr,.ph,.phone{box-shadow:0 30px 90px -30px rgba(15,168,155,.5),0 0 0 1px rgba(255,255,255,.08)}
-.syncap{color:#C9D6DD}
-:focus-visible{outline-color:#7FE3D8}
-a{color:#7FE3D8}
-
-/* intestazione con i capitoli della sequenza */
+/* ===== intro a capitoli con l'app che si muove ===== */
 .top .cnav{display:none}
-.cnav{align-items:center;gap:4px;margin-left:auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.cnav button{display:flex;align-items:baseline;gap:7px;border:0;background:transparent;color:#AFC0CB;border-radius:999px;padding:8px 14px;font:600 13.5px/1 var(--body);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
-.cnav button small{font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;opacity:.7}
-.cnav button.on{background:#fff;color:#000}
-.cnav button:hover:not(.on){color:#fff}
-.cpct{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#7FE3D8;min-width:3.4em;text-align:right;display:none}
-.skip{display:none;border:0;cursor:pointer;border-radius:999px;padding:10px 16px;background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);font:700 14px/1 var(--body);white-space:nowrap}
-.skip:hover{box-shadow:inset 0 0 0 1.5px #fff}
-.top.inseq .cnav{display:flex}.top.inseq .cpct,.top.inseq .skip{display:inline-block}
+.cnav{align-items:center;gap:2px;margin-left:auto;padding:4px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px var(--line)}
+.cnav button{display:flex;align-items:baseline;gap:6px;border:0;background:transparent;color:var(--ink-2);border-radius:999px;padding:8px 13px;font:600 13.5px/1 var(--body);cursor:pointer;white-space:nowrap;transition:background .25s,color .25s}
+.cnav button small{font:700 11px/1 var(--body);color:var(--water-d)}
+.cnav button.on{background:var(--ink);color:#fff}.cnav button.on small{color:#7FE3D8}
+.cnav button:hover:not(.on){color:var(--ink)}
+.cpct{display:none;font:700 12.5px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--water-d);min-width:3em;text-align:right}
+.skip{display:none;border:0;cursor:pointer;border-radius:12px;padding:0 16px;min-height:40px;background:var(--water);color:#fff;font:700 14.5px/1 var(--body);white-space:nowrap}
+.skip:hover{background:var(--water-d)}
+.top.inseq .cnav{display:flex}.top.inseq .cpct{display:inline-block}.top.inseq .skip{display:inline-block}
 .top.inseq nav.main{display:none}
-@media (max-width:980px){.cnav button:not(.on){display:none}.cpct{display:none!important}}
-@media (max-width:560px){.top.inseq .brand span{display:none}.cnav button{padding:8px 12px}}
+@media (max-width:1020px){.cnav button:not(.on){display:none}.cpct{display:none!important}}
+@media (max-width:560px){.top.inseq .brand span{display:none}.cnav button{padding:8px 11px;font-size:13px}.skip{padding:0 12px;font-size:13.5px}}
 
-/* la sequenza */
-#seq{position:relative;height:1050vh;padding:0;background:#000;border-top:0}
-.seqpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;margin-top:-64px}
-#pc{position:absolute;inset:0;width:100%;height:100%;display:block}
-.seqpin::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 64% 50%,transparent 40%,rgba(0,0,0,.55) 100%)}
-.ch{position:absolute;z-index:2;left:max(20px,calc(50% - 560px));top:50%;width:min(540px,44vw);transform:translateY(-50%);opacity:0;visibility:hidden;will-change:opacity,transform}
-.ch.ctr{left:0;right:0;margin:0 auto;width:min(980px,92vw);text-align:center}
-.lab{display:flex;align-items:center;gap:10px;margin:0 0 18px;font:600 12px/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;color:#7FE3D8}
-.ch.ctr .lab{justify-content:center}
-.lab::before{content:"";width:28px;height:1px;background:currentColor}
-.ch h1,.ch h2{font:800 clamp(44px,6.6vw,96px)/.92 var(--display);font-stretch:84%;letter-spacing:-.03em;margin:0 0 20px;color:#fff;max-width:none}
-.ch h2.mid{font-size:clamp(54px,9vw,140px);text-shadow:0 0 40px rgba(0,0,0,.8)}
-.ch h1 em,.ch h2 em{font-style:normal;color:#7FE3D8}
-.ch p{margin:0 0 26px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:#C3D1D9;max-width:30em}
-.ch.ctr p{margin-left:auto;margin-right:auto}
-.ch .tg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px;padding:0;list-style:none}
-.ch .tg li{font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em;color:#AFC0CB;padding:8px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
-.ch .cta{gap:12px}
-.ch.ctr .cta{justify-content:center}
-.ch .soci{margin:26px auto 0;text-align:left}
-.ghost-n{position:absolute;z-index:1;left:max(10px,calc(50% - 600px));top:50%;transform:translateY(-62%);font:800 min(34vw,420px)/1 var(--display);font-stretch:80%;letter-spacing:-.05em;color:rgba(255,255,255,.035);pointer-events:none;user-select:none}
-.sbar{position:absolute;z-index:3;left:max(20px,calc(50% - 560px));bottom:26px;display:flex;align-items:center;gap:12px;font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;color:#6F8593}
-.sbar i{display:block;width:120px;height:2px;background:rgba(255,255,255,.12);border-radius:2px;overflow:hidden}
-.sbar i b{display:block;height:100%;width:0;background:#7FE3D8}
-.hint{position:absolute;z-index:3;left:50%;bottom:22px;transform:translateX(-50%);display:grid;justify-items:center;gap:8px;font:600 11.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.14em;color:#AFC0CB;transition:opacity .4s}
-.hint i{width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);position:relative}
-.hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
-@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
-@media (max-width:820px){
-  .ch,.ch.ctr{left:20px;right:20px;width:auto;top:auto;bottom:calc(34px + env(safe-area-inset-bottom));transform:none;margin:0}
-  .ch.ctr{text-align:left}.ch.ctr .lab,.ch.ctr .cta{justify-content:flex-start}.ch.ctr p{margin-left:0}
-  .ch h1,.ch h2{font-size:clamp(38px,11vw,56px);margin-bottom:14px}
-  .ch h2.mid{font-size:clamp(44px,13vw,64px)}
-  .ch p{font-size:16px;margin-bottom:18px}
-  .ch .soci{display:none}
-  .ghost-n{top:30%;font-size:58vw}
-  .sbar,.hint{display:none}
-  .seqpin::after{background:linear-gradient(transparent 38%,rgba(0,0,0,.85) 72%)}
-}
+#seq{position:relative;height:880vh;padding:0;background:#fff}
+.gxpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;margin-top:-64px;background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
+.gxpin::before{content:"";position:absolute;top:0;bottom:0;left:max(20px,calc(50% - 560px - 28px));width:2px;background:rgba(229,72,77,.22)}
+.gxpin::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,#fff);pointer-events:none}
+.ch{position:absolute;z-index:3;left:max(20px,calc(50% - 560px));top:calc(50% + 32px);width:min(500px,42vw);transform:translateY(-50%);opacity:0;visibility:hidden}
+.lab{display:flex;align-items:center;gap:10px;margin:0 0 16px;font:700 13px/1.2 var(--body);letter-spacing:.02em;color:var(--water-d)}
+.lab::before{content:"";width:26px;height:2px;border-radius:2px;background:var(--pencil)}
+.ch h1,.ch h2{font:800 clamp(40px,5.2vw,72px)/.98 var(--display);font-stretch:84%;letter-spacing:-.025em;margin:0 0 18px;color:var(--ink);max-width:none;text-wrap:balance}
+.ch h1 em,.ch h2 em{font-style:normal;color:var(--water-d)}
+.ch p{margin:0 0 24px;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--ink-2);max-width:30em}
+.ch .tg{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.ch .tg li{font:600 13.5px/1 var(--body);color:var(--ink-2);padding:9px 13px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
+.ch .soci{margin-top:22px}
 .rot{display:inline-block;transition:opacity .35s,transform .35s}
 .rot.out{opacity:0;transform:translateY(.25em)}
-.scr7{position:absolute;z-index:1;left:0;top:0;width:100px;height:200px;opacity:0;pointer-events:none;transform-origin:50% 50%;will-change:transform,opacity}
-.scr7 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:8%/4%;opacity:0;transition:opacity .35s;box-shadow:0 0 60px rgba(64,224,208,.25)}
-.ntf{display:flex;gap:12px;align-items:flex-start;max-width:420px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.94);color:#0F2436;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+.ghost-n{position:absolute;z-index:1;left:max(10px,calc(50% - 600px));top:50%;transform:translateY(-55%);font:800 min(30vw,380px)/1 var(--display);font-stretch:80%;letter-spacing:-.05em;color:rgba(15,36,54,.04);pointer-events:none;user-select:none}
+.sbar{position:absolute;z-index:3;left:max(20px,calc(50% - 560px));bottom:24px;display:flex;align-items:center;gap:12px;font:700 11.5px/1 var(--body);letter-spacing:.08em;color:var(--ink-2)}
+.sbar i{display:block;width:140px;height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.sbar i b{display:block;height:100%;width:0;background:var(--water);border-radius:4px}
+.hint{position:absolute;z-index:3;left:50%;bottom:20px;transform:translateX(-50%);display:grid;justify-items:center;gap:7px;font:700 11px/1 var(--body);letter-spacing:.12em;color:var(--ink-2);transition:opacity .4s}
+.hint i{width:22px;height:34px;border-radius:12px;box-shadow:inset 0 0 0 2px var(--ink-2);position:relative}
+.hint i::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--ink);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+.ntf{display:flex;gap:12px;align-items:flex-start;max-width:420px;padding:13px 15px;border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 18px 44px -12px rgba(15,36,54,.35),0 0 0 1px var(--line);opacity:0;transform:translateY(16px) scale(.97);transition:opacity .45s,transform .5s cubic-bezier(.2,.9,.25,1.2)}
+.ntf.in{opacity:1;transform:none}
 .ntf i{flex:none;width:40px;height:40px;border-radius:11px;background:url(img/giornex-180.png) center/cover}
-.ntf b{display:block;font-size:15px}.ntf span{display:block;font-size:13.5px;line-height:1.4;color:#3C5266}
-.ntf em{font-style:normal;font-size:12px;color:#6B7F90;margin-left:auto}
-@media (max-width:820px){.ntf{padding:11px 12px}.ntf span{font-size:12.5px}}
-.still .scr7{display:none}
-/* senza animazioni: i capitoli uno sotto l'altro */
-.still #seq{height:auto}
-.still .seqpin{position:relative;height:auto;margin-top:0;padding:40px 0}
-.still #pc,.still .ghost-n,.still .sbar,.still .hint,.still .seqpin::after{display:none}
-.still .ch,.still .ch.ctr{position:relative;inset:auto;transform:none;opacity:1;visibility:visible;margin:0 auto 70px;left:auto;top:auto;width:min(1080px,calc(100% - 40px))}
+.ntf b{display:block;font-size:15px}.ntf span{display:block;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+.ntf em{font-style:normal;font-size:12px;color:var(--ink-2);margin-left:auto}
 
-.ch.low{top:auto;bottom:4vh;transform:none}
-.ch.low h2{font-size:clamp(40px,5.4vw,78px)}
-@media (max-width:820px){.ch.low{bottom:calc(30px + env(safe-area-inset-bottom))}}
-.band .sync{margin-bottom:8px}
-.band .syncap{margin-bottom:56px}
+/* zona visiva a destra */
+.gxvis{position:absolute;z-index:2;top:64px;bottom:0;right:max(10px,calc(50% - 580px));width:min(600px,50vw);display:grid;place-items:center}
+.gxvis{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.gxvis>*{grid-area:1/1;align-self:center;justify-self:center}
+.gx-ph{position:relative;width:300px;height:620px;border-radius:46px;background:#0E1B27;padding:11px;box-shadow:0 40px 80px -30px rgba(15,36,54,.5),0 0 0 1px rgba(15,36,54,.08);transform:scale(var(--s,1)) rotate(1.5deg);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.gx-ph.off{opacity:0;transform:scale(calc(var(--s,1)*.92)) rotate(1.5deg);pointer-events:none}
+.gxsync{width:100%;transition:opacity .5s,transform .6s;transform:scale(var(--s2,1))}
+.gxsync.off{opacity:0;transform:scale(calc(var(--s2,1)*.94));pointer-events:none}
+.gx-sc{position:relative;height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#E2F4F1,#F3F8F7 46%);font:12.5px/1.35 var(--body);color:#15302E;-webkit-font-smoothing:antialiased}
+.gx-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:90px;height:25px;border-radius:14px;background:#0E1B27;z-index:12}
+.gx-s{position:absolute;inset:0;opacity:0;transform:translateX(16px);transition:opacity .45s,transform .45s;pointer-events:none}
+.gx-s.on{opacity:1;transform:none}
+.gx-hd{position:absolute;left:0;right:0;top:0;height:84px;padding:40px 12px 0;display:flex;align-items:center;gap:9px;background:linear-gradient(120deg,#0FA697 0%,#1D8FD1 62%,#2563EB 100%);color:#fff;font:800 18px/1 var(--display);font-stretch:90%}
+.gx-bk{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);position:relative}
+.gx-bk::after{content:"";position:absolute;left:11px;top:9px;width:7px;height:7px;border-left:2.2px solid #fff;border-bottom:2.2px solid #fff;transform:rotate(45deg)}
+.gx-lg{flex:none;width:26px;height:26px;border-radius:8px;background:url(img/giornex-180.png) center/cover;box-shadow:0 0 0 1.5px rgba(255,255,255,.5)}
+.gx-acc,.gx-st{margin-left:auto;font:600 11px/1 var(--body);padding:6px 10px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.gx-st{background:#fff;color:#5C7270;box-shadow:none;transition:background .3s,color .3s}
+.gx-st.wait{color:#1F6BB8;background:#E3EEF9}.gx-st.ok{color:#0E7A46;background:#DDF4E7}
+.gx-bd{position:absolute;left:0;right:0;top:84px;bottom:56px;padding:11px;overflow:hidden}
+.gx-nav{position:absolute;z-index:6;left:0;right:0;bottom:0;height:56px;padding-bottom:4px;background:#fff;border-top:1px solid #DCE7E5;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font:600 9px/1 var(--body);color:#7A8C8A}
+.gx-nav span{display:grid;justify-items:center;gap:3px;transition:color .3s}
+.gx-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gx-nav span.on{color:#0B8378}
+.gx-sc.cli .gx-nav{display:none}
+.gx-card{background:#fff;border-radius:14px;padding:10px 11px;box-shadow:0 1px 2px #0f2f2c0f,0 6px 22px #0f2f2c14;margin-bottom:8px}
+.gx-ct{display:block;font-size:13px;margin-bottom:4px}.gx-ct small{font-weight:500;color:#5C7270;font-size:11px}
+.gx-big{display:block;font:800 16px/1.15 var(--display);font-stretch:92%}
+.gx-mut{display:block;color:#5C7270;font-size:11.5px;margin:2px 0 0}
+.gx-chips{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0 9px}.gx-chips.l{justify-content:flex-start;margin-top:0}
+.gx-pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px #DCE7E5;font-weight:600;font-size:10.5px;white-space:nowrap;transition:background .3s,color .3s}
+.gx-pill.on{background:#0B8378;color:#fff;box-shadow:none}
+.gx-pill.ok{color:#0E7A46}.gx-pill.wa{color:#A25F00}.gx-pill.ko{color:#C2372F}
+.gx-btn{display:inline-flex;flex:none;align-items:center;justify-content:center;height:32px;padding:0 12px;border-radius:10px;background:linear-gradient(120deg,#0FA697,#1D8FD1);color:#fff;font-weight:700;font-size:11.5px;white-space:nowrap;transition:transform .15s,box-shadow .3s}
+.gx-btn.sq{width:34px;padding:0;font-size:18px}
+.gx-btn.wide{display:flex;width:100%;height:38px;font-size:13px}
+.gx-btn.ok{background:linear-gradient(120deg,#17A866,#0FA697)}
+.gx-btn.ol{background:#fff;color:#0B8378;box-shadow:inset 0 0 0 1.5px #A9DDD6}
+.gx-btn.press,.gx-mini.press,.gx-opt.press{transform:scale(.93);box-shadow:0 0 0 6px rgba(15,166,151,.2)}
+.gx-row2{display:flex;gap:6px;align-items:center;margin-bottom:8px}
+.gx-row3{display:grid;grid-template-columns:1fr .7fr auto;gap:6px;margin:6px 0 8px}
+.gx-in{flex:1;min-width:0;height:34px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px #DCE7E5;display:flex;align-items:center;padding:0 9px;font-size:11.5px;white-space:nowrap;overflow:hidden;transition:box-shadow .25s}
+.gx-in.f{box-shadow:inset 0 0 0 1.8px #0FA697}
+.gx-in .ph0,.gx-fld.ph0{color:#93A4A2}
+.gx-car{display:inline-block;width:1.5px;height:14px;margin-left:1px;background:#0FA697;animation:blink .55s infinite alternate;vertical-align:middle}
+@keyframes blink{to{opacity:.15}}
+.gx-fld{height:32px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1.5px #DCE7E5;display:flex;align-items:center;padding:0 8px;font-size:11px;color:#93A4A2;transition:box-shadow .3s,background .3s}
+.gx-fld.set{color:#15302E;box-shadow:inset 0 0 0 1.8px #0FA697;background:#F0FBF9}
+.gx-mini{display:inline-flex;align-items:center;height:25px;padding:0 9px;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #DCE7E5;font-weight:700;font-size:10px;white-space:nowrap;transition:transform .15s,box-shadow .3s}
+.gx-mini.on{background:linear-gradient(120deg,#0FA697,#1D8FD1);color:#fff;box-shadow:none}
+.gx-a{opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.gx-a.in{opacity:1;transform:none}
+.gx-flash{animation:gxf 1.6s ease}
+@keyframes gxf{0%,30%{background-color:#FFF1C7}100%{}}
+.gx-new{animation:gxn .55s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes gxn{from{opacity:0;transform:translateY(-12px) scale(.95)}}
+.gx-push{position:absolute;left:8px;right:8px;top:8px;z-index:15;background:rgba(255,255,255,.97);border-radius:16px;padding:9px 10px;display:flex;gap:9px;box-shadow:0 12px 30px rgba(15,36,54,.3);transform:translateY(-150%);transition:transform .55s cubic-bezier(.2,.9,.25,1.15);font-size:11px;line-height:1.3}
+.gx-push.in{transform:none}
+.gx-push i{flex:none;width:30px;height:30px;border-radius:8px;background:url(img/giornex-180.png) center/cover}
+.gx-push b{display:block;font-size:12px}.gx-push span{color:#5C7270}.gx-push em{font-style:normal;color:#93A4A2;font-size:10px;margin-left:auto}
+.gx-fg{position:absolute;z-index:30;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(15,36,54,.25);box-shadow:0 0 0 2.5px rgba(255,255,255,.95),0 4px 12px rgba(0,0,0,.2);opacity:0;pointer-events:none}
+.gx-fg.t{animation:tap .55s ease}
+@keyframes tap{0%{opacity:0;transform:scale(1.5)}35%{opacity:1;transform:scale(1)}60%{transform:scale(.82)}100%{opacity:0;transform:scale(1.1)}}
+/* home */
+.gx-hello{margin:2px 0 0;text-align:center;font:800 24px/1.1 var(--display);background:linear-gradient(120deg,#0FA697,#2563EB);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gx-date{margin:2px 0 0;text-align:center;color:#5C7270;font-size:11px}
+.gx-list{margin:0;padding:0;list-style:none}
+.gx-list li{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid #EEF3F2;font-weight:600;font-size:11.5px}
+.gx-list li:first-child{border-top:0}
+.gx-list li small{display:block;font-weight:500;color:#5C7270;font-size:10.5px}.gx-list li small.r{color:#C2372F}
+.gx-list li i{flex:none;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:10px;font-weight:800}
+.gx-list li i.o{box-shadow:inset 0 0 0 2px #0FA697}.gx-list li i.w{background:#FDE7C3;color:#A25F00}.gx-list li i.m{background:#E3EEF9;color:#1F6BB8}
+.gx-list li .gx-mini{margin-left:auto}
+/* preventivo */
+.gx-qr{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:11px;padding:8px 10px;margin-bottom:6px;box-shadow:0 0 0 1px #DCE7E5;font-size:11.5px;font-weight:600}
+.gx-qr small{display:block;font-weight:500;color:#5C7270;font-size:10px}
+.gx-qr b{white-space:nowrap}.gx-qr.on{opacity:1}
+.gx-dash{border:1.5px dashed #A9DDD6;border-radius:11px;padding:7px;text-align:center;color:#0B8378;font-weight:700;font-size:11px;margin-bottom:8px}
+.gx-tot{display:flex;justify-content:space-between;align-items:baseline;margin:6px 2px 10px;color:#5C7270;font-size:11.5px}
+.gx-tot b{font:800 21px/1 var(--display);color:#15302E;font-variant-numeric:tabular-nums;background:linear-gradient(transparent 62%,rgba(242,177,52,.55) 62%,rgba(242,177,52,.55) 92%,transparent 92%)}
+.gx-sheet{position:absolute;z-index:8;left:0;right:0;bottom:0;padding:14px 12px 16px;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -12px 30px rgba(15,36,54,.2);display:grid;gap:7px;transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.gx-sheet.in{transform:none}
+.gx-sheet b{font-size:13px;margin-bottom:2px}
+.gx-opt{display:flex;align-items:center;height:36px;padding:0 12px;border-radius:11px;box-shadow:inset 0 0 0 1px #DCE7E5;font-weight:700;font-size:12px;transition:transform .15s,box-shadow .3s}
+.gx-opt.wa{background:#25D366;color:#fff;box-shadow:none}
+.gx-toast{position:absolute;z-index:9;left:50%;bottom:70px;transform:translate(-50%,20px);opacity:0;background:#15302E;color:#fff;padding:9px 13px;border-radius:11px;font-weight:600;font-size:11px;white-space:nowrap;transition:opacity .3s,transform .35s}
+.gx-toast.in{opacity:1;transform:translate(-50%,0)}
+/* tariffario */
+.gx-tl{margin:0;padding:0;list-style:none}
+.gx-tl li{display:flex;align-items:center;gap:8px;background:#fff;border-radius:11px;padding:8px 9px;margin-bottom:6px;box-shadow:0 0 0 1px #DCE7E5;font-weight:600;font-size:11.5px;transition:box-shadow .3s,background .3s}
+.gx-tl li small{display:block;font-weight:500;color:#5C7270;font-size:10px}
+.gx-tl li .r{margin-left:auto;text-align:right}.gx-tl li .r b{display:block;font-variant-numeric:tabular-nums;white-space:nowrap}.gx-tl li .r em{font-style:normal;font-size:9.5px;color:#0E7A46;font-weight:700}
+.gx-tl li i.cb{flex:none;width:17px;height:17px;border-radius:5px;box-shadow:inset 0 0 0 2px #A9B8B6;position:relative;transition:background .2s,box-shadow .2s}
+.gx-tl li.sel{box-shadow:0 0 0 1.8px #0FA697;background:#F0FBF9}
+.gx-tl li.sel i.cb,.gx-td li.done i.ck{background:#0FA697;box-shadow:none}
+.gx-tl li.sel i.cb::after,.gx-td li.done i.ck::after{content:"";position:absolute;left:5px;top:2.5px;width:5px;height:9px;border-right:2.2px solid #fff;border-bottom:2.2px solid #fff;transform:rotate(45deg)}
+.gx-bar{position:absolute;z-index:8;left:8px;right:8px;bottom:64px;display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 13px;border-radius:14px;background:#15302E;color:#fff;font-weight:700;font-size:11.5px;transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.9,.25,1.15)}
+.gx-bar.in{transform:none}
+/* calendario */
+.gx-mb{display:flex;align-items:center;gap:10px;margin-bottom:7px;font-size:13px}.gx-mb>span:not(.gx-pill){width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1px #DCE7E5;display:grid;place-items:center;font-weight:800}.gx-mb .gx-pill{margin-left:auto}
+.gx-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:8px;transform-origin:50% 0;transition:opacity .4s,transform .5s cubic-bezier(.2,.9,.25,1.1)}
+.gx-cal.shut{opacity:0;transform:scaleY(.6) translateY(-10px)}
+.gx-cal .wd{text-align:center;font-weight:700;font-size:9.5px;color:#5C7270;padding:2px 0}.gx-cal .wd.r{color:#E5484D}
+.gx-cal .d{position:relative;height:38px;border-radius:7px;background:#fff;box-shadow:inset 0 0 0 1px #E2ECEA;padding:2px 3px;font-weight:700;font-size:10px;opacity:0;transform:scale(.7);transition:opacity .25s,transform .3s,box-shadow .2s}
+.gx-cal.open .d{opacity:1;transform:none;transition-delay:calc(var(--i)*12ms)}
+.gx-cal .d.x{opacity:.0}.gx-cal.open .d.x{opacity:.4}
+.gx-cal .d.su{color:#E5484D}.gx-cal .d.fe{background:#E5484D;color:#fff;box-shadow:none}
+.gx-cal .d.td{box-shadow:inset 0 0 0 2px #15302E}
+.gx-cal .d.sl{box-shadow:inset 0 0 0 2.4px #0FA697;background:#F0FBF9}
+.gx-cal .d i{position:absolute;left:3px;right:3px;height:5px;border-radius:3px;background:#2A7FD4;animation:gxn .5s cubic-bezier(.2,.9,.3,1.25)}
+.gx-cal .d i.b{bottom:4px}.gx-cal .d i.g{bottom:11px;background:#17A866}
+.gx-cal .d i.done{opacity:.35}
+.gx-dp{padding:9px 10px}.gx-dp b{font-size:12.5px}
+.gx-evs{margin:5px 0 7px;padding:0;list-style:none;min-height:24px}
+.gx-evs li{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:8px;background:#EEF4FB;border-left:3px solid #2A7FD4;margin-bottom:4px;font-size:11px;font-weight:600}
+.gx-evs li.g{background:#ECF8F1;border-left-color:#17A866}
+.gx-evs li.mut{background:none;border:0;padding:3px 0;color:#93A4A2;font-weight:500}
+.gx-evs li i{flex:none;width:15px;height:15px;border-radius:4px;box-shadow:inset 0 0 0 1.8px #A9B8B6;position:relative;margin-left:auto}
+.gx-evs li.done{text-decoration:line-through;color:#8A9BA8}.gx-evs li.done i{background:#17A866;box-shadow:none}
+.gx-evs li.done i::after{content:"";position:absolute;left:4.5px;top:1.5px;width:4px;height:8px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg)}
+/* to-do */
+.gx-td{margin:0;padding:0;list-style:none}
+.gx-td li{display:flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:9px 10px;margin-bottom:6px;box-shadow:0 0 0 1px #DCE7E5;font-weight:600;font-size:12px;transition:opacity .4s,transform .4s}
+.gx-td li small{display:block;font-weight:500;color:#5C7270;font-size:10.5px}
+.gx-td li i.ck{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 2px #A9B8B6;position:relative;transition:background .25s,box-shadow .25s}
+.gx-td li.done{color:#8A9BA8}.gx-td li.done div{text-decoration:line-through}
+.gx-td li.done i.ck::after{left:6.5px;top:3.5px}
+.gx-td li.gone{opacity:0;transform:translateX(30px)}
+/* scadenze */
+.gx-grp{padding:9px 10px}
+.gx-sd{display:flex;align-items:center;gap:7px;padding:7px 0 7px 9px;border-top:1px solid #EEF3F2;border-left:3px solid #A9B8B6;margin-left:-2px;font-weight:600;font-size:11.5px;transition:background .3s}
+.gx-sd small{display:block;font-weight:500;color:#5C7270;font-size:10px}
+.gx-sd.am{border-left-color:#F2B134}.gx-sd.rd{border-left-color:#E5484D}.gx-sd.gr{border-left-color:#17A866}
+.gx-sd .gx-bd2{margin-left:auto}
+.gx-bd2{font-size:10px;font-weight:700;padding:4px 7px;border-radius:999px;background:#FDE7C3;color:#8A5200;white-space:nowrap;transition:background .3s,color .3s}
+.gx-bd2.bl{background:#E3EEF9;color:#1F6BB8}.gx-bd2.gr{background:#DDF4E7;color:#0E7A46}.gx-bd2.rd{background:#FCE0DE;color:#B42318}
+.gx-pulse{animation:pls 1s ease 2}
+@keyframes pls{50%{background:#FFF1C7}}
+/* rubrica */
+.gx-rb{display:grid;gap:6px}
+.gx-ctc{background:#fff;border-radius:12px;padding:8px 10px;box-shadow:0 0 0 1px #DCE7E5;overflow:hidden;max-height:110px;transition:max-height .45s,opacity .35s,padding .45s,margin .45s}
+.gx-ctc b{display:flex;align-items:center;gap:6px;font-size:12.5px}.gx-ctc small{display:block;color:#5C7270;font-size:10.5px;margin:2px 0 6px}
+.gx-ctc.hide{max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-bottom:-6px}
+.gx-acts{display:flex;gap:5px}
+.gx-tag{font-size:9px;font-weight:700;padding:2px 7px;border-radius:999px;background:#E3EEF9;color:#1F6BB8}.gx-tag.f{background:#F1E9FF;color:#6B46C1}
+.gx-wa{position:absolute;z-index:8;inset:0;background:#E9EFE7;background-image:radial-gradient(rgba(15,36,54,.05) 1px,transparent 1px);background-size:14px 14px;transform:translateX(105%);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.gx-wa.in{transform:none}
+.gx-wah{height:84px;padding:42px 12px 0;display:flex;align-items:center;gap:9px;background:#075E54;color:#fff;font-weight:700;font-size:13px}
+.gx-wah i{width:28px;height:28px;border-radius:50%;background:#C9D8E2;color:#15302E;display:grid;place-items:center;font-style:normal;font-size:10.5px}
+.gx-wab{position:absolute;right:10px;top:104px;width:210px;background:#D7F5C9;border-radius:13px 4px 13px 13px;padding:9px 10px 7px;font-size:11.5px;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.gx-wab.in{opacity:1;transform:none}
+.gx-wab span{display:block;text-align:right;font-size:9.5px;color:#4F8A63;margin-top:3px}
+/* fogli */
+.gx-bdf{padding:0;background:#fff}
+.gx-tb{display:flex;align-items:center;gap:12px;padding:7px 10px;border-bottom:1px solid #DCE7E5;font-size:12px;color:#15302E}.gx-tb .u{text-decoration:underline;text-decoration-color:#E5484D;text-decoration-thickness:2px}.gx-tb .gx-pill{margin-left:auto}
+.gx-fx{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #DCE7E5;font-size:11px;min-height:28px}.gx-fx b{color:#0B8378;width:24px}.gx-fx i{color:#93A4A2;font-family:serif}
+.gx-grid{display:grid;grid-template-columns:18px 72px 68px 28px 1fr;font-size:10.5px}
+.gx-grid>span{height:24px;line-height:24px;padding:0 4px;border-right:1px solid #E6EEEC;border-bottom:1px solid #E6EEEC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;transition:background .3s}
+.gx-grid>span.h{background:#EEF4F3;color:#5C7270;text-align:center;font-weight:600}
+.gx-grid>span.n{text-align:right}.gx-grid>span.b{font-weight:700}
+.gx-grid>span.act{box-shadow:inset 0 0 0 2px #0FA697;background:#F0FBF9}
+/* pagina del cliente */
+.gx-cli{background:#F6F9FA}
+.gx-chd{height:96px;padding:46px 14px 0;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #DCE7E5}
+.gx-chd b{display:block;font-size:13px}.gx-chd small{color:#5C7270;font-size:10.5px}
+.gx-clg{flex:none;width:34px;height:34px;border-radius:9px;background:#15302E;color:#fff;display:grid;place-items:center;font:800 12px/1 var(--display)}
+.gx-bdc{top:96px;bottom:0;padding:13px}
+.gx-bdc .gx-big{margin:2px 0 9px;font-size:18px}
+.gx-bdc .gx-in{margin-bottom:8px}
+.gx-done{position:absolute;z-index:9;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;text-align:center;background:rgba(246,249,250,.96);opacity:0;transition:opacity .35s;padding:20px}
+.gx-done.in{opacity:1}
+.gx-done svg{width:84px;height:84px}
+.gx-done circle{fill:#DDF4E7;stroke:#17A866;stroke-width:3;stroke-dasharray:151;stroke-dashoffset:151}
+.gx-done path{fill:none;stroke:#17A866;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40}
+.gx-done.in circle{transition:stroke-dashoffset .6s .1s ease;stroke-dashoffset:0}
+.gx-done.in path{transition:stroke-dashoffset .4s .6s ease;stroke-dashoffset:0}
+.gx-done b{font:800 18px/1.1 var(--display);color:#0E7A46}.gx-done span{color:#5C7270;font-size:12px}
+
+/* telefono e computer piccoli */
+@media (max-width:1020px){.gxvis{width:52vw}}
+@media (max-width:820px){
+  .gxpin::before{display:none}
+  .gxvis{left:0;right:0;width:auto;top:64px;bottom:auto;height:var(--vh,52%)}
+  .gx-ph{transform:scale(var(--s,1))}
+  .gx-ph.off{transform:scale(calc(var(--s,1)*.92))}
+  .ch{left:20px;right:20px;width:auto;top:auto;bottom:calc(22px + env(safe-area-inset-bottom));transform:none}
+  .ch h1,.ch h2{font-size:clamp(32px,9.5vw,46px);margin-bottom:10px}
+  .ch p{font-size:15.5px;line-height:1.45;margin-bottom:14px}
+  .lab{margin-bottom:10px}
+  .ch .tg li{font-size:12.5px;padding:7px 11px}
+  .ch .soci,.ch .ntf span{display:none}
+  .ch .cta .btn{min-height:46px}
+  .ch .cta .btn.ghost{display:none}
+  .gxvis{transition:height .4s ease}
+  .ghost-n,.sbar,.hint{display:none}
+  .gxpin::after{display:none}
+}
+/* senza animazioni: capitoli uno sotto l'altro, solo testo */
+.still #seq{height:auto}
+.still .gxpin{position:relative;height:auto;margin-top:0;padding:40px 0}
+.still .gxvis,.still .ghost-n,.still .sbar,.still .hint,.still .gxpin::after{display:none}
+.still .ch{position:relative;inset:auto;transform:none;opacity:1;visibility:visible;margin:0 auto 64px;left:auto;top:auto;bottom:auto;width:min(1080px,calc(100% - 40px))}
+.still .ntf{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Giornex, inizio pagina"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF8A5B"/></linearGradient><clipPath id="gc"><rect width="512" height="300"/></clipPath></defs><rect x="16" y="16" width="480" height="480" rx="120" fill="url(#gb)"/><g clip-path="url(#gc)"><circle cx="256" cy="300" r="112" fill="url(#gs)"/></g><g stroke-linecap="round" stroke="#fff" stroke-width="26"><line x1="112" y1="300" x2="400" y2="300"/><line x1="160" y1="352" x2="352" y2="352" opacity=".85"/><line x1="208" y1="404" x2="304" y2="404" opacity=".7"/></g></svg><span>Giornex</span></a>
-    <nav class="cnav" aria-label="Capitoli"><button data-s="0" class="on"><small>01</small>Il lavoro</button><button data-s="1"><small>02</small>Strumenti</button><button data-s="8"><small>03</small>Ovunque</button><button data-s="10"><small>04</small>Il sì</button><button data-s="11"><small>05</small>Giornex</button></nav><span class="cpct" id="cpct">000%</span><button class="skip" id="skip">Salta intro</button>
+    <nav class="cnav" aria-label="Capitoli"><button data-s="0" class="on"><small>01</small>Per artigiani</button><button data-s="1"><small>02</small>Strumenti</button><button data-s="8"><small>03</small>Ovunque</button><button data-s="9"><small>04</small>Il sì</button><button data-s="10"><small>05</small>Prova</button></nav><span class="cpct" id="cpct">0%</span><button class="skip" id="skip">Salta intro</button>
     <nav class="main" aria-label="Sezioni"><a href="#strumenti">Cosa fa</a><a href="#ovunque">Sincronizzazione</a><a href="#preventivi">Preventivi</a><a href="#prezzi">Prezzi</a><a class="btn go" href="app/?ref=sito">Apri Giornex</a></nav>
   </div>
 </header>
 
 <main>
 <section id="seq" aria-label="Giornex in breve">
-  <div class="seqpin" id="pin">
-    <canvas id="pc" aria-hidden="true"></canvas>
+  <div class="gxpin" id="pin">
     <div class="ghost-n" id="gn" aria-hidden="true">01</div>
-    <div class="scr7" id="scr7" aria-hidden="true"><img src="img/preventivi.webp" alt="" decoding="async"><img src="img/tariffario.webp" alt="" decoding="async"><img src="img/calendario.webp" alt="" decoding="async"><img src="img/todo.webp" alt="" decoding="async"><img src="img/scadenze.webp" alt="" decoding="async"><img src="img/rubrica.webp" alt="" decoding="async"><img src="img/fogli.webp" alt="" decoding="async"></div>
 
     <div class="ch" data-s="0">
       <p class="lab">01 — Per artigiani</p>
@@ -488,52 +622,162 @@ a{color:#7FE3D8}
       <p>Fai i preventivi e li mandi su WhatsApp, tieni i tuoi prezzi, il calendario dei lavori, le cose da fare e le scadenze. Sul telefono e sul computer, sempre allineati.</p>
       <div class="cta"><a class="btn go" href="app/?ref=sito-hero">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Salta l'intro</a></div>
     </div>
-
     <div class="ch" data-s="1"><p class="lab">02 — Strumenti · 1 di 7</p><h2>Preventivi</h2><p>Dal tariffario al preventivo in due minuti. Lo mandi su WhatsApp, SMS o email e il cliente lo accetta online con un tocco.</p><ul class="tg"><li>PDF</li><li>Accettazione online</li><li>IVA 10% e 22%</li></ul></div>
-    <div class="ch" data-s="2"><p class="lab">02 — Strumenti · 2 di 7</p><h2>Tariffario</h2><p>I prezzi di lavori e materiali divisi per categoria, con il margine di ogni voce. Li aumenti tutti in un colpo.</p><ul class="tg"><li>Margini</li><li>Categorie</li><li>+5% in un tocco</li></ul></div>
-    <div class="ch" data-s="3"><p class="lab">02 — Strumenti · 3 di 7</p><h2>Calendario</h2><p>Sopralluoghi, cantieri e appuntamenti, con i festivi nazionali già segnati. Lo vedi anche nel calendario del telefono.</p><ul class="tg"><li>Mese e anno</li><li>Festivi</li><li>Calendario del telefono</li></ul></div>
-    <div class="ch" data-s="4"><p class="lab">02 — Strumenti · 4 di 7</p><h2>To-do</h2><p>Scrivi «chiamare Rossi domani alle 15» e il promemoria è fatto, con la suoneria all'ora giusta.</p><ul class="tg"><li>Promemoria</li><li>Priorità</li><li>Ripetizioni</li></ul></div>
+    <div class="ch" data-s="2"><p class="lab">02 — Strumenti · 2 di 7</p><h2>Tariffario</h2><p>I prezzi di lavori e materiali divisi per categoria, con il margine di ogni voce. Li aumenti tutti in un colpo e con due tocchi crei il preventivo.</p><ul class="tg"><li>Margini</li><li>Categorie</li><li>+5% in un tocco</li></ul></div>
+    <div class="ch" data-s="3"><p class="lab">02 — Strumenti · 3 di 7</p><h2>Calendario</h2><p>Tocchi il giorno, scrivi l'appuntamento ed è fatto. Festivi nazionali già segnati, e quando hai finito lo spunti come fatto.</p><ul class="tg"><li>Mese e anno</li><li>Festivi</li><li>Calendario del telefono</li></ul></div>
+    <div class="ch" data-s="4"><p class="lab">02 — Strumenti · 4 di 7</p><h2>To-do</h2><p>Scrivi come parli: «chiamare Rossi domani alle 15». Giornex capisce giorno e ora e ti avvisa con la suoneria.</p><ul class="tg"><li>Promemoria</li><li>Priorità</li><li>Ripetizioni</li></ul></div>
     <div class="ch" data-s="5"><p class="lab">02 — Strumenti · 5 di 7</p><h2>Scadenze</h2><p>Assicurazione e revisione del furgone, F24, certificazioni: ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso.</p><ul class="tg"><li>Notifiche</li><li>Furgone</li><li>Tasse</li></ul></div>
-    <div class="ch" data-s="6"><p class="lab">02 — Strumenti · 6 di 7</p><h2>Rubrica</h2><p>Clienti, fornitori e corrieri in un posto solo. Chiami, scrivi su WhatsApp o apri la mappa con un tocco.</p><ul class="tg"><li>Chiama</li><li>WhatsApp</li><li>Mappa</li></ul></div>
+    <div class="ch" data-s="6"><p class="lab">02 — Strumenti · 6 di 7</p><h2>Rubrica</h2><p>Clienti, fornitori e corrieri in un posto solo. Li trovi in un attimo e li chiami, scrivi su WhatsApp o apri la mappa con un tocco.</p><ul class="tg"><li>Chiama</li><li>WhatsApp</li><li>Mappa</li></ul></div>
     <div class="ch" data-s="7"><p class="lab">02 — Strumenti · 7 di 7</p><h2>Fogli di calcolo</h2><p>Tabelle con formule in italiano, grafici e calcoli dell'IVA. Apri e salvi i file Excel che già usi.</p><ul class="tg"><li>Formule</li><li>Grafici</li><li>Excel</li></ul></div>
-
-    <div class="ch ctr" data-s="8"><p class="lab">03 — Ovunque</p><h2 class="mid">Lo scrivi in cantiere...</h2></div>
-    <div class="ch ctr" data-s="9"><p class="lab">03 — Ovunque</p><h2 class="mid">...lo ritrovi in ufficio.</h2><p>Telefono, tablet e computer si aggiornano da soli, in pochi secondi. Anche senza campo: sincronizza appena torna la rete.</p></div>
-
-    <div class="ch" data-s="10"><p class="lab">04 — Il sì</p><h2>Il cliente accetta. <em>Tu lo sai subito.</em></h2><p>Mandi il preventivo su WhatsApp, il cliente lo apre e lo accetta con un tocco. A te arriva la notifica, ovunque tu sia.</p><div class="ntf"><i></i><div><b>Preventivo accettato!</b><span>Mario Rossi ha accettato il preventivo 2026-014, Sostituzione caldaia: 2.430,36 €</span></div><em>ora</em></div></div>
-
-    <div class="ch ctr low" data-s="11"><p class="lab">05 — Giornex</p><h2>Prova Giornex. <em>È gratis.</em></h2><p>Funziona su iPhone, Android e computer, senza installare nulla. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p><div class="cta"><a class="btn go" href="app/?ref=sito-intro">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Scopri di più</a></div>
+    <div class="ch" data-s="8"><p class="lab">03 — Ovunque</p><h2>Lo scrivi in cantiere, <em>lo ritrovi in ufficio.</em></h2><p>Telefono, tablet e computer si aggiornano da soli in pochi secondi. Anche senza campo: Giornex sincronizza appena torna la rete.</p></div>
+    <div class="ch" data-s="9"><p class="lab">04 — Il sì</p><h2>Il cliente accetta. <em>Tu lo sai subito.</em></h2><p>Il cliente apre il link, scrive il suo nome e accetta. A te arriva la notifica, ovunque tu sia.</p><div class="ntf" id="ntf"><i></i><div><b>Preventivo accettato!</b><span>Mario Rossi ha accettato il preventivo 2026-014, Sostituzione caldaia: 2.430,36 €</span></div><em>ora</em></div></div>
+    <div class="ch" data-s="10"><p class="lab">05 — Giornex</p><h2>Prova Giornex. <em>È gratis.</em></h2><p>Funziona su iPhone, Android e computer, senza installare nulla. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p><div class="cta"><a class="btn go" href="app/?ref=sito-intro">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Scopri di più</a></div>
       <div class="soci" id="soci" aria-live="polite"><b>Soci fondatori: Pro gratis per 3 mesi</b><p>I primi 100 artigiani che creano l'account hanno Giornex Pro gratis per 3 mesi, senza carta.<span id="sociN"></span></p><div class="meter" aria-hidden="true"><i id="sociM"></i></div></div>
     </div>
 
-    <div class="sbar" aria-hidden="true"><span id="sbl">SEQUENZA 01</span><i><b id="sbb"></b></i></div>
-    <div class="hint" id="hint" aria-hidden="true"><i></i>SCORRI</div>
-  </div>
-</section>
+    <div class="gxvis" aria-hidden="true">
+      <div class="gx-ph" id="gxph"><div class="gx-sc" id="gxsc">
+        <div class="gx-notch"></div>
+        <div class="gx-push" id="gxpush"><i></i><div><b id="gxpt">Preventivo accettato!</b><span id="gxps">Mario Rossi ha accettato il preventivo 2026-014</span></div><em>ora</em></div>
 
+        <!-- 0 Home -->
+        <div class="gx-s" data-v="0" data-nav="0">
+          <div class="gx-hd gx-hd0"><span class="gx-lg"></span>Giornex<span class="gx-acc">Account</span></div>
+          <div class="gx-bd">
+            <p class="gx-hello">Buongiorno</p><p class="gx-date">Lunedì 14 dicembre</p>
+            <div class="gx-chips"><span class="gx-pill gx-a">2 cose da fare oggi</span><span class="gx-pill gx-a ok">1 preventivo accettato</span><span class="gx-pill gx-a wa">1 da sollecitare</span><span class="gx-pill gx-a ko">Revisione tra 7 giorni</span></div>
+            <div class="gx-row2"><div class="gx-in" id="h-in"><span class="ph0">Aggiungi... es. Chiamare Rossi venerdì</span></div><span class="gx-btn sq" id="h-add">+</span></div>
+            <div class="gx-card gx-day"><b class="gx-ct">La tua giornata</b><ul class="gx-list" id="h-list">
+              <li class="gx-a"><i class="o"></i><div>Sopralluogo da Ferrari<small>Oggi alle 15:30 🔔</small></div></li>
+              <li class="gx-a"><i class="o"></i><div>Ordinare raccordi<small>Oggi</small></div></li>
+              <li class="gx-a"><i class="w">!</i><div>Revisione furgone FT 123 AB<small class="r">Tra 7 giorni</small></div></li>
+              <li class="gx-a"><i class="m">✉</i><div>Sollecita preventivo 2026-012<small>In attesa da 8 giorni</small></div><span class="gx-mini">Sollecita</span></li>
+            </ul></div>
+          </div>
+        </div>
 
-<section id="strumenti" aria-labelledby="h-str">
-  <div class="wrap">
-    <h2 id="h-str" class="rv">Otto strumenti, un posto solo</h2>
-    <p class="intro rv">Tutto quello che oggi tieni tra quaderno, WhatsApp, Excel e post-it, in un'unica app pensata per chi lavora fuori.</p>
-    <ul class="tools">
-      <li class="tool rv" style="--c:#16A36A;--d:0s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M29 5v9h9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 24h14M18 31h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="37" r="7" fill="currentColor"/><path d="M31.8 37l2.2 2.2 4.2-4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Preventivi</h3><p>Dal tariffario al preventivo in due minuti. Lo mandi su WhatsApp e il cliente lo accetta online con un tocco.</p></li>
-      <li class="tool rv" style="--c:#2A8BE0;--d:.06s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25V9a3 3 0 0 1 3-3h16l17 17-19 19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="3"/></svg></span><h3>Tariffario</h3><p>I prezzi di lavori e materiali, divisi per categoria, con il margine di ogni voce. Aumenti tutto del 5% in un colpo.</p></li>
-      <li class="tool rv" style="--c:#E5484D;--d:.12s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="33" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 19h38M15 4v9M33 4v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="29" y="26" width="8" height="8" rx="2" fill="currentColor"/></svg></span><h3>Calendario</h3><p>Appuntamenti, sopralluoghi e festivi nazionali in rosso. Lo vedi anche nel calendario del tuo telefono.</p></li>
-      <li class="tool rv" style="--c:#0FA89B;--d:.18s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 17l4 4 7-8M14 31l4 4 7-8M30 19h6M30 33h6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><h3>To-do</h3><p>Scrivi «chiamare Rossi domani alle 15» e il promemoria è fatto, con suoneria all'ora giusta.</p></li>
-      <li class="tool rv" style="--c:#D98A00;--d:.24s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 17v10l6 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 9l-4 4M38 9l4 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Scadenze</h3><p>Assicurazione e revisione del furgone, F24, certificazioni. Ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso.</p></li>
-      <li class="tool rv" style="--c:#7A5AF8;--d:.30s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="19" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 35c2-6 16-6 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 13h6M5 24h6M5 35h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Rubrica</h3><p>Clienti, fornitori e corrieri. Chiami, scrivi su WhatsApp o apri la mappa con un tocco.</p></li>
-      <li class="tool rv" style="--c:#1E8E4E;--d:.36s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 18h38M5 28h38M17 8v32M30 8v32" stroke="currentColor" stroke-width="2.5"/></svg></span><h3>Fogli di calcolo</h3><p>Tabelle con formule, grafici e calcoli dell'IVA. Apri e salvi i file Excel che già usi.</p></li>
-      <li class="tool rv" style="--c:#2563EB;--d:.42s"><span class="pro">Pro</span><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6l3.2 9.3L34 18l-8.8 2.7L22 30l-3.2-9.3L10 18l8.8-2.7z" fill="currentColor"/><path d="M37 28l1.6 4.4L43 34l-4.4 1.6L37 40l-1.6-4.4L31 34l4.4-1.6zM12 32l1.2 3.3 3.3 1.2-3.3 1.2L12 41l-1.2-3.3L7.5 36.5l3.3-1.2z" fill="currentColor" opacity=".6"/></svg></span><h3>Assistente</h3><p>Gli chiedi in italiano di aggiungere un promemoria, scrivere un messaggio al cliente o fare un calcolo. Prepara tutto, tu confermi.</p></li>
-    </ul>
-  </div>
-</section>
+        <!-- 1 Preventivi -->
+        <div class="gx-s" data-v="1" data-nav="2">
+          <div class="gx-hd"><span class="gx-bk"></span>Preventivo<span class="gx-st" id="q-st">Bozza</span></div>
+          <div class="gx-bd">
+            <div class="gx-card"><b class="gx-big">Preventivo 2026-014</b><small class="gx-mut">Per Mario Rossi, sostituzione caldaia</small></div>
+            <div class="gx-qr gx-a"><div>Caldaia a condensazione 25 kW<small>1 pz, IVA 10%</small></div><b>1.890,00 €</b></div>
+            <div class="gx-qr gx-a"><div>Manodopera idraulico<small>6 ore da 38,00 €</small></div><b>228,00 €</b></div>
+            <div class="gx-qr gx-a"><div>Smaltimento vecchia caldaia<small>forfait</small></div><b>60,00 €</b></div>
+            <div class="gx-dash">+ Voce dal tariffario</div>
+            <div class="gx-tot"><span>Totale IVA inclusa</span><b id="q-tot">0,00 €</b></div>
+            <span class="gx-btn wide" id="q-send">Invia al cliente</span>
+          </div>
+          <div class="gx-sheet" id="q-sheet"><b>Invia il preventivo</b><span class="gx-opt wa" id="q-wa">WhatsApp</span><span class="gx-opt">WhatsApp con il PDF</span><span class="gx-opt">SMS</span><span class="gx-opt">Email</span></div>
+          <div class="gx-toast" id="q-toast">Inviato su WhatsApp a Mario Rossi</div>
+        </div>
 
-<section class="band" id="ovunque" aria-labelledby="h-ov">
-  <div class="wrap">
-    <h2 id="h-ov" class="rv">Telefono, tablet e computer: sempre la stessa Giornex</h2>
-    <p class="intro rv">Con un account gratuito ogni cosa che scrivi si sincronizza da sola su tutti i tuoi dispositivi. Prepari il preventivo in ufficio e lo mandi dal telefono davanti al cliente.</p>
-    <div class="rv"><p class="sr">Esempio: aggiungi una cosa da fare sul telefono e compare subito anche sul computer. Lo stesso per gli appuntamenti. Le scadenze ti avvisano su tutti i dispositivi.</p>
+        <!-- 2 Tariffario -->
+        <div class="gx-s" data-v="2" data-nav="4">
+          <div class="gx-hd"><span class="gx-bk"></span>Tariffario<span class="gx-acc">Account</span></div>
+          <div class="gx-bd">
+            <div class="gx-chips l"><span class="gx-pill on">Tutte</span><span class="gx-pill">Manodopera</span><span class="gx-pill">Materiali</span><span class="gx-pill">Uscite</span></div>
+            <div class="gx-row2"><span class="gx-btn ol" id="t-up">Prezzi +5%</span><span class="gx-btn ol">+ Voce</span></div>
+            <ul class="gx-tl" id="t-list">
+              <li class="gx-a"><i class="cb"></i><div>Manodopera idraulico<small>ore, IVA 22%</small></div><div class="r"><b data-p="38">38,00 €</b><em>margine 42%</em></div></li>
+              <li class="gx-a"><i class="cb"></i><div>Uscita e diagnosi<small>forfait, IVA 22%</small></div><div class="r"><b data-p="45">45,00 €</b><em>margine 60%</em></div></li>
+              <li class="gx-a"><i class="cb"></i><div>Raccordo ottone 3/4<small>pz, IVA 22%</small></div><div class="r"><b data-p="6.5">6,50 €</b><em>margine 35%</em></div></li>
+              <li class="gx-a"><i class="cb"></i><div>Caldaia condensazione 25 kW<small>pz, IVA 10%</small></div><div class="r"><b data-p="1890">1.890,00 €</b><em>margine 18%</em></div></li>
+              <li class="gx-a"><i class="cb"></i><div>Smaltimento caldaia<small>forfait, IVA 22%</small></div><div class="r"><b data-p="60">60,00 €</b><em>margine 50%</em></div></li>
+            </ul>
+          </div>
+          <div class="gx-bar" id="t-bar"><span>2 voci scelte</span><span class="gx-btn" id="t-go">Crea preventivo</span></div>
+        </div>
+
+        <!-- 3 Calendario -->
+        <div class="gx-s" data-v="3" data-nav="3">
+          <div class="gx-hd"><span class="gx-bk"></span>Calendario<span class="gx-acc">Account</span></div>
+          <div class="gx-bd">
+            <div class="gx-mb"><span>‹</span><b>Dicembre 2026</b><span>›</span><span class="gx-pill on">Mese</span></div>
+            <div class="gx-cal" id="c-cal"></div>
+            <div class="gx-card gx-dp"><b id="c-day">Lunedì 14 dicembre</b><ul class="gx-evs" id="c-evs"><li class="mut">Nessun appuntamento</li></ul>
+              <div class="gx-row2"><div class="gx-in" id="c-in"><span class="ph0">Nuovo appuntamento</span></div><span class="gx-btn sq" id="c-add">+</span></div></div>
+          </div>
+        </div>
+
+        <!-- 4 To-do -->
+        <div class="gx-s" data-v="4" data-nav="1">
+          <div class="gx-hd"><span class="gx-bk"></span>To-do<span class="gx-acc">Account</span></div>
+          <div class="gx-bd">
+            <div class="gx-in" id="d-in"><span class="ph0">Cosa devi fare? es. Chiamare Rossi domani</span></div>
+            <div class="gx-row3"><span class="gx-fld" id="d-date">gg/mm/aaaa</span><span class="gx-fld" id="d-time">--:--</span><span class="gx-btn" id="d-add">Aggiungi</span></div>
+            <div class="gx-chips l"><span class="gx-pill on" id="d-c1">Oggi 2</span><span class="gx-pill" id="d-c2">Prossimi 1</span><span class="gx-pill" id="d-c3">Fatti 0</span></div>
+            <ul class="gx-td" id="d-list">
+              <li><i class="ck"></i><div>Sopralluogo da Ferrari<small>Oggi ore 15:30 🔔</small></div></li>
+              <li id="d-r2"><i class="ck" id="d-ck"></i><div>Ordinare raccordi<small>Oggi</small></div></li>
+              <li><i class="ck"></i><div>Chiamare amministratore Le Querce<small>Domani ore 09:00 🔔</small></div></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 5 Scadenze -->
+        <div class="gx-s" data-v="5" data-nav="0">
+          <div class="gx-hd"><span class="gx-bk"></span>Scadenze<span class="gx-acc">Account</span></div>
+          <div class="gx-bd">
+            <div class="gx-row2"><span class="gx-btn ol">+ Scadenza</span><span class="gx-btn ol">+ Gruppo</span></div>
+            <div class="gx-card gx-grp gx-a"><b class="gx-ct">Furgone FT 123 AB <small>Fiat Ducato</small></b>
+              <div class="gx-sd am" id="s-rev"><div>Revisione<small id="s-revd">Scade il 21/12/2026</small></div><span class="gx-bd2" id="s-revb">Tra 7 giorni</span><span class="gx-mini" id="s-ren">Rinnova</span></div>
+              <div class="gx-sd"><div>Assicurazione<small>Scade il 04/01/2027</small></div><span class="gx-bd2 bl">Tra 21 giorni</span></div>
+              <div class="gx-sd gr"><div>Bollo<small>Scade il 31/03/2027</small></div><span class="gx-bd2 gr">Tra 3 mesi</span></div></div>
+            <div class="gx-card gx-grp gx-a"><b class="gx-ct">Ditta</b>
+              <div class="gx-sd rd"><div>F24 acconto<small>Scade il 16/12/2026</small></div><span class="gx-bd2 rd">Tra 2 giorni</span></div>
+              <div class="gx-sd gr"><div>Certificazione F-Gas<small>Scade il 15/05/2027</small></div><span class="gx-bd2 gr">Tra 5 mesi</span></div></div>
+          </div>
+        </div>
+
+        <!-- 6 Rubrica -->
+        <div class="gx-s" data-v="6" data-nav="0">
+          <div class="gx-hd"><span class="gx-bk"></span>Rubrica<span class="gx-acc">Account</span></div>
+          <div class="gx-bd">
+            <div class="gx-row2"><div class="gx-in" id="r-in"><span class="ph0">Cerca nome, azienda, telefono...</span></div></div>
+            <div class="gx-chips l"><span class="gx-pill on">Tutti 4</span><span class="gx-pill">Clienti 3</span><span class="gx-pill">Fornitori 1</span></div>
+            <div class="gx-rb" id="r-list">
+              <div class="gx-ctc"><b>Condominio Aurora <span class="gx-tag">Cliente</span></b><small>Amm. Ferrari, 0461 998877</small><div class="gx-acts"><span class="gx-mini on">Chiama</span><span class="gx-mini">WhatsApp</span><span class="gx-mini">Mappa</span></div></div>
+              <div class="gx-ctc"><b>Edilcolor <span class="gx-tag f">Fornitore</span></b><small>0461 556677, info@edilcolor.it</small><div class="gx-acts"><span class="gx-mini on">Chiama</span><span class="gx-mini">WhatsApp</span><span class="gx-mini">Mappa</span></div></div>
+              <div class="gx-ctc keep"><b>Giulia Rossi <span class="gx-tag">Cliente</span></b><small>347 123 4567, Via Roma 12, Trento</small><div class="gx-acts"><span class="gx-mini on">Chiama</span><span class="gx-mini" id="r-wa">WhatsApp</span><span class="gx-mini">Mappa</span></div></div>
+              <div class="gx-ctc"><b>Marco Verdi <span class="gx-tag">Cliente</span></b><small>338 987 6543, Via Santa Croce 7</small><div class="gx-acts"><span class="gx-mini on">Chiama</span><span class="gx-mini">WhatsApp</span><span class="gx-mini">Mappa</span></div></div>
+            </div>
+          </div>
+          <div class="gx-wa" id="r-chat"><div class="gx-wah"><i>GR</i>Giulia Rossi</div><div class="gx-wab" id="r-bub">Buongiorno Giulia, passo domani alle 9 per il sopralluogo del bagno. A domani!<span>09:14 ✓✓</span></div></div>
+        </div>
+
+        <!-- 7 Fogli di calcolo -->
+        <div class="gx-s" data-v="7" data-nav="0">
+          <div class="gx-hd"><span class="gx-bk"></span>Fogli di calcolo<span class="gx-acc">Account</span></div>
+          <div class="gx-bd gx-bdf">
+            <div class="gx-tb"><span>↶</span><span>↷</span><b>G</b><i>C</i><span class="u">A</span><span class="gx-pill">+ Grafico</span></div>
+            <div class="gx-fx"><b id="f-nm">A1</b><i>fx</i><span id="f-fx"></span></div>
+            <div class="gx-grid" id="f-grid"></div>
+          </div>
+        </div>
+
+        <!-- 9 Pagina del cliente -->
+        <div class="gx-s gx-cli" data-v="9">
+          <div class="gx-chd"><span class="gx-clg">IB</span><div><b>Idraulica Bianchi</b><small>Via Brennero 12, Trento</small></div></div>
+          <div class="gx-bd gx-bdc">
+            <p class="gx-mut">Preventivo 2026-014 per Mario Rossi</p>
+            <b class="gx-big">Sostituzione caldaia</b>
+            <div class="gx-qr on"><div>Caldaia a condensazione 25 kW<small>1 pz</small></div><b>1.890,00 €</b></div>
+            <div class="gx-qr on"><div>Manodopera idraulico<small>6 ore</small></div><b>228,00 €</b></div>
+            <div class="gx-qr on"><div>Smaltimento vecchia caldaia<small>forfait</small></div><b>60,00 €</b></div>
+            <div class="gx-tot"><span>Totale IVA inclusa</span><b>2.430,36 €</b></div>
+            <div class="gx-in" id="k-in"><span class="ph0">Scrivi il tuo nome per accettare</span></div>
+            <span class="gx-btn wide ok" id="k-ok">Accetto il preventivo</span>
+          </div>
+          <div class="gx-done" id="k-done"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l7 7 15-16"/></svg><b>Preventivo accettato</b><span>Idraulica Bianchi riceve subito la conferma</span></div>
+        </div>
+
+        <nav class="gx-nav" id="gxnav"><span class="on"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Home</span><span><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 10l2 2 4-4"/></svg>To-do</span><span><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M10 12h5M10 16h3"/></svg>Preventivi</span><span><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Calendario</span><span><svg viewBox="0 0 24 24"><path d="M4 12V5h7l9 9-7 7z"/><circle cx="8" cy="9" r="1.2"/></svg>Tariffario</span></nav>
+        <div class="gx-fg" id="gxfg"></div>
+      </div></div>
+
+      <div class="gxsync" id="gxsync">
+<p class="sr">Esempio: aggiungi una cosa da fare sul telefono e compare subito anche sul computer. Lo stesso per gli appuntamenti. Le scadenze ti avvisano su tutti i dispositivi.</p>
       <div class="sync" id="sync" aria-hidden="true">
         <div class="lap">
           <div class="lscr"><div class="lin">
@@ -565,7 +809,43 @@ a{color:#7FE3D8}
         </div></div>
         <svg class="arc" id="arc" viewBox="0 0 100 76" preserveAspectRatio="none"><path id="arcp" d="M20 24 Q30 6 44 20"/><circle class="halo" id="arch" r="1.8" cx="-9" cy="-9"/><circle id="arcd" r=".9" cx="-9" cy="-9"/></svg>
       </div>
-      <p class="syncap" aria-hidden="true"><b id="capN">1</b><span id="capT">Scrivi una cosa da fare sul telefono...</span></p></div>
+      <p class="syncap" aria-hidden="true"><b id="capN">1</b><span id="capT">Scrivi una cosa da fare sul telefono...</span></p>
+      </div>
+    </div>
+
+    <div class="sbar" aria-hidden="true"><span id="sbl">CAPITOLO 01</span><i><b id="sbb"></b></i></div>
+    <div class="hint" id="hint" aria-hidden="true"><i></i>SCORRI</div>
+  </div>
+</section>
+
+
+<section id="strumenti" aria-labelledby="h-str">
+  <div class="wrap">
+    <h2 id="h-str" class="rv">Otto strumenti, un posto solo</h2>
+    <p class="intro rv">Tutto quello che oggi tieni tra quaderno, WhatsApp, Excel e post-it, in un'unica app pensata per chi lavora fuori.</p>
+    <ul class="tools">
+      <li class="tool rv" style="--c:#16A36A;--d:0s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M29 5v9h9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 24h14M18 31h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="37" r="7" fill="currentColor"/><path d="M31.8 37l2.2 2.2 4.2-4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Preventivi</h3><p>Dal tariffario al preventivo in due minuti. Lo mandi su WhatsApp e il cliente lo accetta online con un tocco.</p></li>
+      <li class="tool rv" style="--c:#2A8BE0;--d:.06s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25V9a3 3 0 0 1 3-3h16l17 17-19 19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="3"/></svg></span><h3>Tariffario</h3><p>I prezzi di lavori e materiali, divisi per categoria, con il margine di ogni voce. Aumenti tutto del 5% in un colpo.</p></li>
+      <li class="tool rv" style="--c:#E5484D;--d:.12s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="33" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 19h38M15 4v9M33 4v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="29" y="26" width="8" height="8" rx="2" fill="currentColor"/></svg></span><h3>Calendario</h3><p>Appuntamenti, sopralluoghi e festivi nazionali in rosso. Lo vedi anche nel calendario del tuo telefono.</p></li>
+      <li class="tool rv" style="--c:#0FA89B;--d:.18s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 17l4 4 7-8M14 31l4 4 7-8M30 19h6M30 33h6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><h3>To-do</h3><p>Scrivi «chiamare Rossi domani alle 15» e il promemoria è fatto, con suoneria all'ora giusta.</p></li>
+      <li class="tool rv" style="--c:#D98A00;--d:.24s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 17v10l6 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 9l-4 4M38 9l4 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Scadenze</h3><p>Assicurazione e revisione del furgone, F24, certificazioni. Ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso.</p></li>
+      <li class="tool rv" style="--c:#7A5AF8;--d:.30s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="19" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 35c2-6 16-6 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 13h6M5 24h6M5 35h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Rubrica</h3><p>Clienti, fornitori e corrieri. Chiami, scrivi su WhatsApp o apri la mappa con un tocco.</p></li>
+      <li class="tool rv" style="--c:#1E8E4E;--d:.36s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 18h38M5 28h38M17 8v32M30 8v32" stroke="currentColor" stroke-width="2.5"/></svg></span><h3>Fogli di calcolo</h3><p>Tabelle con formule, grafici e calcoli dell'IVA. Apri e salvi i file Excel che già usi.</p></li>
+      <li class="tool rv" style="--c:#2563EB;--d:.42s"><span class="pro">Pro</span><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6l3.2 9.3L34 18l-8.8 2.7L22 30l-3.2-9.3L10 18l8.8-2.7z" fill="currentColor"/><path d="M37 28l1.6 4.4L43 34l-4.4 1.6L37 40l-1.6-4.4L31 34l4.4-1.6zM12 32l1.2 3.3 3.3 1.2-3.3 1.2L12 41l-1.2-3.3L7.5 36.5l3.3-1.2z" fill="currentColor" opacity=".6"/></svg></span><h3>Assistente</h3><p>Gli chiedi in italiano di aggiungere un promemoria, scrivere un messaggio al cliente o fare un calcolo. Prepara tutto, tu confermi.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="ovunque" aria-labelledby="h-ov">
+  <div class="wrap">
+    <h2 id="h-ov" class="rv">Telefono, tablet e computer: sempre la stessa Giornex</h2>
+    <p class="intro rv">Con un account gratuito ogni cosa che scrivi si sincronizza da sola su tutti i tuoi dispositivi. Prepari il preventivo in ufficio e lo mandi dal telefono davanti al cliente.</p>
+    <div class="net rv" aria-hidden="true">
+      <div class="wire"></div>
+      <div class="dev d1"><div class="scr2"><i></i><i class="hl"></i><i></i><i style="width:60%"></i></div>Telefono</div>
+      <div class="dev d2"><div class="scr2"><i></i><i class="hl"></i><i></i><i style="width:70%"></i></div>Tablet</div>
+      <div class="dev d3"><div><div class="scr2"><i></i><i class="hl"></i><i></i><i style="width:55%"></i></div><div class="base"></div></div>Computer</div>
+    </div>
     <ul class="why">
       <li class="rv" style="--d:0s"><h3>Si aggiorna da solo</h3><p>Scrivi su un dispositivo e dopo pochi secondi lo ritrovi sugli altri. Niente da salvare o da inviare a te stesso.</p></li>
       <li class="rv" style="--d:.08s"><h3>Va anche senza campo</h3><p>In cantiere o in cantina continui a lavorare. Appena torna la rete, Giornex sincronizza tutto.</p></li>
@@ -762,129 +1042,166 @@ a{color:#7FE3D8}
     at(15400,function(){ppush.classList.remove("in");ltoast.classList.remove("in")});
     at(16200,function(){if(running)play()});
   }
-  var inView=false,io=new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){if(!running)play()}else{stop();final()}},{threshold:.25});
-  io.observe(stage);
-  document.addEventListener("visibilitychange",function(){if(document.hidden){stop();final()}else if(inView&&!running)play()});
+  window.gxSync={play:function(){if(!running)play()},stop:function(){stop();final()}};
+  document.addEventListener("visibilitychange",function(){if(document.hidden){stop();final()}});
 })();
 </script>
 <script>
-/* sequenza iniziale: particelle che cambiano forma mentre scorri */
+/* intro: capitoli che scorrono e l'app che si muove da sola */
 (function(){
-  var root=document.documentElement,seq=document.getElementById("seq"),cv=document.getElementById("pc"),top=document.getElementById("top");
-  if(!seq||!cv)return;
+  var root=document.documentElement,seq=document.getElementById("seq"),hdr=document.getElementById("top");
+  if(!seq)return;
+  var $=function(i){return document.getElementById(i)};
   var chs=[].slice.call(seq.querySelectorAll(".ch")),K=chs.length;
-  var scr7=document.getElementById("scr7"),imgs=[].slice.call(scr7.querySelectorAll("img")),cbtn=[].slice.call(document.querySelectorAll(".cnav button")),pct=document.getElementById("cpct"),gn=document.getElementById("gn"),sbl=document.getElementById("sbl"),sbb=document.getElementById("sbb"),hint=document.getElementById("hint");
-  var CHAP=[0,1,1,1,1,1,1,1,2,2,3,4],CHN=["01","02","03","04","05"];
+  var cbtn=[].slice.call(document.querySelectorAll(".cnav button")),pct=$("cpct"),gn=$("gn"),sbl=$("sbl"),sbb=$("sbb"),hint=$("hint");
+  var CHAP=[0,1,1,1,1,1,1,1,2,3,4],CHN=["01","02","03","04","05"];
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function seqTop(){return seq.getBoundingClientRect().top+scrollY}
   function seqLen(){return seq.offsetHeight-innerHeight}
-  function goState(s){scrollTo({top:seqTop()+seqLen()*s/(K-1)+2,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+  function goState(s){scrollTo({top:seqTop()+seqLen()*s/(K-1)+2,behavior:still?"auto":"smooth"})}
   cbtn.forEach(function(b){b.addEventListener("click",function(){goState(+b.dataset.s)})});
-  [].slice.call(document.querySelectorAll("[data-skip],#skip")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=document.getElementById("strumenti");scrollTo({top:t.getBoundingClientRect().top+scrollY-60,behavior:"smooth"})})});
-
-  var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  (function(){var W=["idraulici","elettricisti","imbianchini","muratori","falegnami","piastrellisti","serramentisti","giardinieri"],k=0,el=document.getElementById("rot");if(!el||still)return;
+  [].slice.call(document.querySelectorAll("[data-skip],#skip")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=$("strumenti");scrollTo({top:t.getBoundingClientRect().top+scrollY-60,behavior:still?"auto":"smooth"})})});
+  /* il mestiere che cambia nel titolo */
+  (function(){var W=["idraulici","elettricisti","imbianchini","muratori","falegnami","piastrellisti","serramentisti","giardinieri"],k=0,el=$("rot");if(!el||still)return;
     setInterval(function(){if(document.hidden)return;el.classList.add("out");setTimeout(function(){k=(k+1)%W.length;el.textContent=W[k];el.classList.remove("out")},350)},1900)})();
-  var ctx=cv.getContext("2d");
-  if(still||!ctx){root.classList.add("still");return}
+  if(still){root.classList.add("still");return}
 
-  /* ---- forme ---- */
-  var mobile=innerWidth<820,N=mobile?1500:2700,R=256;
-  var oc=document.createElement("canvas");oc.width=oc.height=R;var o=oc.getContext("2d");
-  function rnd(a,b){return a+Math.random()*(b-a)}
-  function sample(draw,th){o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,R,R);o.save();o.translate(R*.08,R*.08);o.scale(R*.84/48,R*.84/48);o.strokeStyle=o.fillStyle="#fff";o.lineWidth=3.4;o.lineCap="round";o.lineJoin="round";draw(o);o.restore();
-    var d=o.getImageData(0,0,R,R).data,px=[];for(var y=0;y<R;y+=1)for(var x=0;x<R;x+=1)if(d[(y*R+x)*4+3]>120)px.push(x,y);
-    var out=new Float32Array(N*3),n=px.length/2;for(var i=0;i<N;i++){var k=(Math.random()*n|0)*2;out[i*3]=px[k]/R*2-1+rnd(-.006,.006);out[i*3+1]=px[k+1]/R*2-1+rnd(-.006,.006);out[i*3+2]=rnd(-th,th)}return out}
-  function P(s){return new Path2D(s)}
-  function st(c,s){c.stroke(P(s))}
-  function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h);c.stroke()}
-  function ci(c,x,y,r,f){c.beginPath();c.arc(x,y,r,0,7);f?c.fill():c.stroke()}
-  function sphere(){var out=new Float32Array(N*3),g=Math.PI*(3-Math.sqrt(5));for(var i=0;i<N;i++){var y=1-i/(N-1)*2,r=Math.sqrt(1-y*y),t=g*i,j=rnd(.97,1.03);out[i*3]=Math.cos(t)*r*.9*j;out[i*3+1]=y*.9*j;out[i*3+2]=Math.sin(t)*r*.9*j}return out}
-  /* telefono (x 12-32) con l'icona dello strumento accanto (x 34-48) */
-  var FR={x0:12,x1:32,y0:2.35,y1:45.65},SC={x0:13,x1:31,y0:3.5,y1:44.5};
-  function U(u){return -.84+u*.035}
-  function tool(icon){return sample(function(c){c.lineWidth=2.2;rr(c,FR.x0,FR.y0,FR.x1-FR.x0,FR.y1-FR.y0,3.4);st(c,"M19.5 4.9h5");c.save();c.translate(34,4);c.scale(14/48,14/48);c.lineWidth=3.4*48/14*.8;icon(c);c.restore()},.08)}
-  var SH=[
-    sphere(),
-    tool(function(c){st(c,"M12 5h17l9 9v29H12z");st(c,"M29 5v9h9");st(c,"M18 24h14M18 31h9");ci(c,35,37,7,1)}),
-    tool(function(c){st(c,"M6 25V9a3 3 0 0 1 3-3h16l17 17-19 19z");ci(c,16,16,3.5)}),
-    tool(function(c){rr(c,5,9,38,33,4);st(c,"M5 19h38M15 4v9M33 4v9");c.fillRect(29,26,8,8)}),
-    tool(function(c){rr(c,7,5,34,38,4);st(c,"M14 17l4 4 7-8M14 31l4 4 7-8M30 19h6M30 33h6")}),
-    tool(function(c){ci(c,24,26,16);st(c,"M24 17v10l6 4");st(c,"M10 9l-4 4M38 9l4 4")}),
-    tool(function(c){rr(c,9,5,30,38,4);ci(c,24,19,6);st(c,"M15 35c2-6 16-6 18 0");st(c,"M5 13h6M5 24h6M5 35h6")}),
-    tool(function(c){rr(c,5,8,38,32,4);st(c,"M5 18h38M5 28h38M17 8v32M30 8v32")}),
-    null,null,
-    sample(function(c){c.lineWidth=5.5;st(c,"M8 25l10 10 22-23")},.16),
-    null
-  ];
-  function sync(){return sample(function(c){c.lineWidth=2.6;rr(c,1,14,12,22,2.5);st(c,"M5 17h4");rr(c,20,11,26,18,1.8);st(c,"M17 32h32")},.1)}
-  SH[8]=SH[9]=sync();
-  /* parola Giornex: aspetta il carattere */
-  function word(){o.setTransform(1,0,0,1,0,0);var W=1024,H=256;oc.width=W;oc.height=H;o.clearRect(0,0,W,H);o.fillStyle="#fff";o.textAlign="center";o.textBaseline="middle";o.font="800 190px 'Bricolage Grotesque',system-ui,sans-serif";o.fillText("Giornex",W/2,H/2+8);
-    var d=o.getImageData(0,0,W,H).data,px=[];for(var y=0;y<H;y+=2)for(var x=0;x<W;x+=2)if(d[(y*W+x)*4+3]>120)px.push(x,y);
-    var out=new Float32Array(N*3),n=px.length/2;for(var i=0;i<N;i++){var k=(Math.random()*n|0)*2;out[i*3]=(px[k]/W*2-1)*1.15;out[i*3+1]=(px[k+1]/H*2-1)*.29;out[i*3+2]=rnd(-.08,.08)}oc.width=oc.height=R;return out}
-  SH[11]=SH[0];
-  (document.fonts&&document.fonts.load?document.fonts.load("800 100px 'Bricolage Grotesque'"):Promise.resolve()).then(function(){SH[11]=word()},function(){SH[11]=word()});
+  /* ---- misure ---- */
+  var ph=$("gxph"),vis=seq.querySelector(".gxvis"),syncw=$("gxsync");
+  var fitState=0;
+  function fit(){var w=innerWidth,h=innerHeight,mob=w<=820,vh,s;
+    if(mob){var c=chs[fitState]||chs[0];vh=Math.max(260,h-64-c.offsetHeight-34);vis.style.setProperty("--vh",vh+"px");s=Math.min(1,(vh-12)/640,(w-40)/320)}
+    else{vis.style.removeProperty("--vh");s=Math.min(1,(h-64-36)/640,vis.clientWidth/330)}
+    ph.style.setProperty("--s",s.toFixed(3));syncw.style.setProperty("--s2",mob?Math.min(1,(vh-10)/(w*.82)).toFixed(3):"1")}
+  fit();addEventListener("resize",fit);
 
-  /* dove sta la forma per ogni capitolo: cx, cy (frazioni dello schermo), scala, rotazione libera */
-  function place(s,w,h){
-    var T=s>=1&&s<=7;
-    if(mobile)return s===11?[.5,.3,Math.min(w*.44,h*.3),0,.1]:s===8||s===9?[.5,.33,Math.min(w*.46,h*.28),0,.25]:T?[.47,.32,Math.min(w*.5,h*.27),0,.04]:[.5,.3,Math.min(w*.4,h*.21),s===0?1:0,.32];
-    if(T)return[.63,.53,Math.min(w*.27,h*.44),0,.04];
-    if(s===8||s===9)return[.5,.52,Math.min(w*.36,h*.44),0,.25];
-    if(s===11)return[.5,.21,Math.min(w*.28,h*.4),0,.1];
-    return[.68,.52,Math.min(w*.25,h*.36),s===0?1:0,.32];
-  }
-  var COL=new Uint8Array(N),SZ=new Float32Array(N),DL=new Float32Array(N),SEED=new Float32Array(N);
-  for(var i=0;i<N;i++){var r=Math.random();COL[i]=r<.68?0:r<.92?1:2;SZ[i]=rnd(.7,1.6);DL[i]=Math.random();SEED[i]=Math.random()}
-  var STREAM=mobile?260:480;/* particelle che volano dal telefono al computer */
+  /* ---- utilita' per le animazioni ---- */
+  var sc=$("gxsc"),fg=$("gxfg"),scr=[].slice.call(sc.querySelectorAll(".gx-s")),nav=[].slice.call($("gxnav").children),push=$("gxpush");
+  var TPL=scr.map(function(s){return s.innerHTML});
+  var T=[],cur=-1,run=0;
+  function at(ms,f){var r=run;T.push(setTimeout(function(){if(r===run)f()},ms))}
+  function clear(){T.forEach(clearTimeout);T=[];run++}
+  function q(s,root){return(root||sc).querySelector(s)}
+  function qa(s,root){return[].slice.call((root||sc).querySelectorAll(s))}
+  function tap(el){if(!el)return;var a=sc.getBoundingClientRect(),b=el.getBoundingClientRect(),k=a.width/sc.offsetWidth||1;
+    fg.style.left=((b.left+b.width/2-a.left)/k)+"px";fg.style.top=((b.top+b.height/2-a.top)/k)+"px";fg.classList.remove("t");void fg.offsetWidth;fg.classList.add("t");
+    if(el.classList.contains("gx-btn")||el.classList.contains("gx-mini")||el.classList.contains("gx-opt")){el.classList.add("press");setTimeout(function(){el.classList.remove("press")},220)}}
+  function type(el,txt,sp,done){if(!el)return;el.classList.add("f");el.innerHTML="";var s=document.createElement("span"),c=document.createElement("i");c.className="gx-car";el.appendChild(s);el.appendChild(c);var i=0,r=run;
+    (function k(){if(r!==run)return;s.textContent=txt.slice(0,++i);if(i<txt.length)T.push(setTimeout(k,sp||55));else if(done)done()})()}
+  function clearIn(el,ph0){el.classList.remove("f");el.innerHTML='<span class="ph0">'+ph0+'</span>'}
+  function eur(v){var p=v.toFixed(2).split(".");return p[0].replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+p[1]+" €"}
+  function count(el,from,to,ms){var t0=performance.now(),r=run;(function k(t){if(r!==run)return;var x=Math.min(1,(t-t0)/ms);el.textContent=eur(from+(to-from)*(1-Math.pow(1-x,3)));if(x<1)requestAnimationFrame(k)})(t0)}
+  function stagger(list,start,gap){list.forEach(function(e,i){at(start+i*gap,function(){e.classList.add("in")})})}
+  function pushMsg(t,s,ms){$("gxpt").textContent=t;$("gxps").textContent=s;push.classList.add("in");at(ms||3200,function(){push.classList.remove("in")})}
+  function flash(el){el.classList.remove("gx-flash");void el.offsetWidth;el.classList.add("gx-flash")}
 
-  var dpr=Math.min(2,devicePixelRatio||1),w=0,h=0;
-  function size(){w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;mobile=w<820}
-  size();addEventListener("resize",size);
-  var p=0,tp=0,mx=0,my=0,t0=performance.now(),running=false,inView=true;
-  addEventListener("pointermove",function(e){mx=e.clientX/w-.5;my=e.clientY/h-.5},{passive:true});
-  function ease(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2}
+  /* ---- copioni dei singoli schermi ---- */
+  var S={};
+  S[0]=function(v){stagger(qa(".gx-chips .gx-a",v),300,180);stagger(qa("#h-list .gx-a",v),1100,200);
+    at(2600,function(){tap(q("#h-in",v));type(q("#h-in",v),"Chiamare Rossi venerdì alle 9",55)});
+    at(4700,function(){tap(q("#h-add",v))});
+    at(4950,function(){clearIn(q("#h-in",v),"Aggiungi... es. Chiamare Rossi venerdì");var li=document.createElement("li");li.className="gx-a in gx-new gx-flash";li.innerHTML='<i class="o"></i><div>Chiamare Rossi<small>Venerdì alle 9:00 🔔</small></div>';var L=q("#h-list",v);L.insertBefore(li,L.firstChild);L.lastElementChild.style.display="none"});
+    return 8200};
+  S[1]=function(v){var rows=qa(".gx-qr.gx-a",v),tot=q("#q-tot",v),st=q("#q-st",v);stagger(rows,400,550);
+    at(600,function(){count(tot,0,2079,500)});at(1150,function(){count(tot,2079,2357.16,450)});at(1700,function(){count(tot,2357.16,2430.36,400)});
+    at(2700,function(){tap(q("#q-send",v))});at(3000,function(){q("#q-sheet",v).classList.add("in")});
+    at(3900,function(){tap(q("#q-wa",v))});at(4200,function(){q("#q-sheet",v).classList.remove("in");q("#q-toast",v).classList.add("in");st.textContent="In attesa";st.className="gx-st wait"});
+    at(5600,function(){q("#q-toast",v).classList.remove("in")});
+    at(6300,function(){pushMsg("Preventivo accettato!","Mario Rossi ha accettato il preventivo 2026-014",3000)});
+    at(6900,function(){st.textContent="Accettato";st.className="gx-st ok"});
+    return 10200};
+  S[2]=function(v){var rows=qa("#t-list li",v);stagger(rows,300,160);
+    at(1700,function(){tap(q("#t-up",v))});
+    at(1950,function(){qa("#t-list b",v).forEach(function(b){var p=+b.dataset.p;count(b,p,p*1.05,700);flash(b.closest("li"))})});
+    at(3700,function(){tap(q("i.cb",rows[0]));rows[0].classList.add("sel")});
+    at(4400,function(){tap(q("i.cb",rows[3]));rows[3].classList.add("sel");q("#t-bar",v).classList.add("in")});
+    at(5600,function(){tap(q("#t-go",v))});
+    return 8000};
+  S[3]=function(v){var cal=q("#c-cal",v),H="",dn=["L","M","M","G","V","S","D"],i;
+    dn.forEach(function(d,k){H+='<span class="wd'+(k>4?" r":"")+'">'+d+'</span>'});
+    var cells=[[30,"x"]];for(i=1;i<=31;i++)cells.push([i,""]);for(i=1;i<=3;i++)cells.push([i,"x"]);
+    cells.forEach(function(c,k){var cls="d "+c[1];var wk=k%7;if(!c[1]){if(wk===6)cls+=" su";if(c[0]===8||c[0]===25||c[0]===26)cls+=" fe";if(c[0]===14)cls+=" td"}
+      H+='<span class="'+cls+'" style="--i:'+k+'" data-d="'+(c[1]?"":c[0])+'">'+c[0]+'</span>'});
+    cal.innerHTML=H;cal.classList.add("shut");
+    var day=function(n){return q('.d[data-d="'+n+'"]',cal)},sel=function(n,lbl){qa(".d.sl",cal).forEach(function(e){e.classList.remove("sl")});day(n).classList.add("sl");q("#c-day",v).textContent=lbl};
+    at(250,function(){cal.classList.remove("shut");cal.classList.add("open")});
+    at(1600,function(){tap(day(17));sel(17,"Giovedì 17 dicembre");q("#c-evs",v).innerHTML='<li class="mut">Nessun appuntamento</li>'});
+    at(2300,function(){tap(q("#c-in",v));type(q("#c-in",v),"15:00 Sopralluogo Bianchi",50)});
+    at(3900,function(){tap(q("#c-add",v))});
+    at(4100,function(){clearIn(q("#c-in",v),"Nuovo appuntamento");q("#c-evs",v).innerHTML='<li class="gx-new">15:00 Sopralluogo Bianchi<i></i></li>';var b=document.createElement("i");b.className="b";day(17).appendChild(b)});
+    at(5200,function(){tap(day(18));sel(18,"Venerdì 18 dicembre");q("#c-evs",v).innerHTML='<li class="mut">Nessun appuntamento</li>'});
+    at(5800,function(){type(q("#c-in",v),"09:00 Caldaia Condominio Aurora",45)});
+    at(7400,function(){tap(q("#c-add",v))});
+    at(7600,function(){clearIn(q("#c-in",v),"Nuovo appuntamento");q("#c-evs",v).innerHTML='<li class="g gx-new" id="c-e2">09:00 Caldaia Condominio Aurora<i></i></li>';var b=document.createElement("i");b.className="g";day(18).appendChild(b)});
+    at(8700,function(){var e=q("#c-e2",v);tap(q("i",e));e.classList.add("done");q("i.g",day(18)).classList.add("done")});
+    return 11000};
+  S[4]=function(v){var inp=q("#d-in",v);
+    at(500,function(){tap(inp);type(inp,"Chiamare Rossi domani alle 15",60)});
+    at(500+60*14,function(){var d=q("#d-date",v);d.textContent="15/12/2026";d.classList.add("set")});
+    at(500+60*29,function(){var d=q("#d-time",v);d.textContent="15:00";d.classList.add("set")});
+    at(2900,function(){tap(q("#d-add",v))});
+    at(3150,function(){clearIn(inp,"Cosa devi fare? es. Chiamare Rossi domani");["#d-date","#d-time"].forEach(function(s,k){var d=q(s,v);d.classList.remove("set");d.textContent=k?"--:--":"gg/mm/aaaa"});
+      var li=document.createElement("li");li.className="gx-new gx-flash";li.innerHTML='<i class="ck"></i><div>Chiamare Rossi<small>Domani ore 15:00 🔔</small></div>';var L=q("#d-list",v);L.insertBefore(li,L.firstChild);q("#d-c2",v).textContent="Prossimi 2"});
+    at(4800,function(){tap(q("#d-ck",v));q("#d-r2",v).classList.add("done");q("#d-c1",v).textContent="Oggi 1";q("#d-c3",v).textContent="Fatti 1"});
+    at(6300,function(){q("#d-r2",v).classList.add("gone")});
+    return 8600};
+  S[5]=function(v){stagger(qa(".gx-grp",v),300,250);
+    at(1800,function(){pushMsg("Scadenza tra 7 giorni","Revisione furgone FT 123 AB, venerdì 21 dicembre",2600);q("#s-rev",v).classList.add("gx-pulse")});
+    at(4800,function(){tap(q("#s-ren",v))});
+    at(5050,function(){var b=q("#s-revb",v);b.textContent="Tra 2 anni";b.className="gx-bd2 gr";q("#s-revd",v).textContent="Scade il 21/12/2028";var r=q("#s-rev",v);r.classList.remove("gx-pulse","am");r.classList.add("gr");flash(r)});
+    return 8000};
+  S[6]=function(v){var cs=qa(".gx-ctc",v);
+    at(700,function(){tap(q("#r-in",v));type(q("#r-in",v),"ros",160)});
+    at(1300,function(){cs.forEach(function(c){if(!c.classList.contains("keep"))c.classList.add("hide")})});
+    at(2700,function(){tap(q("#r-wa",v))});
+    at(3000,function(){q("#r-chat",v).classList.add("in")});at(3500,function(){q("#r-bub",v).classList.add("in")});
+    return 7200};
+  S[7]=function(v){var g=q("#f-grid",v),nm=q("#f-nm",v),fx=q("#f-fx",v),cols=["","A","B","C","D"],H="",r,c;
+    var data={A1:"Cantiere",B1:"Materiali",C1:"Ore",D1:"Totale",A2:"Bagno Rossi",B2:1240,C2:24,A3:"Caldaia Aurora",B3:1890,C3:8,A4:"Cucina Verdi",B4:85,C4:3,A5:"Scarico Bianchi",B5:310,C5:6,B7:"Totale",B8:"IVA 22%",B9:"Con IVA"};
+    for(c=0;c<5;c++)H+='<span class="h">'+cols[c]+'</span>';
+    for(r=1;r<=10;r++){H+='<span class="h">'+r+'</span>';for(c=1;c<5;c++)H+='<span id="f'+cols[c]+r+'" class="'+(r===1||(c===2&&r>6)?"b":"")+'"></span>'}
+    g.innerHTML=H;var cell=function(k){return q("#f"+k,v)},act=function(k){qa(".act",g).forEach(function(e){e.classList.remove("act")});cell(k).classList.add("act");nm.textContent=k};
+    var keys=["A1","B1","C1","D1","A2","B2","C2","A3","B3","C3","A4","B4","C4","A5","B5","C5","B7","B8","B9"],t=200;
+    keys.forEach(function(k){at(t,function(){act(k);var x=data[k],e=cell(k);fx.textContent=typeof x==="number"?String(x):x;e.textContent=typeof x==="number"?(k.charAt(0)==="C"?String(x):eur(x)):x;if(typeof x==="number")e.classList.add("n")});t+=110});
+    var D=[2152,2194,199,538];
+    [2,3,4,5].forEach(function(r,k){at(t+200+k*260,function(){act("D"+r);fx.textContent="=B"+r+"+C"+r+"*38";var e=cell("D"+r);e.classList.add("n");e.textContent=eur(D[k]);flash(e)})});
+    t+=1400;
+    at(t,function(){act("D7");fx.textContent=""});
+    at(t+300,function(){var s="=SOMMA(D2:D5)",i=0,r0=run;(function k(){if(r0!==run)return;fx.textContent=s.slice(0,++i);if(i<s.length)T.push(setTimeout(k,70))})()});
+    at(t+1500,function(){var e=cell("D7");e.classList.add("n","b");count(e,0,5083,700);flash(e)});
+    at(t+2300,function(){act("D8");fx.textContent="=D7*22%";var e=cell("D8");e.classList.add("n");count(e,0,1118.26,500);flash(e)});
+    at(t+2900,function(){act("D9");fx.textContent="=D7+D8";var e=cell("D9");e.classList.add("n","b");count(e,0,6201.26,500);flash(e)});
+    return t+5600};
+  S[9]=function(v){var n=$("ntf");n.classList.remove("in");
+    at(900,function(){tap(q("#k-in",v));type(q("#k-in",v),"Mario Rossi",75)});
+    at(2200,function(){tap(q("#k-ok",v))});at(2450,function(){q("#k-done",v).classList.add("in")});
+    at(3500,function(){n.classList.add("in")});
+    return 8500};
+
+  /* quale schermo per ogni capitolo */
+  var VIEW=[0,1,2,3,4,5,6,7,"sync",9,0];
+  function show(state){var vw=VIEW[state];fitState=state;fit();
+    if(vw==="sync"){ph.classList.add("off");syncw.classList.remove("off");clear();if(window.gxSync)gxSync.play();return}
+    if(window.gxSync)gxSync.stop();syncw.classList.add("off");ph.classList.remove("off");
+    clear();push.classList.remove("in");
+    sc.classList.toggle("cli",vw===9);scr.forEach(function(s){var on=+s.dataset.v===vw;if(on){s.innerHTML=TPL[scr.indexOf(s)]}s.classList.toggle("on",on)});
+    var v=scr.filter(function(s){return +s.dataset.v===vw})[0],ni=v.dataset.nav;nav.forEach(function(n,i){n.classList.toggle("on",String(i)===ni)});
+    (function loop(){var r=run;var len=S[vw]?S[vw](v):6000;at(len,function(){if(r!==run)return;clear();v.innerHTML=TPL[scr.indexOf(v)];push.classList.remove("in");if(vw===9)$("ntf").classList.remove("in");loop()})})()}
+
+  /* ---- scorrimento ---- */
+  var p=0,tp=0,state=-1,active=false;
   function clamp(x,a,b){return x<a?a:x>b?b:x}
-
-  function readScroll(){var y=scrollY-seqTop(),L=seqLen();tp=clamp(y/L,0,1)*(K-1);
-    var on=y>-innerHeight*.3&&y<L+innerHeight*.2;top.classList.toggle("inseq",y<L+innerHeight*.4&&y>-80)}
-  addEventListener("scroll",readScroll,{passive:true});readScroll();p=tp;
-
-  function texts(){chs.forEach(function(c,i){var d=p-i,a=clamp(1-(Math.abs(d)-.12)/.3,0,1);c.style.opacity=a;c.style.visibility=a>.01?"visible":"hidden";c.style.pointerEvents=a>.6?"auto":"none";
-      var base=c.classList.contains("low")||mobile?"":"translateY(-50%) ";c.style.transform=base+"translateY("+(-d*46).toFixed(1)+"px)"});
-    var s=Math.round(p),ch=CHAP[clamp(s,0,K-1)];cbtn.forEach(function(b,i){b.classList.toggle("on",i===ch)});gn.textContent=CHN[ch];
-    var tot=Math.round(p/(K-1)*100);pct.textContent=("00"+tot).slice(-3)+"%";sbl.textContent="SEQUENZA "+CHN[ch];sbb.style.width=tot+"%";hint.style.opacity=p<.15?1:0}
-
-  function frame(now){if(!running)return;requestAnimationFrame(frame);
-    var t=(now-t0)/1000;p+=(tp-p)*.085;texts();
-    var a=Math.floor(clamp(p,0,K-1.0001)),f=p-a,b=a+1,e=ease(clamp((f-.18)/.64,0,1));
-    var A=SH[a],B=SH[b],pa=place(a,w,h),pb=place(b,w,h),pl=[0,0,0,0,0];for(var j=0;j<5;j++)pl[j]=pa[j]+(pb[j]-pa[j])*e;
-    var cx=pl[0]*w,cy=pl[1]*h,sc=pl[2],spin=pl[3],swy=pl[4];
-    var rotY=spin*t*.35+(1-spin)*Math.sin(t*.55)*swy+mx*.5*swy/.32,rotX=-.12+my*.3+Math.sin(t*.4)*.05*(1-spin);
-    var cyR=Math.cos(rotY),syR=Math.sin(rotY),cxR=Math.cos(rotX),sxR=Math.sin(rotX),burst=Math.sin(Math.PI*e)*.5;
-    var sw=(a===8||a===9?1-(b>9?e:0):0)+(b===8?e:0);/* quanto è attivo il flusso */
-    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.globalCompositeOperation="source-over";ctx.fillStyle="rgba(0,0,0,.32)";ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation="lighter";
-    var cols=["rgba(225,240,245,","rgba(64,224,208,","rgba(242,177,52,"];
-    for(var i=0;i<N;i++){var k=i*3,de=clamp((e-DL[i]*.35)/.65,0,1);if(e>=1)de=1;
-      var x=A[k]+(B[k]-A[k])*de,y=A[k+1]+(B[k+1]-A[k+1])*de,z=A[k+2]+(B[k+2]-A[k+2])*de;
-      var n=burst*(1-Math.abs(de-.5)*2);if(n>0){x+=Math.sin(SEED[i]*40+t)*n*.35;y+=Math.cos(SEED[i]*33+t*1.3)*n*.35;z+=Math.sin(SEED[i]*21)*n*.5}
-      if(sw>0&&i<STREAM){var u=(t*.32+SEED[i])%1,bx=-.6+.92*u,by=-.42+.24*u-Math.sin(u*Math.PI)*.38,bz=Math.sin(u*Math.PI*2+SEED[i]*6)*.15;
-        bx+=Math.sin(SEED[i]*50)*.05;by+=Math.cos(SEED[i]*70)*.05;x+=(bx-x)*sw;y+=(by-y)*sw;z+=(bz-z)*sw}
-      x+=Math.sin(t*.8+SEED[i]*9)*.004;y+=Math.cos(t*.7+SEED[i]*7)*.004;
-      var X=x*cyR+z*syR,Z=-x*syR+z*cyR,Y=y*cxR-Z*sxR;Z=y*sxR+Z*cxR;
-      var q=2.6/(2.6+Z),px=cx+X*sc*q,py=cy+Y*sc*q,s=SZ[i]*q*(mobile?1.1:1.25),al=clamp(.35+(1-Z)*.32,.15,.95);
-      ctx.fillStyle=cols[COL[i]]+al.toFixed(2)+")";ctx.fillRect(px-s/2,py-s/2,s,s)}
-    var inT=function(x){return x>=1&&x<=7},tw=inT(a)?(inT(b)?1:1-e):(inT(b)?e:0);tw=tw*tw*tw;
-    if(tw>.01){var L=cx+U(SC.x0)*sc,Rr=cx+U(SC.x1)*sc,Tt=cy+U(SC.y0)*sc,Bb=cy+U(SC.y1)*sc;
-      scr7.style.cssText="opacity:"+tw.toFixed(3)+";width:"+(Rr-L).toFixed(1)+"px;height:"+(Bb-Tt).toFixed(1)+"px;transform:translate("+L.toFixed(1)+"px,"+Tt.toFixed(1)+"px) perspective(900px) rotateY("+(-rotY).toFixed(3)+"rad)";
-      for(var m=0;m<7;m++)imgs[m].style.opacity=clamp(1-Math.abs(p-(m+1))*2.4,0,1).toFixed(2)}
-    else if(scr7.style.opacity!=="0")scr7.style.opacity="0";
-  }
-  function start(){if(running)return;running=true;requestAnimationFrame(frame)}
-  function stop(){running=false}
-  new IntersectionObserver(function(es){inView=es[0].isIntersecting;inView&&!document.hidden?start():stop()},{threshold:0}).observe(seq);
-  document.addEventListener("visibilitychange",function(){document.hidden?stop():inView&&start()});
-  start();
+  function readScroll(){var y=scrollY-seqTop(),L=seqLen();tp=clamp(y/L,0,1)*(K-1);hdr.classList.toggle("inseq",y<L+innerHeight*.4&&y>-80);
+    var on=y>-innerHeight&&y<L+innerHeight;if(on!==active){active=on;if(!on){clear();state=-1;if(window.gxSync)gxSync.stop()}else tick()}}
+  addEventListener("scroll",readScroll,{passive:true});
+  function texts(){chs.forEach(function(c,i){var d=p-i,a=clamp(1-(Math.abs(d)-.14)/.3,0,1);c.style.opacity=a;c.style.visibility=a>.01?"visible":"hidden";c.style.pointerEvents=a>.6?"auto":"none";
+      c.style.transform=(innerWidth>820?"translateY(-50%) ":"")+"translateY("+(-d*40).toFixed(1)+"px)"});
+    var s=clamp(Math.round(p),0,K-1),ch=CHAP[s];cbtn.forEach(function(b,i){b.classList.toggle("on",i===ch)});gn.textContent=CHN[ch];
+    var tot=Math.round(p/(K-1)*100);pct.textContent=tot+"%";sbl.textContent="CAPITOLO "+CHN[ch];sbb.style.width=tot+"%";hint.style.opacity=p<.15?1:0;
+    var ns=clamp(Math.round(tp),0,K-1);if(ns!==state&&!document.hidden){state=ns;show(ns)}}
+  function tick(){if(!active)return;p+=(tp-p)*.12;if(Math.abs(tp-p)<.001)p=tp;texts();requestAnimationFrame(tick)}
+  document.addEventListener("visibilitychange",function(){if(document.hidden){clear();state=-1}});
+  readScroll();p=tp;
 })();
 </script>
 <script>
