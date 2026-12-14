@@ -2,16 +2,17 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
 <script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&](v|t|k|cal)=/.test(location.search))location.replace("app/"+(location.search||"?src=home")+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Giornex: preventivi su WhatsApp, tariffario e scadenze per artigiani</title>
-<meta name="description" content="L'app per artigiani, gratis per iniziare: fai il preventivo dal tariffario, lo mandi su WhatsApp, SMS o email e il cliente lo accetta online con un tocco. Più scadenze, agenda e promemoria.">
+<title>Giornex: preventivi, calendario, to-do e scadenze per artigiani</title>
+<meta name="description" content="L'app per artigiani, gratis per iniziare: preventivi su WhatsApp con accettazione online, tariffario, calendario, to-do, scadenze, rubrica e fogli di calcolo, sincronizzati tra telefono e computer.">
 <meta name="theme-color" content="#0FA89B">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
 <meta property="og:site_name" content="Giornex">
-<meta property="og:title" content="Giornex: il preventivo parte su WhatsApp, il sì ti arriva sul telefono">
-<meta property="og:description" content="Preventivi, tariffario, scadenze e agenda per artigiani. Gratis, senza installare nulla.">
+<meta property="og:title" content="Giornex: tutto il tuo lavoro in un'app, su telefono e computer">
+<meta property="og:description" content="Preventivi su WhatsApp, tariffario, calendario, to-do, scadenze, rubrica e fogli di calcolo per artigiani, sempre sincronizzati. Gratis, senza installare nulla.">
 <meta property="og:image" content="https://giornex.com/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +26,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Giornex">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Giornex","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android, Windows, macOS","inLanguage":"it","description":"App per artigiani: preventivi da inviare su WhatsApp, SMS o email con accettazione online, tariffario con margini, scadenze, agenda e promemoria.","offers":[{"@type":"Offer","name":"Gratis","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro mensile","price":"9.90","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro annuale","price":"99","priceCurrency":"EUR"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Giornex","applicationCategory":"BusinessApplication","operatingSystem":"iOS, Android, Windows, macOS","inLanguage":"it","description":"App per artigiani: preventivi da inviare su WhatsApp, SMS o email con accettazione online, tariffario con margini, calendario, to-do con promemoria, scadenze, rubrica e fogli di calcolo, sincronizzati tra telefono, tablet e computer.","offers":[{"@type":"Offer","name":"Gratis","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro mensile","price":"9.90","priceCurrency":"EUR"},{"@type":"Offer","name":"Pro annuale","price":"99","priceCurrency":"EUR"}]}</script>
 <style>
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-standard-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Bricolage Grotesque';font-style:normal;font-display:swap;font-weight:200 800;font-stretch:75% 100%;src:url(fonts/bricolage-grotesque-latin-ext-standard-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2C60-2C7F,U+A720-A7FF}
@@ -195,27 +196,277 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 @media (max-width:560px){section{padding:64px 0}body{font-size:16.5px}.btn{width:100%}.top .btn{width:auto}}
 @media (prefers-reduced-motion:reduce){.scene,.qrow,.bub,.push,.qsend,.tag{transition:none!important}}
+
+/* ===== nuova versione: tutto Giornex, sincronizzazione, animazioni ===== */
+.hero .wrap{grid-template-columns:.95fr 1.05fr;gap:36px}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+.hero h1{max-width:17ch;font-size:clamp(36px,4.4vw,56px)}
+.hero h1 span:last-child{color:var(--water-d)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.chips li{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 8px;border-radius:999px;background:var(--sheet);box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;font-weight:600;color:var(--ink-2)}
+.chips svg{width:20px;height:20px;color:var(--c,var(--water))}
+
+/* entrata del titolo: un solo momento all'apertura */
+.js .hero h1 span,.js .hero .lead,.js .hero .chips,.js .hero .cta{opacity:0;transform:translateY(16px);animation:up .7s cubic-bezier(.2,.8,.2,1) forwards}
+.js .hero h1 span:nth-child(2){animation-delay:.12s}.js .hero .lead{animation-delay:.24s}.js .hero .chips{animation-delay:.34s}.js .hero .cta{animation-delay:.44s}
+.js .sync{opacity:0;transform:translateY(24px) scale(.98);animation:up .9s .2s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+@media (max-width:900px){.hero .wrap{display:flex;flex-direction:column;gap:0}.hero .txt{display:contents}.hero h1{order:1}.hero .lead{order:2;margin-bottom:22px}.hero .vis{order:3;margin:0 0 30px}.hero .chips{order:4}.hero .cta{order:5}.hero .note{order:6}.hero .soci{order:7}}
+section.hero{padding:0}
+.hero .wrap{padding-top:clamp(28px,6vw,72px);padding-bottom:clamp(40px,6vw,72px)}
+/* palco: computer + telefono che si parlano */
+.sync{position:relative;width:100%;max-width:620px;margin:0 auto;aspect-ratio:100/76;container-type:inline-size}
+.lap{position:absolute;left:16cqw;top:2cqw;width:84cqw}
+.lscr{position:relative;height:52cqw;border-radius:2.4cqw 2.4cqw .8cqw .8cqw;background:#0E1B27;padding:1.4cqw;box-shadow:0 4cqw 8cqw -3cqw rgba(15,36,54,.45)}
+.lin{position:relative;height:100%;border-radius:1.2cqw;overflow:hidden;background:#F4F8F9;display:grid;grid-template-rows:5.2cqw 1fr}
+.lbase{height:2.6cqw;margin:0 -4cqw;border-radius:0 0 2.6cqw 2.6cqw;background:linear-gradient(#D5DEE4,#AFBDC7);box-shadow:0 2cqw 3cqw -2cqw rgba(15,36,54,.5)}
+.lbase::before{content:"";display:block;width:14cqw;height:1cqw;margin:0 auto;border-radius:0 0 1cqw 1cqw;background:#9CABB6}
+.lbar{display:flex;align-items:center;gap:1.2cqw;padding:0 1.8cqw;background:#fff;border-bottom:.15cqw solid var(--line);font:700 1.9cqw/1 var(--display)}
+.lbar .dots{display:flex;gap:.7cqw}.lbar .dots i{width:1.1cqw;height:1.1cqw;border-radius:50%;background:#E3E9ED}
+.lbar .lg{width:2.6cqw;height:2.6cqw;border-radius:.7cqw;background:linear-gradient(135deg,#14B8A6,#2563EB)}
+.lsync{margin-left:auto;display:inline-flex;align-items:center;gap:.8cqw;padding:.7cqw 1.4cqw;border-radius:9cqw;background:#DDF4E7;color:#0E7A46;font:700 1.5cqw/1 var(--body);transition:background .3s,color .3s}
+.lsync i{width:1.2cqw;height:1.2cqw;border-radius:50%;background:currentColor}
+.lsync.busy{background:#E3EEF9;color:#1F6BB8}.lsync.busy i{animation:blink .6s infinite alternate}
+@keyframes blink{to{opacity:.2}}
+.lbody{display:grid;grid-template-columns:17cqw 1fr;min-height:0}
+.lside{margin:0;padding:1.4cqw 1cqw;list-style:none;background:#fff;border-right:.15cqw solid var(--line)}
+.lside li{display:flex;align-items:center;gap:.9cqw;padding:.75cqw .9cqw;border-radius:.9cqw;font:600 1.45cqw/1.2 var(--body);color:var(--ink-2);white-space:nowrap}
+.lside li i{flex:none;width:1.6cqw;height:1.6cqw;border-radius:.5cqw;background:var(--c)}
+.lside li.on{background:var(--water-l,#E7F6F4);color:var(--ink)}
+.lmain{position:relative;padding:1.8cqw 2cqw;min-width:0}
+.lh{margin:0;font:800 2.6cqw/1.1 var(--display);font-stretch:88%}
+.ld{margin:.3cqw 0 1.6cqw;font-size:1.45cqw;color:var(--ink-2)}
+.lcols{display:grid;grid-template-columns:1fr 1.05fr;gap:1.6cqw}
+.lbox{background:#fff;border-radius:1.4cqw;padding:1.3cqw;box-shadow:0 0 0 .15cqw var(--line)}
+.lt{margin:0 0 .9cqw;font:700 1.55cqw/1 var(--body);display:flex;align-items:center;gap:.7cqw}
+.lt i{width:1.5cqw;height:1.5cqw;border-radius:.45cqw;background:var(--c)}
+.ltodo{margin:0;padding:0;list-style:none}
+.ltodo li{display:flex;align-items:center;gap:.9cqw;padding:.75cqw .4cqw;border-top:.12cqw solid #EDF1F3;font-size:1.4cqw;line-height:1.25;border-radius:.6cqw}
+.ltodo li:first-child{border-top:0}
+.ltodo li i{flex:none;width:1.5cqw;height:1.5cqw;border-radius:.4cqw;box-shadow:inset 0 0 0 .18cqw #9FB2C0}
+.ltodo li.done{color:#8A9BA8;text-decoration:line-through}.ltodo li.done i{background:var(--water);box-shadow:none}
+.lcal{position:relative;display:grid;gap:.7cqw}
+.ev{display:flex;gap:.9cqw;align-items:baseline;padding:.8cqw 1cqw;border-radius:.8cqw;background:#EEF4FB;border-left:.5cqw solid #2A7FD4;font-size:1.35cqw;line-height:1.25}
+.ev b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev.g{background:#ECF8F1;border-left-color:#17A866}
+.new{animation:flash 1.6s ease}
+@keyframes flash{0%{opacity:0;transform:translateY(-.8cqw) scale(.96);background:#FFE7A8}35%{opacity:1;transform:none;background:#FFE7A8}100%{}}
+.lscad{margin-top:1.6cqw;display:flex;align-items:center;gap:1cqw;padding:1cqw 1.3cqw;border-radius:1.2cqw;background:#fff;box-shadow:0 0 0 .15cqw var(--line);font-size:1.4cqw}
+.lscad i{flex:none;width:1.8cqw;height:1.8cqw;border-radius:50%;background:#F2B134}
+.lscad span{color:var(--ink-2);margin-left:auto;white-space:nowrap}
+.ltoast{position:absolute;right:1.6cqw;bottom:1.6cqw;width:27cqw;display:flex;gap:1cqw;padding:1.2cqw;border-radius:1.4cqw;background:rgba(255,255,255,.96);box-shadow:0 1.6cqw 4cqw rgba(15,36,54,.25);font-size:1.35cqw;line-height:1.3;transform:translateX(120%);transition:transform .55s cubic-bezier(.2,.9,.25,1.1)}
+.ltoast.in{transform:none}
+.ltoast i,.ppush i{flex:none;width:3cqw;height:3cqw;border-radius:.8cqw;background:linear-gradient(135deg,#14B8A6,#2563EB)}
+.ltoast b,.ppush b{display:block}
+.ph{position:absolute;left:0;top:23cqw;width:25cqw;height:51cqw;border-radius:4.2cqw;background:#0E1B27;padding:1.1cqw;box-shadow:0 4cqw 7cqw -2cqw rgba(15,36,54,.55);transform:rotate(-3deg);z-index:2}
+.pscr{position:relative;height:100%;border-radius:3.2cqw;overflow:hidden;background:#F4F8F9;padding:5.4cqw 1.6cqw 1.6cqw}
+.pnotch{position:absolute;top:1cqw;left:50%;transform:translateX(-50%);width:8cqw;height:2.2cqw;border-radius:2cqw;background:#0E1B27}
+.pt{margin:0 0 1.2cqw;font:800 3cqw/1 var(--display);font-stretch:88%;transition:opacity .25s}
+.pin{display:flex;align-items:center;min-height:4.4cqw;padding:0 1.2cqw;border-radius:1.2cqw;background:#fff;box-shadow:inset 0 0 0 .2cqw var(--water);font-size:1.75cqw;margin-bottom:1.2cqw;white-space:nowrap;overflow:hidden}
+.pin .ph0{color:#9AAAB6}
+.caret{display:inline-block;width:.2cqw;height:2.2cqw;margin-left:.2cqw;background:var(--water);animation:blink .5s infinite alternate}
+.plist{margin:0;padding:0;list-style:none}
+.plist li{display:flex;gap:1cqw;align-items:center;padding:1.2cqw;margin-bottom:.9cqw;border-radius:1.2cqw;background:#fff;box-shadow:0 0 0 .15cqw var(--line);font-size:1.7cqw;line-height:1.25}
+.plist li i{flex:none;width:2cqw;height:2cqw;border-radius:.5cqw;box-shadow:inset 0 0 0 .22cqw #9FB2C0}
+.plist li.done{color:#8A9BA8;text-decoration:line-through}.plist li.done i{background:var(--water);box-shadow:none}
+.pcal{display:none}
+.pcal .day{display:grid;grid-template-columns:repeat(7,1fr);gap:.5cqw;margin-bottom:1.4cqw;text-align:center;font-size:1.4cqw;color:var(--ink-2)}
+.pcal .day b{display:block;padding:.6cqw 0;border-radius:1cqw;font-size:1.7cqw;color:var(--ink)}
+.pcal .day b.on{background:var(--water);color:#fff}
+.pcal .ev{font-size:1.6cqw;padding:1cqw 1.1cqw;margin-bottom:.8cqw;border-left-width:.6cqw}
+.mode-cal .plist,.mode-cal .pin{display:none}.mode-cal .pcal{display:block}
+.pop{animation:pop .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{opacity:0;transform:translateY(-1cqw) scale(.9)}}
+.ppush{position:absolute;left:1cqw;right:1cqw;top:1cqw;z-index:3;display:flex;gap:1cqw;padding:1.3cqw;border-radius:2cqw;background:rgba(255,255,255,.95);box-shadow:0 1.4cqw 3cqw rgba(15,36,54,.28);font-size:1.5cqw;line-height:1.3;transform:translateY(-150%);transition:transform .55s cubic-bezier(.2,.9,.25,1.15)}
+.ppush.in{transform:none}
+.arc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.arc path{fill:none;stroke:var(--water);stroke-width:.35;stroke-dasharray:1 1.2;opacity:0;transition:opacity .3s}
+.arc.on path{opacity:.9}
+.arc circle{fill:var(--water);opacity:0}
+.arc.on circle{opacity:1}
+.arc .halo{fill:rgba(15,168,155,.25)}
+.syncap{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:18px auto 0;max-width:460px;text-align:center;font-size:15px;color:var(--ink-2)}
+.syncap b{display:inline-grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--pencil);color:var(--ink);font:800 14px/1 var(--display)}
+.syncap span{transition:opacity .3s}
+
+/* otto strumenti */
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.tool{position:relative;background:var(--sheet);border-radius:20px;padding:22px 20px 20px;box-shadow:0 0 0 1px var(--line);transition:transform .25s,box-shadow .25s}
+.tool:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line),0 18px 36px -22px rgba(15,36,54,.45)}
+.tool .ic{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c);margin-bottom:16px}
+.tool .ic svg{width:32px;height:32px}
+.tool h3{margin:0 0 6px;font:800 21px/1.15 var(--display);font-stretch:90%}
+.tool p{margin:0;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.tool .pro{position:absolute;top:18px;right:18px;font:700 12px/1 var(--body);padding:5px 9px;border-radius:999px;background:#E7F6F4;color:var(--water-d)}
+.tool:hover .ic svg{animation:wig .5s ease}
+@keyframes wig{30%{transform:rotate(-8deg) scale(1.08)}60%{transform:rotate(5deg)}}
+@media (max-width:980px){.tools{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.tools{grid-template-columns:1fr}.tool{display:grid;grid-template-columns:54px 1fr;gap:0 14px;padding:18px}.tool .ic{grid-row:1/3;margin:0}.tool .pro{top:14px;right:14px}}
+
+/* fascia sincronizzazione */
+.band{background:var(--ink);color:#E8F1F4;overflow:hidden}
+.band h2{color:#fff}
+.band .intro{color:#AFC3CF}
+.net{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:clamp(24px,7vw,90px);margin:8px auto 56px;max-width:760px;padding-top:10px}
+.dev{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;color:#AFC3CF;font-size:14px;font-weight:600}
+.dev .scr2{background:#16314A;border:2px solid #3B5A73;border-radius:12px;display:grid;align-content:start;gap:6px;padding:10px;overflow:hidden}
+.dev .scr2 i{display:block;height:8px;border-radius:4px;background:#2C4C66}
+.dev .scr2 i.hl{background:var(--pencil);animation:hl 4.5s infinite}
+.d1 .scr2{width:74px;height:136px;border-radius:16px}
+.d2 .scr2{width:150px;height:110px}
+.d3 .scr2{width:220px;height:136px;border-radius:12px 12px 4px 4px}
+.d3 .base{width:260px;height:10px;border-radius:0 0 10px 10px;background:#3B5A73;margin-top:-10px}
+.d2 .scr2 i.hl{animation-delay:.6s}.d3 .scr2 i.hl{animation-delay:1.2s}
+@keyframes hl{0%,8%{opacity:0;transform:scaleX(.2);transform-origin:left}18%,80%{opacity:1;transform:none}100%{opacity:0}}
+.wire{position:absolute;left:8%;right:8%;top:46%;height:2px;background:repeating-linear-gradient(90deg,#3B5A73 0 8px,transparent 8px 14px)}
+.wire::after{content:"";position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:50%;background:var(--water);box-shadow:0 0 14px 4px rgba(15,168,155,.6);animation:run 4.5s infinite cubic-bezier(.5,0,.5,1)}
+@keyframes run{0%{left:0;opacity:0}6%{opacity:1}45%{left:calc(100% - 10px)}55%{opacity:1}60%{opacity:0}100%{left:calc(100% - 10px);opacity:0}}
+.why{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:0;padding:0;list-style:none}
+.why li{border-top:2px solid #2C4C66;padding-top:18px}
+.why h3{margin:0 0 6px;font:700 19px/1.2 var(--display);font-stretch:92%;color:#fff}
+.why p{margin:0;font-size:15.5px;color:#AFC3CF}
+@media (max-width:900px){.why{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.why{grid-template-columns:1fr}.d1 .scr2{width:52px;height:96px}.d2 .scr2{width:96px;height:72px}.d3 .scr2{width:130px;height:84px}.d3 .base{width:156px}.net{gap:16px}}
+
+/* preventivi: testo + telefono animato */
+.qsplit{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.qsplit .steps{grid-template-columns:1fr;gap:26px}
+.qsplit .steps li::after{display:none}
+.qsplit .steps li{padding:0 0 0 60px}.qsplit .steps li::before{top:-4px}
+@media (max-width:900px){.qsplit{grid-template-columns:1fr}}
+
+/* comparsa allo scorrimento */
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .feat .shot.rv{transform:translateY(30px) rotate(var(--r,2deg))}
+.js .feat .shot.rv.in{transform:rotate(var(--r,0deg))}
+.feat .shot img{transition:transform .4s}
+.feat:hover .shot img{transform:translateY(-6px) rotate(-1deg)}
+
+@media (prefers-reduced-motion:reduce){
+  .js .hero h1 span,.js .hero .lead,.js .hero .chips,.js .hero .cta,.js .sync{opacity:1;transform:none;animation:none}
+  .js .rv,.js .feat .shot.rv{opacity:1;transform:none;transition:none}
+  .wire::after,.dev .scr2 i.hl,.caret,.lsync.busy i,.tool:hover .ic svg{animation:none}
+  .dev .scr2 i.hl{opacity:1}
+  .new,.pop{animation:none}
+  .ltoast,.ppush{transition:none}
+}
 </style>
 </head>
 <body>
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Giornex, inizio pagina"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF8A5B"/></linearGradient><clipPath id="gc"><rect width="512" height="300"/></clipPath></defs><rect x="16" y="16" width="480" height="480" rx="120" fill="url(#gb)"/><g clip-path="url(#gc)"><circle cx="256" cy="300" r="112" fill="url(#gs)"/></g><g stroke-linecap="round" stroke="#fff" stroke-width="26"><line x1="112" y1="300" x2="400" y2="300"/><line x1="160" y1="352" x2="352" y2="352" opacity=".85"/><line x1="208" y1="404" x2="304" y2="404" opacity=".7"/></g></svg>Giornex</a>
-    <nav aria-label="Sezioni"><a href="#come">Come funziona</a><a href="#funzioni">Cosa fa</a><a href="#domande">Domande</a><a class="btn go" href="app/?ref=sito">Apri Giornex</a></nav>
+    <nav aria-label="Sezioni"><a href="#strumenti">Cosa fa</a><a href="#ovunque">Sincronizzazione</a><a href="#preventivi">Preventivi</a><a href="#prezzi">Prezzi</a><a class="btn go" href="app/?ref=sito">Apri Giornex</a></nav>
   </div>
 </header>
 
 <main>
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
-    <div>
-      <h1 id="h1"><span>Il preventivo parte su WhatsApp.</span> <span>Il sì ti arriva sul telefono.</span></h1>
-      <p class="lead">Giornex è l'app per artigiani che tiene insieme prezzi, preventivi, scadenze e agenda. Il cliente apre il link, accetta con un tocco e a te arriva la notifica.</p>
-      <div class="cta"><a class="btn go" href="app/?ref=sito-hero">Prova Giornex gratis</a><a class="btn ghost" href="#come">Guarda come funziona</a></div>
-      <p class="note">Funziona su iPhone, Android e computer. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p>
+    <div class="txt">
+      <h1 id="h1"><span>Tutto il tuo lavoro in un'app.</span> <span>Lo scrivi in cantiere, lo ritrovi in ufficio.</span></h1>
+      <p class="lead">Preventivi su WhatsApp, tariffario, calendario, to-do, scadenze, rubrica e fogli di calcolo. Sul telefono, sul tablet e sul computer, sempre aggiornati tra loro.</p>
+      <ul class="chips" aria-label="Cosa c'è in Giornex">
+        <li style="--c:#16A36A"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 24h14M18 31h9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>Preventivi</li>
+        <li style="--c:#2A8BE0"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25V9a3 3 0 0 1 3-3h16l17 17-19 19z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.5" fill="currentColor"/></svg>Tariffario</li>
+        <li style="--c:#E5484D"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="33" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M5 19h38M15 4v9M33 4v9" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>Calendario</li>
+        <li style="--c:#0FA89B"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 17l5 5 9-10M10 33l5 5 9-10M30 19h8M30 35h8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>To-do</li>
+        <li style="--c:#D98A00"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M24 17v10l6 4" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>Scadenze</li>
+        <li style="--c:#7A5AF8"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="7" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M11 40c2-9 24-9 26 0" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg>Rubrica</li>
+        <li style="--c:#1E8E4E"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M5 18h38M5 28h38M17 8v32M30 8v32" stroke="currentColor" stroke-width="3"/></svg>Fogli di calcolo</li>
+      </ul>
+      <div class="cta"><a class="btn go" href="app/?ref=sito-hero">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti">Scopri cosa fa</a></div>
+      <p class="note">Funziona su iPhone, Android e computer, senza installare nulla. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p>
       <div class="soci" id="soci" aria-live="polite"><b>Soci fondatori: Pro gratis per 3 mesi</b><p>I primi 100 artigiani che creano l'account hanno Giornex Pro gratis per 3 mesi, senza carta.<span id="sociN"></span></p><div class="meter" aria-hidden="true"><i id="sociM"></i></div></div>
     </div>
+    <div class="vis">
+      <p class="sr">Esempio: aggiungi una cosa da fare sul telefono e compare subito anche sul computer. Lo stesso per gli appuntamenti. Le scadenze ti avvisano su tutti i dispositivi.</p>
+      <div class="sync" id="sync" aria-hidden="true">
+        <div class="lap">
+          <div class="lscr"><div class="lin">
+            <div class="lbar"><span class="dots"><i></i><i></i><i></i></span><span class="lg"></span>Giornex<span class="lsync" id="lsync"><i></i><b id="lsyncT">Sincronizzato</b></span></div>
+            <div class="lbody">
+              <ul class="lside">
+                <li class="on" style="--c:#0FA89B"><i></i>Oggi</li><li style="--c:#16A36A"><i></i>Preventivi</li><li style="--c:#2A8BE0"><i></i>Tariffario</li><li style="--c:#E5484D"><i></i>Calendario</li><li style="--c:#0FA89B"><i></i>To-do</li><li style="--c:#D98A00"><i></i>Scadenze</li><li style="--c:#7A5AF8"><i></i>Rubrica</li><li style="--c:#1E8E4E"><i></i>Fogli di calcolo</li>
+              </ul>
+              <div class="lmain">
+                <p class="lh">Buongiorno Marco</p><p class="ld">Lunedì 14 dicembre, in ufficio</p>
+                <div class="lcols">
+                  <div class="lbox"><p class="lt" style="--c:#0FA89B"><i></i>To-do</p><ul class="ltodo" id="ltodo"><li><i></i>Ordinare raccordi da 3/4</li><li><i></i>Richiamare il geometra</li><li class="done"><i></i>Fattura Bar Centrale</li></ul></div>
+                  <div class="lbox"><p class="lt" style="--c:#E5484D"><i></i>Calendario</p><div class="lcal" id="lcal"><div class="ev g"><b>08:30</b>Caldaia, via Roma 12</div><div class="ev"><b>11:00</b>Preventivo bagno Neri</div></div></div>
+                </div>
+                <div class="lscad"><i></i>Assicurazione furgone<span>tra 21 giorni</span></div>
+                <div class="ltoast" id="ltoast"><i></i><div><b>Revisione furgone</b>Scade tra 7 giorni, venerdì 21</div></div>
+              </div>
+            </div>
+          </div></div>
+          <div class="lbase"></div>
+        </div>
+        <div class="ph"><div class="pscr" id="pscr">
+          <div class="pnotch"></div>
+          <div class="ppush" id="ppush"><i></i><div><b>Revisione furgone</b>Scade tra 7 giorni</div></div>
+          <p class="pt" id="pt">To-do</p>
+          <div class="pin"><span id="ptype" class="ph0">Scrivi una cosa da fare</span><i class="caret"></i></div>
+          <ul class="plist" id="plist"><li><i></i>Ordinare raccordi da 3/4</li><li><i></i>Richiamare il geometra</li><li class="done"><i></i>Fattura Bar Centrale</li></ul>
+          <div class="pcal" id="pcal"><div class="day"><span>L<b class="on">14</b></span><span>M<b>15</b></span><span>M<b>16</b></span><span>G<b>17</b></span><span>V<b>18</b></span><span>S<b>19</b></span><span>D<b>20</b></span></div><div id="pev"><div class="ev g"><b>08:30</b>Caldaia, via Roma 12</div><div class="ev"><b>11:00</b>Preventivo bagno Neri</div></div></div>
+        </div></div>
+        <svg class="arc" id="arc" viewBox="0 0 100 76" preserveAspectRatio="none"><path id="arcp" d="M20 24 Q30 6 44 20"/><circle class="halo" id="arch" r="1.8" cx="-9" cy="-9"/><circle id="arcd" r=".9" cx="-9" cy="-9"/></svg>
+      </div>
+      <p class="syncap" aria-hidden="true"><b id="capN">1</b><span id="capT">Scrivi una cosa da fare sul telefono...</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="strumenti" aria-labelledby="h-str">
+  <div class="wrap">
+    <h2 id="h-str" class="rv">Otto strumenti, un posto solo</h2>
+    <p class="intro rv">Tutto quello che oggi tieni tra quaderno, WhatsApp, Excel e post-it, in un'unica app pensata per chi lavora fuori.</p>
+    <ul class="tools">
+      <li class="tool rv" style="--c:#16A36A;--d:0s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M29 5v9h9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 24h14M18 31h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="37" r="7" fill="currentColor"/><path d="M31.8 37l2.2 2.2 4.2-4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h3>Preventivi</h3><p>Dal tariffario al preventivo in due minuti. Lo mandi su WhatsApp e il cliente lo accetta online con un tocco.</p></li>
+      <li class="tool rv" style="--c:#2A8BE0;--d:.06s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 25V9a3 3 0 0 1 3-3h16l17 17-19 19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="3"/></svg></span><h3>Tariffario</h3><p>I prezzi di lavori e materiali, divisi per categoria, con il margine di ogni voce. Aumenti tutto del 5% in un colpo.</p></li>
+      <li class="tool rv" style="--c:#E5484D;--d:.12s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="33" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 19h38M15 4v9M33 4v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="29" y="26" width="8" height="8" rx="2" fill="currentColor"/></svg></span><h3>Calendario</h3><p>Appuntamenti, sopralluoghi e festivi nazionali in rosso. Lo vedi anche nel calendario del tuo telefono.</p></li>
+      <li class="tool rv" style="--c:#0FA89B;--d:.18s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="5" width="34" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 17l4 4 7-8M14 31l4 4 7-8M30 19h6M30 33h6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span><h3>To-do</h3><p>Scrivi «chiamare Rossi domani alle 15» e il promemoria è fatto, con suoneria all'ora giusta.</p></li>
+      <li class="tool rv" style="--c:#D98A00;--d:.24s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 17v10l6 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 9l-4 4M38 9l4 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Scadenze</h3><p>Assicurazione e revisione del furgone, F24, certificazioni. Ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso.</p></li>
+      <li class="tool rv" style="--c:#7A5AF8;--d:.30s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="19" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 35c2-6 16-6 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 13h6M5 24h6M5 35h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span><h3>Rubrica</h3><p>Clienti, fornitori e corrieri. Chiami, scrivi su WhatsApp o apri la mappa con un tocco.</p></li>
+      <li class="tool rv" style="--c:#1E8E4E;--d:.36s"><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 18h38M5 28h38M17 8v32M30 8v32" stroke="currentColor" stroke-width="2.5"/></svg></span><h3>Fogli di calcolo</h3><p>Tabelle con formule, grafici e calcoli dell'IVA. Apri e salvi i file Excel che già usi.</p></li>
+      <li class="tool rv" style="--c:#2563EB;--d:.42s"><span class="pro">Pro</span><span class="ic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M22 6l3.2 9.3L34 18l-8.8 2.7L22 30l-3.2-9.3L10 18l8.8-2.7z" fill="currentColor"/><path d="M37 28l1.6 4.4L43 34l-4.4 1.6L37 40l-1.6-4.4L31 34l4.4-1.6zM12 32l1.2 3.3 3.3 1.2-3.3 1.2L12 41l-1.2-3.3L7.5 36.5l3.3-1.2z" fill="currentColor" opacity=".6"/></svg></span><h3>Assistente</h3><p>Gli chiedi in italiano di aggiungere un promemoria, scrivere un messaggio al cliente o fare un calcolo. Prepara tutto, tu confermi.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="ovunque" aria-labelledby="h-ov">
+  <div class="wrap">
+    <h2 id="h-ov" class="rv">Telefono, tablet e computer: sempre la stessa Giornex</h2>
+    <p class="intro rv">Con un account gratuito ogni cosa che scrivi si sincronizza da sola su tutti i tuoi dispositivi. Prepari il preventivo in ufficio e lo mandi dal telefono davanti al cliente.</p>
+    <div class="net rv" aria-hidden="true">
+      <div class="wire"></div>
+      <div class="dev d1"><div class="scr2"><i></i><i class="hl"></i><i></i><i style="width:60%"></i></div>Telefono</div>
+      <div class="dev d2"><div class="scr2"><i></i><i class="hl"></i><i></i><i style="width:70%"></i></div>Tablet</div>
+      <div class="dev d3"><div><div class="scr2"><i></i><i class="hl"></i><i></i><i style="width:55%"></i></div><div class="base"></div></div>Computer</div>
+    </div>
+    <ul class="why">
+      <li class="rv" style="--d:0s"><h3>Si aggiorna da solo</h3><p>Scrivi su un dispositivo e dopo pochi secondi lo ritrovi sugli altri. Niente da salvare o da inviare a te stesso.</p></li>
+      <li class="rv" style="--d:.08s"><h3>Va anche senza campo</h3><p>In cantiere o in cantina continui a lavorare. Appena torna la rete, Giornex sincronizza tutto.</p></li>
+      <li class="rv" style="--d:.16s"><h3>Avvisi dove sei</h3><p>Promemoria, scadenze e preventivi accettati ti arrivano come notifica su telefono e computer.</p></li>
+      <li class="rv" style="--d:.24s"><h3>I dati restano tuoi</h3><p>Scarichi una copia di tutto quando vuoi, esporti i fogli in Excel e puoi cancellare l'account in ogni momento.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section id="preventivi" aria-labelledby="h-come">
+  <div class="wrap qsplit">
     <div>
+      <h2 id="h-come" class="rv">Il preventivo parte su WhatsApp. Il sì ti arriva sul telefono.</h2>
+      <p class="intro rv">Niente fogli di Word, niente calcoli dell'IVA a mano, niente telefonate per sapere se il cliente ha deciso.</p>
+      <ol class="steps">
+        <li class="rv"><h3>Scegli le voci dal tariffario</h3><p>I tuoi prezzi sono già salvati: tocchi le voci, metti le quantità e Giornex calcola sconti, IVA e totale.</p></li>
+        <li class="rv" style="--d:.08s"><h3>Mandalo come preferisci</h3><p>WhatsApp, SMS, email o PDF, con il tuo logo se hai Pro. Se il cliente è con te, lo fai accettare subito sul tuo schermo.</p></li>
+        <li class="rv" style="--d:.16s"><h3>Il cliente accetta, tu lo sai subito</h3><p>Apre il link, accetta con un tocco e a te arriva la notifica. Chi non risponde finisce tra i preventivi da sollecitare.</p></li>
+      </ol>
+    </div>
+    <div class="rv">
       <div class="stage">
         <div class="phone" aria-hidden="true">
           <div class="scr" id="demo">
@@ -242,47 +493,37 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
           </div>
         </div>
       </div>
-      <p class="scap">Così va un preventivo con Giornex: lo prepari, lo mandi su WhatsApp e il cliente lo accetta dal suo telefono.</p>
+      <p class="scap">Lo prepari, lo mandi su WhatsApp e il cliente lo accetta dal suo telefono.</p>
     </div>
-  </div>
-</section>
-
-<section id="come" aria-labelledby="h-come">
-  <div class="wrap">
-    <h2 id="h-come">Dal sopralluogo al sì in tre passaggi</h2>
-    <p class="intro">Niente fogli di Word, niente calcoli dell'IVA a mano, niente telefonate per sapere se il cliente ha deciso.</p>
-    <ol class="steps">
-      <li><h3>Scegli le voci dal tariffario</h3><p>I tuoi prezzi sono già salvati: tocchi le voci, metti le quantità e Giornex calcola sconti, IVA e totale.</p></li>
-      <li><h3>Mandalo come preferisci</h3><p>WhatsApp, SMS, email o PDF, con il tuo logo se hai Pro. Se il cliente è con te, lo fai accettare subito sul tuo schermo.</p></li>
-      <li><h3>Il cliente accetta, tu lo sai subito</h3><p>Apre il link, accetta con un tocco e a te arriva la notifica. Chi non risponde finisce tra i preventivi da sollecitare.</p></li>
-    </ol>
   </div>
 </section>
 
 <section id="funzioni" aria-labelledby="h-fun" style="padding-top:0">
   <div class="wrap">
-    <h2 id="h-fun">Quello che ti serve in una giornata di lavoro</h2>
-    <p class="intro">Le immagini qui sotto sono l'app vera, come la vedi sul telefono.</p>
-    <div class="feat"><div><h3>Sai sempre chi richiamare e cosa scade</h3><p>Appena apri Giornex vedi la tua giornata: cose da fare, appuntamenti, preventivi da sollecitare e scadenze vicine. Scrivi "chiamare Rossi domani alle 15" e il promemoria è fatto.</p></div><div class="shot"><img src="img/home.webp" width="390" height="844" alt="La schermata iniziale di Giornex con le cose da fare di oggi, i preventivi da sollecitare e le scadenze" loading="lazy"></div></div>
-    <div class="feat"><div><h3>Un tariffario che ti dice quanto guadagni</h3><p>Scrivi una volta i prezzi di lavori e materiali, divisi per categoria. Se segni quanto ti costano, Giornex ti mostra il margine di ogni voce.</p><ul><li>Prezzi aumentati in un colpo, per esempio del 5%</li><li>Spunti le voci e il preventivo è pronto</li></ul></div><div class="shot"><img src="img/tariffario.webp" width="390" height="844" alt="Il tariffario di Giornex con categorie, prezzi, IVA e margine di ogni voce" loading="lazy"></div></div>
-    <div class="feat"><div><h3>Il cliente riceve un preventivo da azienda seria</h3><p>Con i tuoi dati, le condizioni di pagamento e, con Pro, il tuo logo in alto. Lo legge dal telefono, lo accetta scrivendo il suo nome e, se vuole, ti avvisa anche su WhatsApp. Non deve scaricare niente.</p></div><div class="shot"><img src="img/cliente.webp" width="390" height="844" alt="La pagina che vede il cliente, con il preventivo e il pulsante per accettarlo" loading="lazy"></div></div>
-    <div class="feat"><div><h3>Scadenze che non ti scappano più</h3><p>Assicurazione e revisione del furgone, F24, certificazioni, contratti: Giornex ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso. Le ritrovi anche nel calendario del telefono.</p></div><div class="shot"><img src="img/scadenze.webp" width="390" height="844" alt="Le scadenze in Giornex: F24, certificazione F-Gas, bollo e assicurazione del furgone" loading="lazy"></div></div>
+    <h2 id="h-fun" class="rv">Com'è fatta dentro</h2>
+    <p class="intro rv">Le immagini qui sotto sono l'app vera, come la vedi sul telefono.</p>
+    <div class="feat"><div class="rv"><h3>La tua giornata, appena apri l'app</h3><p>Cose da fare, appuntamenti, preventivi da sollecitare e scadenze vicine, tutto nella prima schermata. Tocchi una riga e sei già dove serve.</p></div><div class="shot rv" style="--r:2deg"><img src="img/home.webp" width="390" height="844" alt="La schermata iniziale di Giornex con le cose da fare di oggi, i preventivi da sollecitare e le scadenze" loading="lazy"></div></div>
+    <div class="feat"><div class="rv"><h3>Un tariffario che ti dice quanto guadagni</h3><p>Scrivi una volta i prezzi di lavori e materiali, divisi per categoria. Se segni quanto ti costano, Giornex ti mostra il margine di ogni voce.</p><ul><li>Prezzi aumentati in un colpo, per esempio del 5%</li><li>Spunti le voci e il preventivo è pronto</li></ul></div><div class="shot rv" style="--r:-2deg"><img src="img/tariffario.webp" width="390" height="844" alt="Il tariffario di Giornex con categorie, prezzi, IVA e margine di ogni voce" loading="lazy"></div></div>
+    <div class="feat"><div class="rv"><h3>Cose da fare che si ricordano da sole</h3><p>Scrivi come parli: «chiamare Rossi domani alle 15», «ritirare piastrelle venerdì». Giornex capisce giorno e ora e ti avvisa con la suoneria, anche sul computer.</p></div><div class="shot rv" style="--r:2deg"><img src="img/todo.webp" width="390" height="844" alt="La lista delle cose da fare in Giornex con promemoria e orari" loading="lazy"></div></div>
+    <div class="feat"><div class="rv"><h3>Il calendario dei lavori, con i festivi già segnati</h3><p>Sopralluoghi, cantieri e appuntamenti in un colpo d'occhio, con i festivi nazionali in rosso. Se vuoi lo colleghi al calendario del telefono.</p></div><div class="shot rv" style="--r:-2deg"><img src="img/calendario.webp" width="390" height="844" alt="Il calendario di Giornex con appuntamenti e festivi" loading="lazy"></div></div>
+    <div class="feat"><div class="rv"><h3>Il cliente riceve un preventivo da azienda seria</h3><p>Con i tuoi dati, le condizioni di pagamento e, con Pro, il tuo logo in alto. Lo legge dal telefono, lo accetta scrivendo il suo nome e, se vuole, ti avvisa anche su WhatsApp. Non deve scaricare niente.</p></div><div class="shot rv" style="--r:2deg"><img src="img/cliente.webp" width="390" height="844" alt="La pagina che vede il cliente, con il preventivo e il pulsante per accettarlo" loading="lazy"></div></div>
+    <div class="feat"><div class="rv"><h3>Scadenze che non ti scappano più</h3><p>Assicurazione e revisione del furgone, F24, certificazioni, contratti: Giornex ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso. Le ritrovi anche nel calendario del telefono.</p></div><div class="shot rv" style="--r:-2deg"><img src="img/scadenze.webp" width="390" height="844" alt="Le scadenze in Giornex: F24, certificazione F-Gas, bollo e assicurazione del furgone" loading="lazy"></div></div>
   </div>
 </section>
 
 <section class="trades" aria-labelledby="h-trades">
   <div class="wrap">
-    <h2 id="h-trades">Fatta per chi lavora in cantiere e a casa dei clienti</h2>
-    <p class="intro">Unità di misura, IVA al 10% e al 22%, forfait, ore e metri: Giornex parla la lingua dei mestieri.</p>
-    <ul class="tl"><li>Idraulici</li><li>Elettricisti</li><li>Imbianchini</li><li>Muratori</li><li>Piastrellisti</li><li>Falegnami</li><li>Serramentisti</li><li>Tecnici caldaie e clima</li><li>Giardinieri</li><li>Fabbri</li><li>Imprese di pulizie</li><li>Traslochi e piccoli trasporti</li></ul>
+    <h2 id="h-trades" class="rv">Fatta per chi lavora in cantiere e a casa dei clienti</h2>
+    <p class="intro rv">Unità di misura, IVA al 10% e al 22%, forfait, ore e metri: Giornex parla la lingua dei mestieri.</p>
+    <ul class="tl rv"><li>Idraulici</li><li>Elettricisti</li><li>Imbianchini</li><li>Muratori</li><li>Piastrellisti</li><li>Falegnami</li><li>Serramentisti</li><li>Tecnici caldaie e clima</li><li>Giardinieri</li><li>Fabbri</li><li>Imprese di pulizie</li><li>Traslochi e piccoli trasporti</li></ul>
   </div>
 </section>
 
 <section aria-labelledby="h-price" id="prezzi">
   <div class="wrap">
-    <h2 id="h-price">Scegli il piano che ti serve</h2>
+    <h2 id="h-price" class="rv">Scegli il piano che ti serve</h2>
     <p class="intro" id="sociP">I primi 100 iscritti hanno 3 mesi di Pro gratis, senza carta. Dopo i primi 100, ogni nuovo account parte con 14 giorni di Pro gratis. Poi resti sul piano Gratis o scegli Pro.</p>
-    <div class="plans">
+    <div class="plans rv">
       <div class="pbox">
         <p class="pname">Gratis</p>
         <p class="big">0 €</p>
@@ -311,12 +552,13 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 <section id="domande" style="padding-top:0" aria-labelledby="h-faq">
   <div class="wrap faq">
-    <h2 id="h-faq">Domande frequenti</h2>
+    <h2 id="h-faq" class="rv">Domande frequenti</h2>
+    <details><summary>Cosa posso fare con Giornex?</summary><p>Preventivi da mandare su WhatsApp, SMS o email che il cliente accetta online, un tariffario con i tuoi prezzi e i margini, calendario, to-do con promemoria, scadenze con avvisi, rubrica di clienti e fornitori, fogli di calcolo compatibili con Excel e, con Pro, un assistente che ti aiuta a scrivere e calcolare.</p></details>
     <details><summary>Quanto costa?</summary><p>Il piano Gratis resta gratis per sempre, con 3 preventivi al mese. I primi 100 iscritti hanno Pro gratis per 3 mesi. Pro costa 9,90 € al mese + IVA (12,08 € IVA inclusa) oppure 99 € all'anno + IVA (120,78 € IVA inclusa). Ogni nuovo account ha 14 giorni di Pro gratis, senza inserire la carta. Disdici quando vuoi dall'app.</p></details>
     <details><summary>Devo installare qualcosa?</summary><p>No. Giornex si apre dal browser del telefono o del computer. Se vuoi, la aggiungi alla schermata Home e la apri come una normale app.</p></details>
     <details><summary>Il mio cliente deve scaricare un'app?</summary><p>No. Riceve un link su WhatsApp, SMS o email, vede il preventivo e lo accetta con un tocco, da qualsiasi telefono.</p></details>
     <details><summary>Funziona anche senza internet?</summary><p>Sì, puoi consultare e preparare il lavoro anche senza connessione. Per inviare un preventivo online o sincronizzare i dati serve la rete.</p></details>
-    <details><summary>Posso usarla su più dispositivi?</summary><p>Sì. Con l'account gratuito i dati si sincronizzano tra telefono, tablet e computer.</p></details>
+    <details><summary>Posso usarla sul telefono e sul computer insieme?</summary><p>Sì. Con l'account gratuito i dati si sincronizzano da soli tra telefono, tablet e computer: scrivi su uno e dopo pochi secondi lo ritrovi sugli altri. Le notifiche arrivano su tutti i dispositivi dove le attivi.</p></details>
     <details><summary>Fa anche le fatture elettroniche?</summary><p>No, Giornex si occupa di quello che viene prima della fattura: prezzi, preventivi, appuntamenti e scadenze. Per la fattura elettronica continui a usare il tuo programma o il commercialista.</p></details>
     <details><summary>Posso portare via i miei dati?</summary><p>Sì. Puoi scaricare una copia di tutti i tuoi dati quando vuoi, e cancellare l'account dalle impostazioni.</p></details>
   </div>
@@ -324,14 +566,14 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 
 <section class="end" aria-labelledby="h-end">
   <div class="wrap">
-    <h2 id="h-end">Il prossimo preventivo fallo con Giornex</h2>
+    <h2 id="h-end" class="rv">Metti in ordine il lavoro, a partire da oggi</h2>
     <p class="intro" id="sociE">Ci vogliono due minuti per provarla. Se sei tra i primi 100 iscritti hai 3 mesi di Pro gratis. Se non ti serve, chiudi la pagina e basta.</p>
     <div class="cta"><a class="btn go" href="app/?ref=sito-fine">Prova Giornex gratis</a></div>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© 2026 Giornex</span><span>Preventivi, tariffario, scadenze e agenda per artigiani</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Giornex</span><span>Preventivi, tariffario, calendario, to-do, scadenze e fogli di calcolo per artigiani</span></div></footer>
 
 <script>
 (function(){
@@ -358,6 +600,51 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
   };
   var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){if(!running)play()}else{running=false;timers.forEach(clearTimeout);timers=[];finalState()}},{threshold:.3});
   io.observe($("demo"));
+})();
+</script>
+<script>
+/* comparsa delle sezioni allo scorrimento */
+(function(){
+  var els=[].slice.call(document.querySelectorAll(".rv"));
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  els.forEach(function(e){io.observe(e)});
+})();
+/* palco: telefono e computer sincronizzati */
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var stage=$("sync"),pscr=$("pscr"),pt=$("pt"),ptype=$("ptype"),plist=$("plist"),pev=$("pev"),ppush=$("ppush"),ltodo=$("ltodo"),lcal=$("lcal"),ltoast=$("ltoast"),lsync=$("lsync"),lsyncT=$("lsyncT"),arc=$("arc"),arcp=$("arcp"),arcd=$("arcd"),arch=$("arch"),capN=$("capN"),capT=$("capT");
+  if(!stage)return;
+  var TODO="Chiamare Rossi per la caldaia",EV="<b>15:00</b>Sopralluogo Bianchi";
+  var base={pl:plist.innerHTML,lt:ltodo.innerHTML,pe:pev.innerHTML,lc:lcal.innerHTML};
+  function li(t,cls){var e=document.createElement("li");if(cls)e.className=cls;e.innerHTML="<i></i>";e.appendChild(document.createTextNode(t));return e}
+  function ev(cls){var e=document.createElement("div");e.className="ev"+(cls?" "+cls:"");e.innerHTML=EV;return e}
+  function cap(n,t){capN.textContent=n;capT.style.opacity=0;setTimeout(function(){capT.textContent=t;capT.style.opacity=1},200)}
+  function busy(b){lsync.classList.toggle("busy",b);lsyncT.textContent=b?"Sincronizzo...":"Sincronizzato"}
+  function fly(d,ms,done){arcp.setAttribute("d",d);arc.classList.add("on");var L=arcp.getTotalLength(),t0=performance.now();
+    (function st(t){var k=Math.min(1,(t-t0)/ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2,p=arcp.getPointAtLength(L*e);
+      arcd.setAttribute("cx",p.x);arcd.setAttribute("cy",p.y);arch.setAttribute("cx",p.x);arch.setAttribute("cy",p.y);
+      if(k<1)raf=requestAnimationFrame(st);else{arc.classList.remove("on");done&&done()}})(t0)}
+  function reset(){pscr.classList.remove("mode-cal");pt.textContent="To-do";ptype.textContent="Scrivi una cosa da fare";ptype.className="ph0";
+    plist.innerHTML=base.pl;ltodo.innerHTML=base.lt;pev.innerHTML=base.pe;lcal.innerHTML=base.lc;ppush.classList.remove("in");ltoast.classList.remove("in");busy(false);arc.classList.remove("on")}
+  function final(){reset();plist.insertBefore(li(TODO),plist.firstChild);ltodo.insertBefore(li(TODO),ltodo.firstChild);lcal.appendChild(ev());ltoast.classList.add("in");cap(3,"Le scadenze ti avvisano sul telefono e sul computer.")}
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches){final();return}
+  var timers=[],raf=0,running=false,at=function(ms,f){timers.push(setTimeout(f,ms))};
+  function stop(){timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);running=false}
+  function play(){stop();running=true;reset();cap(1,"Scrivi una cosa da fare sul telefono...");
+    at(700,function(){ptype.className="";ptype.textContent="";var i=0;(function ty(){if(!running)return;ptype.textContent=TODO.slice(0,++i);if(i<TODO.length)timers.push(setTimeout(ty,55+Math.random()*40))})()});
+    at(2900,function(){var e=li(TODO);e.classList.add("pop");plist.insertBefore(e,plist.firstChild);ptype.textContent="Scrivi una cosa da fare";ptype.className="ph0";busy(true);cap(1,"...e un attimo dopo è anche sul computer.");
+      fly("M21 27 Q30 4 45 23",1000,function(){var e2=li(TODO);e2.classList.add("new");ltodo.insertBefore(e2,ltodo.firstChild);busy(false)})});
+    at(6000,function(){pscr.classList.add("mode-cal");pt.textContent="Calendario";cap(2,"Fissi un sopralluogo mentre sei dal cliente...")});
+    at(6900,function(){var e=ev();e.classList.add("pop");pev.appendChild(e)});
+    at(7700,function(){busy(true);fly("M21 34 Q50 8 72 28",1100,function(){var e2=ev();e2.classList.add("new");lcal.appendChild(e2);busy(false);cap(2,"...e in ufficio lo vedi già in agenda.")})});
+    at(11200,function(){cap(3,"Le scadenze ti avvisano sul telefono e sul computer.");ppush.classList.add("in");ltoast.classList.add("in")});
+    at(15400,function(){ppush.classList.remove("in");ltoast.classList.remove("in")});
+    at(16200,function(){if(running)play()});
+  }
+  var inView=false,io=new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){if(!running)play()}else{stop();final()}},{threshold:.25});
+  io.observe(stage);
+  document.addEventListener("visibilitychange",function(){if(document.hidden){stop();final()}else if(inView&&!running)play()});
 })();
 </script>
 <script>
