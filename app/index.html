@@ -355,6 +355,24 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}input:focus,sel
 /* caselle di testo: altezza naturale (la regola vecchia da 240px vale solo per l'importazione) */
 .tabox textarea,.pvsbox textarea,#azmb textarea,.pvbox>div>textarea{height:auto;min-height:0;line-height:1.45}
 .pvbox>div>textarea{min-height:84px}
+/* Giornex Pro */
+.plbox{width:min(480px,calc(100vw - 24px))!important}
+.plwhy{font-size:14.5px;font-weight:600;border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--brand) 12%,transparent)}
+.plul{margin:4px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}.plul li{position:relative;padding-left:26px;font-size:14.5px}
+.plul li::before{content:"";position:absolute;left:5px;top:6px;width:11px;height:6px;border-left:2.5px solid #16A36A;border-bottom:2.5px solid #16A36A;transform:rotate(-45deg)}
+.plper{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.plo{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.plo.on{border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 22%,transparent)}
+.plo b{font-size:13px;color:var(--mut);font-weight:700}.plpr{font:800 21px/1.15 'Bricolage Grotesque',system-ui,sans-serif;font-stretch:90%}.plo small{font-size:12px;color:var(--mut)}
+.plgo{width:100%;min-height:48px;font-size:16px}
+.plsm{font-size:12.5px;color:var(--mut);text-align:center}
+.plnow{display:flex;flex-direction:column;gap:4px;border-radius:14px;padding:14px;background:color-mix(in srgb,#16A36A 12%,transparent)}.plnow b{font-size:16px}.plnow span{font-size:14px;color:var(--mut)}
+.plbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px dashed color-mix(in srgb,var(--brand) 50%,transparent);border-radius:14px;padding:9px 10px 9px 14px;margin:0 0 10px;font-size:14px}
+.plbar.full{border-style:solid;border-color:#D98507;background:color-mix(in srgb,#D98507 10%,transparent)}.plbar .pb{min-height:36px;padding:0 14px}
+.acpl{order:-1}
+@media (max-width:420px){.plper{grid-template-columns:1fr}}
+#plb{padding:8px 12px 0}#plb:empty{display:none}#plb .plbar{margin:0 0 4px}
+@media (max-width:760px){#plb{padding:8px 10px 0}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 </defs></svg>
@@ -418,7 +436,7 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}input:focus,sel
 <div><label for="rbi">Indirizzo</label><input type="text" id="rbi" maxlength="160" autocomplete="off" placeholder="Via, numero, citta"></div>
 <div><label for="rbo">Note</label><textarea id="rbo" rows="2" maxlength="500"></textarea></div>
 <div class="row"><button class="gb" id="rbdel" style="color:var(--fire);margin-right:auto">Elimina</button><button class="gb" id="rbx">Annulla</button><button class="pb" id="rbs">Salva</button></div></div></div>
-<div id="vP" class="mv"><div class="tdb"><button class="pb" id="pvAdd">+ Nuovo preventivo</button><button class="gb" id="pvLi">Tariffario</button><button class="gb" id="pvAz">Dati azienda</button><input id="pvq" type="search" placeholder="Cerca numero, cliente, oggetto..." autocomplete="off" style="flex:1 1 200px"></div><div id="pvk" class="pvk"></div><div class="tdf" id="pvf"></div><div id="pvl" class="mvl"></div></div>
+<div id="vP" class="mv"><div class="tdb"><button class="pb" id="pvAdd">+ Nuovo preventivo</button><button class="gb" id="pvLi">Tariffario</button><button class="gb" id="pvAz">Dati azienda</button><input id="pvq" type="search" placeholder="Cerca numero, cliente, oggetto..." autocomplete="off" style="flex:1 1 200px"></div><div id="plb"></div><div id="pvk" class="pvk"></div><div class="tdf" id="pvf"></div><div id="pvl" class="mvl"></div></div>
 <div class="tdo" id="pvm"><div class="box pvbox" id="pvmb"></div></div>
 <div class="tdo" id="lip"><div class="box" id="lipb"></div></div>
 <div class="tdo" id="azm"><div class="box" id="azmb"></div></div>
@@ -426,6 +444,7 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}input:focus,sel
 <div id="vL" class="mv"><div class="tdb"><button class="pb" id="taAdd">+ Nuova voce</button><button class="gb" id="taUp">Aggiorna prezzi %</button><input id="taq" type="search" placeholder="Cerca nel tariffario..." autocomplete="off" style="flex:1 1 200px"></div><div class="tdf" id="taf"></div><div id="tal" class="mvl"></div><div class="tabar" id="tab"></div></div>
 <div class="tdo" id="tam"><div class="box tabox" id="tamb"></div></div>
 <div class="tdo" id="tum"><div class="box tabox" id="tumb"></div></div>
+<div class="tdo" id="plm"><div class="box tabox plbox" id="plmb"></div></div>
 <div id="vC"><div class="cbar"><button class="hb" id="cpv" title="Mese precedente">&lsaquo;</button><b id="ctt"></b><button class="hb" id="cnx" title="Mese successivo">&rsaquo;</button><button class="hb" id="cto">Oggi</button><span class="sp"></span><button class="hb on" id="cmm">Mese</button><button class="hb" id="cyy">Anno</button></div><div class="cbody"><div id="cal"></div><aside id="cs"></aside></div></div>
 <div id="hub"><div class="hw"><h2>Cosa vuoi aprire?</h2><p id="hn"></p><div class="hg"><button class="hc" id="hS"><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 18h38M5 28h38M17 8v32M30 8v32" stroke="currentColor" stroke-width="2.5"/></svg><b>Fogli di calcolo</b><span>Tabelle, formule, grafici, IVA e calcoli guidati</span></button><button class="hc" id="hT"><svg viewBox="0 0 48 48"><rect x="7" y="5" width="34" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 17l4 4 7-8M14 31l4 4 7-8M30 19h6M30 33h6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><b>To-do</b><span>Cose da fare e appuntamenti con promemoria e suoneria</span></button><button class="hc" id="hC"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="33" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 19h38M15 4v9M33 4v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="29" y="26" width="8" height="8" rx="2" fill="#ff2200"/></svg><b>Calendario</b><span>Festivi nazionali in rosso, appuntamenti e giorni lavorativi</span></button><button class="hc" id="hP"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M29 5v9h9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 24h14M18 31h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="37" r="7" fill="#16A36A"/><path d="M31.8 37l2.2 2.2 4.2-4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Preventivi</b><span>Dal tariffario al PDF col tuo logo, il cliente accetta online</span></button><button class="hc" id="hL"><svg viewBox="0 0 48 48"><path d="M6 25V9a3 3 0 0 1 3-3h16l17 17-19 19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="36" cy="37" r="7" fill="#2A8BE0"/><path d="M36 33.5v7M33.5 35.5c0-1 1.1-1.6 2.5-1.6s2.5.6 2.5 1.6-1.1 1.4-2.5 1.5-2.5.6-2.5 1.6 1.1 1.6 2.5 1.6 2.5-.6 2.5-1.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><b>Tariffario</b><span>I tuoi prezzi e i margini, nei preventivi con un tocco</span></button><button class="hc" id="hM"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 17v10l6 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 9l-4 4M38 9l4 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="38" r="6" fill="#ff2200"/><path d="M38 35v3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>Scadenze</b><span>Assicurazioni, tasse e F24, furgone, certificazioni con avvisi</span></button><button class="hc" id="hR"><svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="19" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 35c2-6 16-6 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 13h6M5 24h6M5 35h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Rubrica</b><span>Clienti, corrieri e fornitori: chiama, WhatsApp, mappa</span></button></div></div></div>
 <nav id="bn" aria-label="Sezioni"><button data-v="H"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button><button data-v="T"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/></svg>To-do</button><button data-v="P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7h5M9.5 12h6M9.5 16h4"/></svg>Preventivi</button><button data-v="C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</button><button data-v="L"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5V4.5A1.5 1.5 0 0 1 4.5 3h8L21 11.5 12.5 20z"/><circle cx="8" cy="8" r="1.6"/></svg>Tariffario</button></nav>
@@ -1274,7 +1293,7 @@ var late=(SC||[]).filter(function(x){return tdDiff(x.d)<0}).length,soon=SC?scSoo
 var qsol=(QV&&QV.pv?QV.pv:[]).filter(function(x){return pvLate(x)}).length,qacc=(QV&&QV.pv?QV.pv:[]).filter(function(x){return x.st=="a"&&x.ans&&Date.now()-x.ans<3*864e5}).length;if(qacc)add(qacc+(qacc==1?" preventivo accettato":" preventivi accettati"),"good",function(){PF="a";show("P")});if(qsol)add(qsol+(qsol==1?" preventivo da sollecitare":" preventivi da sollecitare"),"warm",function(){PF="sol";show("P")});
 if(late)add(late+(late==1?" scadenza superata":" scadenze superate"),"hot",function(){MF="presto";show("M")});else if(soon)add(soon+(soon==1?" scadenza entro 30 giorni":" scadenze entro 30 giorni"),"warm",function(){MF="presto";show("M")});
 var x=nextHol();if(x)add("Prossimo festivo: "+x.n+(x.g==0?" (oggi)":x.g==1?" (domani)":" tra "+x.g+" giorni"),"cool",function(){show("C")});
-P.appendChild(row)}
+if(typeof plChip=="function")plChip(add);P.appendChild(row)}
 if(VIEW=="H")hubInfo();
 
 document.querySelectorAll("#bn button").forEach(function(b){b.onclick=function(){show(b.dataset.v)}});document.querySelectorAll("#bn button").forEach(function(b){b.classList.toggle("on",b.dataset.v==VIEW)});
@@ -1332,7 +1351,7 @@ function pvToast(t,u){try{hubToast(t,u)}catch(e){}}
 // ---- lista
 function pvRender(){if(VIEW!="P")return;var F=$("#pvf");F.textContent="";var cnt=function(s){return QV.pv.filter(function(x){return s=="tutti"||x.st==s||(s=="sol"&&pvLate(x))}).length};
 var now=new Date(),ym=now.toISOString().slice(0,7),acc=0,att=0;QV.pv.forEach(function(x){var t=pvTot(x).tot;if(x.st=="a"&&new Date(x.ans||x.upd||0).toISOString().slice(0,7)==ym)acc+=t;if(x.st=="i")att+=t});
-var K=$("#pvk");K.textContent="";[["Accettati questo mese",eur(acc),"ka"],["In attesa di risposta",eur(att),"ki"],["Da sollecitare",String(cnt("sol")),"ks"]].forEach(function(a){var c=el("div","pvkc "+a[2]);c.appendChild(el("span",null,a[0]));c.appendChild(el("b",null,a[1]));K.appendChild(c)});
+var PB=$("#plb");if(PB){PB.textContent="";plBar(PB)}var K=$("#pvk");K.textContent="";[["Accettati questo mese",eur(acc),"ka"],["In attesa di risposta",eur(att),"ki"],["Da sollecitare",String(cnt("sol")),"ks"]].forEach(function(a){var c=el("div","pvkc "+a[2]);c.appendChild(el("span",null,a[0]));c.appendChild(el("b",null,a[1]));K.appendChild(c)});
 [["tutti","Tutti"],["b","Bozze"],["i","In attesa"],["a","Accettati"],["r","Rifiutati"],["sol","Da sollecitare"]].forEach(function(a){var c=cnt(a[0]);if(a[0]=="sol"&&!c)return;var b=el("button",PF==a[0]?"on":"",a[1]+" "+c);b.onclick=function(){PF=a[0];pvRender()};F.appendChild(b)});
 var L=$("#pvl");L.textContent="";var q=PQ.toLowerCase(),a=QV.pv.filter(function(x){return(PF=="tutti"||x.st==PF||(PF=="sol"&&pvLate(x)))&&(!q||[x.num,x.ti,x.cn].join(" ").toLowerCase().indexOf(q)>-1)}).sort(function(x,y){return(y.upd||0)-(x.upd||0)});
 if(!QV.pv.length){var e=el("div","pve");e.appendChild(el("b",null,"Il tuo primo preventivo in un minuto"));e.appendChild(el("span",null,"Scrivi i tuoi prezzi nel Tariffario, poi crea il preventivo: il cliente lo riceve su WhatsApp, SMS o email e lo accetta online con un tocco."));var b1=el("button","pb","+ Nuovo preventivo");b1.onclick=function(){pvEdit(null)};var b2=el("button","gb","Apri il tariffario");b2.onclick=function(){show("L")};var rw=el("div","row");rw.appendChild(b2);rw.appendChild(b1);e.appendChild(rw);if(!QV.az.n){var b3=el("button","lnk","Prima inserisci i dati della tua azienda");b3.onclick=azOpen;e.appendChild(b3)}L.appendChild(e);return}
@@ -1343,7 +1362,7 @@ var f=el("div","pvb");f.appendChild(el("b","pvtot",eur(t.tot)));var bt=el("div",
 if(x.st=="a"){var j=el("button","gb","Crea to-do lavoro");j.onclick=function(ev){ev.stopPropagation();TD.push(tdMkCal({n:"Lavoro: "+(x.ti||x.num)+(x.cn?" - "+x.cn:""),d:"",t:"",p:"a"}));tdSave();pvToast("To-do creato per il lavoro "+(x.ti||x.num))};bt.appendChild(j)}
 f.appendChild(bt);c.appendChild(f);c.onclick=function(){pvEdit(x)};L.appendChild(c)})}
 // ---- editor
-function pvEdit(x){PVU=x;PVD=JSON.parse(JSON.stringify(x||{id:rid(),num:"",d:tdToday(),val:30,cid:"",cn:"",ctel:"",cem:"",ti:"",r:[],no:QV.az.cond||"",st:"b"}));if(!PVD.num)PVD.num=pvNextNum(PVD.d);if(!PVD.r.length)PVD.r.push({n:"",u:"pz",q:1,p:0,iv:QV.az.iv||22,sc:0});pvForm();$("#pvm").style.display="flex";pvFit()}
+function pvEdit(x){if(!x&&!plCanNew()){plOpen("limit");return false}PVU=x;PVD=JSON.parse(JSON.stringify(x||{id:rid(),ct:Date.now(),num:"",d:tdToday(),val:30,cid:"",cn:"",ctel:"",cem:"",ti:"",r:[],no:QV.az.cond||"",st:"b"}));if(!PVD.num)PVD.num=pvNextNum(PVD.d);if(!PVD.r.length)PVD.r.push({n:"",u:"pz",q:1,p:0,iv:QV.az.iv||22,sc:0});pvForm();$("#pvm").style.display="flex";pvFit()}
 function pvFit(){document.querySelectorAll("#pvmb .pvr textarea").forEach(function(t){t.style.height="auto";t.style.height=Math.min(160,Math.max(42,t.scrollHeight+2))+"px"})}
 function pvForm(){var B=$("#pvmb");B.textContent="";var X=PVD,ro=X.st=="a";
 var hd=el("div","pvmh");hd.appendChild(el("b",null,PVU?"Preventivo":"Nuovo preventivo"));hd.appendChild(el("span","pvs s"+X.st,pvStLab(X)));var cx=el("button","pvx","\u00d7");cx.title="Chiudi";cx.onclick=function(){pvClose()};hd.appendChild(cx);B.appendChild(hd);
@@ -1370,7 +1389,7 @@ var A=el("div","pvact"),MORE=el("div","pvmore");var mk=function(t,c,f,sec){var b
 if(!ro)mk("Salva","pb",function(){pvCommit();$("#pvm").style.display="none";pvRender()});
 mk(X.st=="a"?"Invia di nuovo":"Invia al cliente","gb wa",function(){pvCommit();pvSendOpen(PVU,false)});mk("PDF","gb",function(){pvCommit();pvPdf(PVU)});
 if(!ro&&X.st!="b"){mk("Segna accettato","gb",function(){X.st="a";X.ans=Date.now();pvCommit();pvForm();pvToast("Segnato come accettato")},1);mk("Segna rifiutato","gb",function(){X.st="r";X.ans=Date.now();pvCommit();pvForm()},1)}
-if(PVU)mk("Duplica","gb",function(){pvCommit();var c=JSON.parse(JSON.stringify(PVU));c.id=rid();c.num=pvNextNum(tdToday());c.d=tdToday();c.st="b";c.tok="";c.sent=0;c.ans=0;c.an="";c.anote="";QV.pv.push(c);c.upd=Date.now();pvSave();PVU=c;PVD=JSON.parse(JSON.stringify(c));pvForm();pvToast("Copia creata: "+c.num)},1);
+if(PVU)mk("Duplica","gb",function(){pvCommit();if(!plCanNew()){plOpen("limit");return}var c=JSON.parse(JSON.stringify(PVU));c.id=rid();c.ct=Date.now();c.num=pvNextNum(tdToday());c.d=tdToday();c.st="b";c.tok="";c.sent=0;c.ans=0;c.an="";c.anote="";QV.pv.push(c);c.upd=Date.now();pvSave();PVU=c;PVD=JSON.parse(JSON.stringify(c));pvForm();pvToast("Copia creata: "+c.num)},1);
 if(PVU&&X.st!="a")mk("Elimina","gb danger",function(){if(!confirm("Eliminare il preventivo "+X.num+"?"))return;var o=PVU,i=QV.pv.indexOf(o);QV.pv.splice(i,1);pvSave();$("#pvm").style.display="none";pvRender();pvToast("Preventivo eliminato",function(){QV.pv.splice(i,0,o);pvSave();pvRender()})},1);
 if(MORE.children.length){var mb=el("button","gb","Altro \u22ef");mb.onclick=function(){MORE.classList.toggle("on");if(MORE.classList.contains("on"))setTimeout(function(){var bx=$("#pvmb");bx.scrollTop=bx.scrollHeight},30)};A.appendChild(mb);B.appendChild(MORE)}B.appendChild(A)}
 function pvClean(X){var C=JSON.parse(JSON.stringify(X));C.r=C.r.filter(function(r){return String(r.n||"").trim()||r.p});return C}
@@ -1400,7 +1419,7 @@ var rw=el("div","row"),x=el("button","gb","Annulla"),s=el("button","pb","Salva")
 function pvSnap(x){return{num:x.num,ti:x.ti,d:x.d,val:x.val,no:x.no,cn:x.cn,az:{n:QV.az.n,pi:QV.az.pi,ind:QV.az.ind,tel:QV.az.tel,em:QV.az.em,logo:QV.az.logo},r:x.r}}
 async function pvPublish(x){var s=null;try{s=SB&&(await SB.auth.getSession()).data.session}catch(e){}if(!s)return null;
 var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({publishQuote:{qid:x.id,data:pvSnap(x)}})});var j={};try{j=await r.json()}catch(e){}
-if(!r.ok||!j.token)throw new Error(j.error||("risposta "+r.status));x.tok=j.token;if(j.status=="a"&&x.st!="a")x.st="a";else if(x.st!="a"&&x.st!="r")x.st="i";if(x.st=="i"&&!x.sent)x.sent=Date.now();x.upd=Date.now();pvSave();pvMeta(x);return pvLink(x)}
+if(r.status==402&&j.error=="limit"){var le=new Error("limite del piano Gratis");le.code="limit";throw le}if(!r.ok||!j.token)throw new Error(j.error||("risposta "+r.status));x.tok=j.token;if(j.status=="a"&&x.st!="a")x.st="a";else if(x.st!="a"&&x.st!="r")x.st="i";if(x.st=="i"&&!x.sent)x.sent=Date.now();x.upd=Date.now();pvSave();pvMeta(x);return pvLink(x)}
 function waNum2(t){try{return waNum(t)}catch(e){return String(t||"").replace(/\D/g,"")}}
 function pvNum(x){var n=waNum2(x.ctel);return n.length>=8?n:""}
 function pvMsg(x,link,sollecito,how){var t=pvTot(x),az=QV.az.n||"",saluto="Buongiorno"+(x.cn?" "+x.cn.split(" - ")[0]:"")+",",chat=how=="wa"||how=="sms"||how=="wapdf";
@@ -1408,7 +1427,7 @@ if(sollecito)return saluto+" volevo sapere se ha avuto modo di vedere il prevent
 return saluto+" le invio il preventivo "+x.num+(x.ti?" per "+x.ti:"")+": totale "+eur(t.tot)+" IVA inclusa."+(how=="wapdf"?" In allegato trova il PDF.":"")+(link?"\nPuò vederlo e accettarlo qui con un tocco: "+link:"")+(chat?(link?"\nOppure mi risponda qui per confermare.":"\nMi risponda qui per confermare."):"")+(az?"\n\n"+az:"")}
 function pvMarkAcc(x){var o={st:x.st,ans:x.ans};x.st="a";x.ans=Date.now();x.upd=Date.now();pvSave();if(VIEW=="P")pvRender();if(VIEW=="H")hubInfo();pvToast("Segnato come accettato: "+x.num,function(){x.st=o.st;x.ans=o.ans;x.upd=Date.now();pvSave();if(VIEW=="P")pvRender();if(VIEW=="H")hubInfo()})}
 function pvAfter(x,sol){if(sol){x.sent=Date.now();x.upd=Date.now()}pvSave();if(VIEW=="P")pvRender();if(VIEW=="H")hubInfo();if($("#pvm").style.display=="flex"&&PVU===x){PVD=JSON.parse(JSON.stringify(x));pvForm()}}
-async function pvLinkFor(x){var link="";if(x.st!="a"){try{link=await pvPublish(x)}catch(e){link="";pvToast("Non riesco a creare il link online ("+((e&&e.message)||e)+"): invio senza link.")}if(link===null){link="";pvToast("Per il link di accettazione online accedi all'account. Invio senza link.")}}else link=pvLink(x);return link||""}
+async function pvLinkFor(x){var link="";if(x.st!="a"){try{link=await pvPublish(x)}catch(e){link="";if(e&&e.code=="limit"){plOpen("limit");pvToast("Limite del piano Gratis: invio senza link di accettazione.");return ""}pvToast("Non riesco a creare il link online ("+((e&&e.message)||e)+"): invio senza link.")}if(link===null){link="";pvToast("Per il link di accettazione online accedi all'account. Invio senza link.")}}else link=pvLink(x);return link||""}
 async function pvSend(x,how,sollecito){if(!x)return;if(!x.r.length){pvToast("Scrivi almeno una voce con descrizione e prezzo");return}var W=null;if(how=="wa"||how=="here"){try{W=window.open("","_blank")}catch(e){W=null}if(W){try{W.document.title=how=="wa"?"WhatsApp":"Preventivo";W.document.body.textContent=how=="wa"?"Apro WhatsApp...":"Apro il preventivo..."}catch(e){}}}
 var go=function(u){if(W){try{W.location.href=u}catch(e){location.href=u}}else location.href=u};pvSheetClose();
 var link=await pvLinkFor(x),msg=pvMsg(x,link,sollecito,how),n=pvNum(x);
@@ -1494,7 +1513,7 @@ var bd=el("button","tabd");bd.type="button";bd.appendChild(el("b",null,x.n));bd.
 var pr=el("div","tapr");var pb=el("b",null,eur(x.p));pb.appendChild(el("span",null," / "+x.u));pr.appendChild(pb);pr.appendChild(el("small",null,"IVA "+x.iv+"%  -  "+eur(taIvato(x))+" ivato"));var m=taMarg(x);if(m!=null)pr.appendChild(el("span","tamg"+(m<15?" lo":""),"margine "+m+"%"));pr.onclick=function(){taEdit(x)};r.appendChild(pr);L.appendChild(r)});taBar()}
 function taBar(){var B=$("#tab"),n=taSelN();B.textContent="";B.classList.toggle("on",n>0&&VIEW=="L");if(!n)return;B.appendChild(el("span",null,n==1?"1 voce selezionata":n+" voci selezionate"));
 var c=el("button","gb","Annulla");c.onclick=function(){TF.sel={};taRender()};var p=el("button","pb","Crea preventivo");p.onclick=taToQuote;B.appendChild(c);B.appendChild(p)}
-function taToQuote(){var it=QV.li.filter(function(x){return TF.sel[x.id]}).sort(function(a,b){return a.n.localeCompare(b.n,"it")});if(!it.length)return;TF.sel={};show("P");pvEdit(null);PVD.r=it.map(function(x){return{n:x.n,u:x.u,q:1,p:x.p,iv:x.iv,sc:0}});pvForm();pvFit();pvToast(it.length==1?"Voce inserita nel nuovo preventivo":it.length+" voci inserite nel nuovo preventivo")}
+function taToQuote(){var it=QV.li.filter(function(x){return TF.sel[x.id]}).sort(function(a,b){return a.n.localeCompare(b.n,"it")});if(!it.length)return;if(!plCanNew()){plOpen("limit");return}TF.sel={};show("P");if(pvEdit(null)===false)return;PVD.r=it.map(function(x){return{n:x.n,u:x.u,q:1,p:x.p,iv:x.iv,sc:0}});pvForm();pvFit();pvToast(it.length==1?"Voce inserita nel nuovo preventivo":it.length+" voci inserite nel nuovo preventivo")}
 // modifica o nuova voce
 function taEdit(x,onNew){var B=$("#tamb");B.textContent="";var nw=!x,V=x?JSON.parse(JSON.stringify(x)):{n:"",c:TF.c&&TF.c!="-"?TF.c:"",u:"pz",p:0,iv:QV.az.iv||22,co:0};
 var hd=el("div","pvmh");hd.appendChild(el("b",null,nw?"Nuova voce":"Modifica voce"));var cx=el("button","pvx","×");cx.setAttribute("aria-label","Chiudi");cx.onclick=function(){$("#tam").style.display="none"};hd.appendChild(cx);B.appendChild(hd);
@@ -1531,6 +1550,50 @@ $("#bBack").onclick=goHome;
 window.addEventListener("popstate",function(e){var open=[].filter.call(document.querySelectorAll(".tdo"),function(m){return m.style.display=="flex"});if(open.length&&VIEW!="H"){try{history.pushState({gx:VIEW},"",location.href)}catch(x){}open.forEach(function(m){if(m.id=="pvm")pvClose();else m.style.display="none"});return}var v=e.state&&e.state.gx||"H";NAVPOP=1;try{show(v)}finally{NAVPOP=0}});
 if(VIEW&&VIEW!="H")navPush(VIEW);
 
+// ---- PIANO: Gratis (3 preventivi al mese) / Pro (prova 14 giorni, poi 9,90 €/mese o 99 €/anno + IVA) con Stripe
+var PL=null,PLT=0,PLF=3,PLPOLL=0,PLPER="y";try{PL=JSON.parse(localStorage.getItem("plaka-plan")||"null")}catch(e){PL=null}
+function plSave(){try{localStorage.setItem("plaka-plan",JSON.stringify(PL))}catch(e){}}
+function plDate(iso){var d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("it-IT",{day:"numeric",month:"long",year:"numeric"})}
+function plDays(iso){return Math.max(0,Math.ceil((Date.parse(iso)-Date.now())/864e5))}
+function plMine(){return !!(SY.on&&PL&&PL.uid===SY.uid)}
+function plPro(){if(!plMine()||PL.plan!=="pro")return false;if(PL.source==="trial")return Date.parse(PL.trial_end)>Date.now();return true}
+function plMonthCount(){var n=new Date(),k=n.getFullYear()*12+n.getMonth();return QV.pv.filter(function(x){var t=x.ct||Date.parse(x.d)||0,d=new Date(t);return d.getFullYear()*12+d.getMonth()===k}).length}
+function plCanNew(){return plPro()||plMonthCount()<PLF}
+async function plFetch(force){if(!SB||!SY.on)return PL;if(!force&&plMine()&&Date.now()-PLT<60000)return PL;var s=null;try{s=(await SB.auth.getSession()).data.session}catch(e){}if(!s)return PL;
+try{var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({plan:true})});if(!r.ok)return PL;var j=await r.json();if(!j||!j.plan)return PL;j.uid=SY.uid;PL=j;PLT=Date.now();plSave();plUi()}catch(e){}return PL}
+function plUi(){try{if(VIEW=="H")hubInfo();if(VIEW=="P")pvRender();if($("#plm").style.display=="flex")plOpen(PLWHY)}catch(e){}}
+// riga in Home
+function plChip(add){if(!SB)return;if(!SY.on){add("Crea l'account: 14 giorni di Pro gratis","good",function(){acOpen();$("#acm").style.display="flex"});return}if(!plMine())return;
+if(PL.source==="trial"&&plPro()){var g=plDays(PL.trial_end);add(g<=1?"Prova Pro: ultimo giorno":"Prova Pro: ancora "+g+" giorni",g<=3?"warm":"cool",function(){plOpen("trial")})}
+else if(!plPro()){var u=plMonthCount();add("Piano Gratis: "+Math.min(u,PLF)+" di "+PLF+" preventivi questo mese",u>=PLF?"warm":"",function(){plOpen("free")})}}
+// riga sopra la lista dei preventivi
+function plBar(L){if(!SB||plPro())return;var u=plMonthCount(),b=el("div","plbar"+(u>=PLF?" full":""));var t=el("span");t.textContent=u>=PLF?"Hai usato i "+PLF+" preventivi gratuiti di questo mese.":"Piano Gratis: "+u+" di "+PLF+" preventivi questo mese.";b.appendChild(t);var k=el("button","pb",SY.on?"Passa a Pro":"Prova Pro gratis");k.onclick=function(){if(SY.on)plOpen(u>=PLF?"limit":"free");else{acOpen();$("#acm").style.display="flex"}};b.appendChild(k);L.appendChild(b)}
+// finestra Giornex Pro
+var PLWHY="";
+function plOpen(why){PLWHY=why||"";var B=$("#plmb");B.textContent="";var hd=el("div","pvmh");hd.appendChild(el("b",null,"Giornex Pro"));var cx=el("button","pvx","×");cx.setAttribute("aria-label","Chiudi");cx.onclick=function(){$("#plm").style.display="none"};hd.appendChild(cx);B.appendChild(hd);
+var msg={limit:"Hai usato i "+PLF+" preventivi gratuiti di questo mese. Con Pro sono illimitati.",ai:"L'assistente è incluso in Giornex Pro.",trial:plMine()&&PL.source==="trial"?"Sei in prova gratuita fino al "+plDate(PL.trial_end)+". Attiva Pro per continuare senza interruzioni.":"",free:"Con il piano Gratis hai "+PLF+" preventivi al mese."}[PLWHY]||"";
+var st=plMine()?PL:null;
+if(st&&st.source==="sub"&&st.sub){var box=el("div","plnow");box.appendChild(el("b",null,"Hai Giornex Pro"+(st.sub.interval=="year"?" annuale":st.sub.interval=="month"?" mensile":"")));box.appendChild(el("span",null,st.sub.cancel?"Disdetto: resta attivo fino al "+plDate(st.sub.period_end)+".":st.sub.status=="past_due"?"L'ultimo pagamento non è andato a buon fine: aggiorna la carta per non perdere Pro.":"Si rinnova il "+plDate(st.sub.period_end)+"."));B.appendChild(box);
+var A0=el("div","row"),pg=el("button","pb","Gestisci abbonamento");pg.onclick=plPortal;A0.appendChild(pg);B.appendChild(A0);B.appendChild(el("div","plsm","Da qui cambi la carta, scarichi le ricevute o disdici. Ricarica l'app dopo una modifica."));$("#plm").style.display="flex";return}
+if(st&&st.source==="comp"){var bx=el("div","plnow");bx.appendChild(el("b",null,"Hai Giornex Pro"));bx.appendChild(el("span",null,"Incluso nel tuo account."));B.appendChild(bx);$("#plm").style.display="flex";return}
+if(msg)B.appendChild(el("div","plwhy",msg));
+var ul=el("ul","plul");["Preventivi illimitati, con accettazione online e notifica","Il preventivo che riceve il cliente senza la scritta Giornex","Assistente che ti aiuta a scrivere e calcolare","Tutto il resto: tariffario, scadenze, agenda, fogli e sincronizzazione"].forEach(function(t){ul.appendChild(el("li",null,t))});B.appendChild(ul);
+var g=el("div","plper");var opt=function(k,t,p,s){var b=el("button","plo"+(PLPER==k?" on":""));b.type="button";b.setAttribute("aria-pressed",PLPER==k?"true":"false");b.appendChild(el("b",null,t));var pr=el("span","plpr",p);b.appendChild(pr);b.appendChild(el("small",null,s));b.onclick=function(){PLPER=k;plOpen(PLWHY)};g.appendChild(b)};
+opt("y","Annuale","99 € all'anno","+ IVA, 2 mesi gratis rispetto al mensile");opt("m","Mensile","9,90 € al mese","+ IVA, disdici quando vuoi");B.appendChild(g);
+var A=el("div","row"),go=el("button","pb plgo",SY.on?"Passa a Pro":"Accedi per passare a Pro");go.onclick=function(){plBuy(PLPER)};A.appendChild(go);B.appendChild(A);
+B.appendChild(el("div","plsm","Pagamento sicuro con carta tramite Stripe. Prezzi IVA esclusa."));
+var ms=el("div","msg");ms.id="plmsg";B.appendChild(ms);$("#plm").style.display="flex"}
+function plBuy(per){if(!SB){pvToast("Il servizio online non è configurato.");return}if(!SY.on){$("#plm").style.display="none";acOpen();$("#acm").style.display="flex";acMsg("Accedi o crea l'account gratuito, poi torna su Giornex Pro.");return}
+var link=per=="y"?CFG.payY:CFG.payM;if(!link||!/^https:\/\/(buy|checkout)\.stripe\.com\//.test(link)){$("#plmsg").textContent="I pagamenti non sono ancora attivi: riprova tra poco.";return}
+var u=link+(link.indexOf("?")>-1?"&":"?")+"client_reference_id="+encodeURIComponent(SY.uid)+(SY.email?"&prefilled_email="+encodeURIComponent(SY.email):"")+"&locale=it";
+var w=null;try{w=window.open(u,"_blank")}catch(e){}if(!w)location.href=u;$("#plmsg").textContent="Completa il pagamento nella pagina di Stripe: Giornex si aggiorna da sola appena hai finito.";plWatch()}
+function plPortal(){var p=CFG.portal;if(!p||!/^https:\/\/billing\.stripe\.com\//.test(p)){pvToast("La gestione dell'abbonamento non è ancora attiva.");return}var u=p+(SY.email?(p.indexOf("?")>-1?"&":"?")+"prefilled_email="+encodeURIComponent(SY.email):"");var w=null;try{w=window.open(u,"_blank")}catch(e){}if(!w)location.href=u;plWatch()}
+function plWatch(){var was=plPro()&&PL.source==="sub",n=0;clearInterval(PLPOLL);PLPOLL=setInterval(async function(){n++;if(n>60){clearInterval(PLPOLL);return}if(document.hidden)return;await plFetch(true);if(!was&&PL&&PL.source==="sub"&&plPro()){clearInterval(PLPOLL);$("#plm").style.display="none";pvToast("Benvenuto in Giornex Pro!")}},5000)}
+// ---- collegamenti
+document.addEventListener("keydown",function(e){if(e.key=="Escape")$("#plm").style.display="none"});
+document.addEventListener("visibilitychange",function(){if(!document.hidden)plFetch()});
+(function plBoot(){var last=null;setInterval(function(){if(SY.on&&SY.uid!==last){last=SY.uid;plFetch(true)}if(!SY.on)last=null},2500)})();
+
 // ---- account da prodotto: password dimenticata, cambio password, copia di sicurezza, eliminazione account
 function acBtn(B,txt,cls,fn){var b=el("button",cls||"gb",txt);b.onclick=fn;B.appendChild(b);return b}
 function bkData(){return{d:D,c:CH,w:W,f:CF,i:IM,e:EV,t:TD,m:{v:MZ,s:SC},r:RB,q:QV}}
@@ -1549,13 +1612,14 @@ acMsg("Un attimo...");try{var r=await SB.auth.resetPasswordForEmail(em,{redirect
 async function acDelete(){var t=prompt("Eliminare l'account "+SY.email+" e tutti i dati online?\n\nNon si puo annullare. Scrivi ELIMINA per confermare.");if(t==null)return;if(t.trim().toUpperCase()!="ELIMINA"){acMsg("Eliminazione annullata: non hai scritto ELIMINA.",1);return}
 acMsg("Elimino l'account...");try{var s=(await SB.auth.getSession()).data.session;if(!s)throw new Error("sessione scaduta, accedi di nuovo");
 var r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({deleteAccount:true})});var j={};try{j=await r.json()}catch(e){}
-if(!r.ok||!j.deleted)throw new Error(j.error||("risposta "+r.status));try{await pushDisable()}catch(e){}try{await SB.auth.signOut()}catch(e){}syStop();
+if(r.status==409&&j.error=="active_sub")throw new Error("hai un abbonamento Pro attivo: prima disdicilo da Giornex Pro, Gestisci abbonamento");if(!r.ok||!j.deleted)throw new Error(j.error||("risposta "+r.status));try{await pushDisable()}catch(e){}try{await SB.auth.signOut()}catch(e){}syStop();
 try{Object.keys(localStorage).filter(function(k){return k.indexOf("plaka-")==0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
 alert("Account eliminato. I tuoi dati online sono stati cancellati.");location.replace(location.pathname)}catch(e){acMsg("Non sono riuscito a eliminare l'account ("+((e&&e.message)||e)+"). Riprova o scrivi all'assistenza.",1)}}
 function acOpen(){acMsg("");var B=$("#acB");B.textContent="";var I=$("#acI");document.querySelectorAll("#acm .acpf,#acm .acx").forEach(function(x){x.remove()});
 if(!SB){$("#acT").textContent="Account";$("#acF").style.display="none";I.textContent="Il servizio online non e configurato: l'app funziona e salva i dati sul dispositivo.";acBtn(B,"Copia di sicurezza","gb",bkSave);acBtn(B,"Ripristina una copia","gb",bkLoad);acBtn(B,"Chiudi","pb",function(){$("#acm").style.display="none"})}
 else if(SY.recovery){$("#acT").textContent="Scegli una nuova password";$("#acF").style.display="none";I.textContent=SY.email?"Account "+SY.email:"";acPassForm(B,"");acBtn(B,"Chiudi","gb",function(){SY.recovery=false;$("#acm").style.display="none"})}
 else if(SY.on){$("#acT").textContent="Il tuo account";$("#acF").style.display="none";I.textContent=SY.email+" - i dati si sincronizzano tra i tuoi dispositivi.";
+acBtn(B,plPro()?(plMine()&&PL.source==="trial"?"Giornex Pro: prova fino al "+plDate(PL.trial_end):"Giornex Pro attivo"):"Passa a Giornex Pro","pb acpl",function(){$("#acm").style.display="none";plOpen(plMine()&&PL.source==="trial"?"trial":"")});
 acBtn(B,"Attiva notifiche su questo dispositivo","gb",function(){pushEnable()});acBtn(B,"Cambia password","gb",function(){if(!$("#acm .acpf"))acPassForm(B,"Nuova password")});
 acBtn(B,"Copia di sicurezza","gb",bkSave);acBtn(B,"Ripristina una copia","gb",bkLoad);
 acBtn(B,"Esci","gb",async function(){try{await SB.auth.signOut()}catch(e){}syStop();$("#acm").style.display="none"});
@@ -1572,11 +1636,11 @@ var at=q.get("access_token"),rt=q.get("refresh_token");if(!at||!rt)return;SB.aut
 // ---- assistente AI online (Gemini tramite Supabase) - solo nella versione installabile
 if(!window.claude){
 if(CFG.url&&CFG.anon&&window.supabase){
-AIE.login="Per usare l'assistente devi prima accedere all'account (pulsante in alto).";AIE.not_configured="L'assistente non e ancora attivato sul server.";AIE.server="L'assistente non risponde in questo momento. Riprova tra poco.";AIE.network="Nessuna connessione.";
+AIE.pro="L'assistente \u00e8 incluso in Giornex Pro (anche durante la prova gratuita).";AIE.login="Per usare l'assistente devi prima accedere all'account (pulsante in alto).";AIE.not_configured="L'assistente non e ancora attivato sul server.";AIE.server="L'assistente non risponde in questo momento. Riprova tra poco.";AIE.network="Nessuna connessione.";
 SMP=Promise.resolve(async function(prompt,opts){var s=null;try{s=SB&&(await SB.auth.getSession()).data.session}catch(e){}if(!s)throw{code:"login"};var r;
 try{r=await fetch(CFG.url+"/functions/v1/smooth-responder",{method:"POST",signal:opts&&opts.signal,headers:{"Content-Type":"application/json",Authorization:"Bearer "+s.access_token,apikey:CFG.anon},body:JSON.stringify({ai:{prompt:prompt}})})}
 catch(e){throw{code:(e&&e.name=="AbortError")?"cancelled":"network"}}
-if(!r.ok){var c="server";if(r.status==401)c="login";else if(r.status==429)c="rate_limited";else if(r.status==503)c="not_configured";else if(r.status==413)c="prompt_too_large";throw{code:c}}
+if(!r.ok){var c="server";if(r.status==401)c="login";else if(r.status==429)c="rate_limited";else if(r.status==503)c="not_configured";else if(r.status==413)c="prompt_too_large";else if(r.status==402){c="pro";try{plOpen("ai")}catch(e){}}throw{code:c}}
 var j=await r.json();if(!j||typeof j.text!="string"||!j.text)throw{code:"empty_completion"};return{text:j.text,truncated:!!j.truncated}});
 }else{var ab=$("#bAI");if(ab)ab.parentNode.removeChild(ab)}}
 // to-do e calendario per l'assistente

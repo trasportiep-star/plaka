@@ -219,7 +219,11 @@ async function handleQuotePublic(req, tok) {
   const { data: row, error } = await db.from("quotes_pub").select("data,status,acc_name,answered_at,user_id,qid").eq("token", tok).maybeSingle();
   if (error) { console.error("PREV get: " + error.message); return j({ error: "db" }, 500); }
   if (!row) return j({ error: "not_found" }, 404);
-  if (req.method === "GET") return j({ q: row.data, status: row.status, acc_name: row.acc_name, answered_at: row.answered_at });
+  if (req.method === "GET") {
+    let pro = false;
+    try { const { data: au } = await db.auth.admin.getUserById(row.user_id); if (au && au.user) pro = (await planFor(db, au.user)).plan === "pro"; } catch (_e) { pro = false; }
+    return j({ q: row.data, status: row.status, acc_name: row.acc_name, answered_at: row.answered_at, pro });
+  }
   let body; try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
   const ok = body && body.answer === "a" ? "a" : body && body.answer === "r" ? "r" : "";
   const name = String((body && body.name) || "").trim().slice(0, 120), note = String((body && body.note) || "").trim().slice(0, 1000);
@@ -235,6 +239,70 @@ async function handleQuotePublic(req, tok) {
   return j({ status: ok, acc_name: name, answered_at: now });
 }
 
+
+// ---- abbonamenti: prova di 14 giorni, piano Gratis (3 preventivi online al mese) e Pro via Stripe
+const TRIAL_DAYS = 14, FREE_QUOTES = 3;
+function monthStartIso() { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString(); }
+async function planFor(db, user) {
+  const uid = user.id;
+  const [{ data: comp }, { data: bc }] = await Promise.all([
+    db.from("billing_comp").select("user_id").eq("user_id", uid).maybeSingle(),
+    db.from("billing_customers").select("customer").eq("user_id", uid).maybeSingle(),
+  ]);
+  let sub = null;
+  if (bc && bc.customer) { const r = await db.from("billing_subs").select("status,interval,period_end,cancel_at_period_end").eq("customer", bc.customer).maybeSingle(); sub = r.data || null; }
+  const created = Date.parse(user.created_at || "") || Date.now();
+  const trialEnd = new Date(created + TRIAL_DAYS * 864e5).toISOString();
+  const subOk = !!(sub && ["active", "trialing", "past_due"].indexOf(sub.status) > -1 && (!sub.period_end || Date.parse(sub.period_end) + 3 * 864e5 > Date.now()));
+  const inTrial = Date.now() < Date.parse(trialEnd);
+  const source = comp ? "comp" : subOk ? "sub" : inTrial ? "trial" : "free";
+  const { count } = await db.from("quotes_pub").select("qid", { count: "exact", head: true }).eq("user_id", uid).gte("created_at", monthStartIso());
+  return { plan: source === "free" ? "free" : "pro", source, trial_end: trialEnd, used: count || 0, limit: FREE_QUOTES, customer: !!(bc && bc.customer),
+    sub: sub ? { status: sub.status, interval: sub.interval, period_end: sub.period_end, cancel: !!sub.cancel_at_period_end } : null };
+}
+function hexOf(buf) { return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join(""); }
+function sameStr(a, b) { if (a.length !== b.length) return false; let d = 0; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+async function handleStripe(req) {
+  const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { "Content-Type": "application/json" } });
+  const secret = (Deno.env.get("STRIPE_WEBHOOK_SECRET") || "").trim();
+  if (!secret) return j({ error: "not_configured" }, 503);
+  const raw = await req.text();
+  const sig = req.headers.get("stripe-signature") || "";
+  let t = "", v1 = [];
+  for (const kv of sig.split(",")) { const i = kv.indexOf("="); const k = kv.slice(0, i).trim(), v = kv.slice(i + 1).trim(); if (k === "t") t = v; else if (k === "v1") v1.push(v); }
+  if (!/^\d+$/.test(t) || Math.abs(Date.now() / 1000 - Number(t)) > 300 || !v1.length) return j({ error: "bad_signature" }, 400);
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = hexOf(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(t + "." + raw)));
+  if (!v1.some((v) => sameStr(v, mac))) return j({ error: "bad_signature" }, 400);
+  let ev; try { ev = JSON.parse(raw); } catch (_e) { return j({ error: "bad_json" }, 400); }
+  const db = svc(); if (!db) return j({ error: "config" }, 500);
+  const o = (ev && ev.data && ev.data.object) || {};
+  const typ = String(ev.type || "");
+  const evTs = Number(ev.created) || Math.floor(Date.now() / 1000);
+  const now = new Date().toISOString();
+  if (typ === "checkout.session.completed") {
+    const uid = String(o.client_reference_id || "");
+    if (/^[0-9a-f-]{36}$/.test(uid) && o.customer) {
+      const { error } = await db.from("billing_customers").upsert({ user_id: uid, customer: String(o.customer), email: (o.customer_details && o.customer_details.email) || null }, { onConflict: "user_id" });
+      if (error) { console.error("STRIPE cliente: " + error.message); return j({ error: "db" }, 500); }
+    }
+    if (o.customer && o.subscription && o.payment_status === "paid") {
+      await db.from("billing_subs").upsert({ customer: String(o.customer), sub: String(o.subscription), status: "active", ev_ts: evTs, updated_at: now }, { onConflict: "customer", ignoreDuplicates: true });
+    }
+  } else if (typ.indexOf("customer.subscription.") === 0 && o.customer) {
+    const it = o.items && o.items.data && o.items.data[0];
+    const pe = o.current_period_end || (it && it.current_period_end);
+    const iv = (it && it.price && it.price.recurring && it.price.recurring.interval) || (it && it.plan && it.plan.interval) || null;
+    const { data: old } = await db.from("billing_subs").select("ev_ts,sub").eq("customer", String(o.customer)).maybeSingle();
+    if (!old || !old.ev_ts || evTs >= Number(old.ev_ts) || old.sub !== String(o.id)) {
+      const { error } = await db.from("billing_subs").upsert({ customer: String(o.customer), sub: String(o.id), status: typ === "customer.subscription.deleted" ? "canceled" : String(o.status || ""), interval: iv,
+        period_end: pe ? new Date(Number(pe) * 1000).toISOString() : null, cancel_at_period_end: !!o.cancel_at_period_end, ev_ts: evTs, updated_at: now }, { onConflict: "customer" });
+      if (error) { console.error("STRIPE abbonamento: " + error.message); return j({ error: "db" }, 500); }
+    }
+  }
+  return j({ received: true });
+}
+
 async function handleAi(req) {
   const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json" } });
   const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
@@ -246,9 +314,12 @@ async function handleAi(req) {
   if (ue || !u || !u.user) return j({ error: "login" }, 401);
   let body;
   try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
+  if (body && body.plan) return j(await planFor(db, u.user));
   if (body && body.deleteAccount) {
     const uid = u.user.id;
-    for (const tb of ["push_subs", "reminders_sent", "quotes_pub", "fogli_state"]) {
+    const pl = await planFor(db, u.user);
+    if (pl.source === "sub" && pl.sub && !pl.sub.cancel && pl.sub.status !== "canceled") return j({ error: "active_sub" }, 409);
+    for (const tb of ["push_subs", "reminders_sent", "quotes_pub", "billing_customers", "billing_comp", "fogli_state"]) {
       const { error: te } = await db.from(tb).delete().eq("user_id", uid);
       if (te) { console.error("ELIMINA " + tb + ": " + te.message); return j({ error: "db" }, 500); }
     }
@@ -268,6 +339,8 @@ async function handleAi(req) {
       if (ue) { console.error("PREV pub: " + ue.message); return j({ error: "db" }, 500); }
       return j({ token: ex.token, status: "i" });
     }
+    const pl = await planFor(db, u.user);
+    if (pl.plan !== "pro" && pl.used >= FREE_QUOTES) return j({ error: "limit", used: pl.used, limit: FREE_QUOTES }, 402);
     const token = randTok();
     const { error: ie } = await db.from("quotes_pub").insert({ token, user_id: u.user.id, qid, data, status: "i", created_at: now, updated_at: now });
     if (ie) { console.error("PREV pub: " + ie.message); return j({ error: "db" }, 500); }
@@ -277,6 +350,7 @@ async function handleAi(req) {
     const feed = url.replace(/^https?:\/\//, "") + "/functions/v1/smooth-responder?cal=" + u.user.id + "." + (await calSig(u.user.id));
     return j({ webcal: "webcal://" + feed, https: "https://" + feed });
   }
+  if ((await planFor(db, u.user)).plan !== "pro") return j({ error: "pro" }, 402);
   const gk = (Deno.env.get("GEMINI_API_KEY") || "").trim();
   if (!gk) return j({ error: "not_configured" }, 503);
   const prompt = String((body && body.ai && body.ai.prompt) || "");
@@ -312,6 +386,7 @@ Deno.serve(async (req) => {
     if (qs.get("pq")) return await handleQuotePublic(req, qs.get("pq"));
     if (req.method === "GET") { const c = qs.get("cal"); if (c) return await handleCalFeed(c); return new Response("ok"); }
     if (req.headers.get("x-cron-secret")) return await handle(req);
+    if (req.headers.get("stripe-signature")) return await handleStripe(req);
     return await handleAi(req);
   } catch (e) {
     console.error("ERRORE send-reminders: " + (e && e.message ? e.message : String(e)));
