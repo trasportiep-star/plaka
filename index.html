@@ -620,6 +620,35 @@ section.hero{padding:0}
 .still .ch{position:relative;inset:auto;transform:none;opacity:1;visibility:visible;margin:0 auto 64px;left:auto;top:auto;bottom:auto;width:min(1080px,calc(100% - 40px))}
 .still .ntf{opacity:1;transform:none}
 footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px}footer .fnav a{color:var(--ink-2);text-decoration:none}footer .fnav a:hover{text-decoration:underline}
+/* installa l'app */
+.instl{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 0;background:none;border:0;font:700 15px/1.2 var(--body);color:var(--water-d);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.instl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.instl[hidden],.instb[hidden]{display:none!important}
+.ch .cta+.instl{display:flex}
+.instb{display:flex;align-items:center;gap:20px;margin-top:44px;padding:22px 24px;border-radius:20px;background:#12324A;box-shadow:inset 0 0 0 1px #2C4C66}
+.instb img{border-radius:16px;flex:none}
+.instb h3{margin:0 0 4px;font:700 21px/1.2 var(--display);color:#fff}
+.instb p{margin:0;color:#AFC3CF;font-size:15.5px}
+.instb div{flex:1}
+@media (max-width:640px){.instb{flex-direction:column;align-items:flex-start;text-align:left}.instb .btn{width:100%}}
+.ish{position:fixed;inset:0;z-index:200;display:flex;align-items:flex-end;justify-content:center}
+.ish[hidden]{display:none}
+.ish-bg{position:absolute;inset:0;background:rgba(10,30,45,.55);animation:ishf .2s ease}
+.ish-c{position:relative;width:100%;max-width:460px;background:#fff;color:var(--ink);border-radius:22px 22px 0 0;padding:22px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:ishu .28s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:640px){.ish{align-items:center}.ish-c{border-radius:22px}}
+.ish-x{position:absolute;top:10px;right:12px;width:40px;height:40px;border:0;background:none;font-size:28px;line-height:1;color:var(--ink-2);cursor:pointer}
+.ish-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}.ish-h img{border-radius:12px}
+.ish-h h3{margin:0;font:700 21px/1.2 var(--display)}
+.ish-s{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ish-s li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.4}
+.ish-s small{display:block;color:var(--ink-2);font-size:13.5px;margin-top:2px}
+.ish-i{width:36px;height:36px;flex:none;border-radius:10px;background:#E8F7F5;color:var(--water-d);display:grid;place-items:center;font-weight:800}
+.ish-i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ish-i.ok{background:var(--water);color:#fff}
+.ish-ok{display:none;margin:0;font-size:17px;font-weight:700;color:var(--water-d)}
+.ish.done .ish-s{display:none}.ish.done .ish-ok{display:block}
+.ish-n{margin:16px 0 0;color:var(--ink-2);font-size:14px}
+@keyframes ishu{from{transform:translateY(40px);opacity:0}}@keyframes ishf{from{opacity:0}}
 </style>
 </head>
 <body>
@@ -641,6 +670,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
       <h1 id="h1">L'app di lavoro per <em class="rot" id="rot">idraulici</em></h1>
       <p>Fai i preventivi e li mandi su WhatsApp, tieni i tuoi prezzi, il calendario dei lavori, le cose da fare e le scadenze. Sul telefono e sul computer, sempre allineati.</p>
       <div class="cta"><a class="btn go" href="app/?ref=sito-hero">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Salta l'intro</a></div>
+      <button type="button" class="instl" data-inst hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m-3-3 3 3 3-3"/></svg>Installa l'app sul telefono</button>
     </div>
     <div class="ch" data-s="1"><p class="lab">02 — Strumenti · 1 di 7</p><h2>Preventivi</h2><p>Dal tariffario al preventivo in due minuti. Lo mandi su WhatsApp, SMS o email e il cliente lo accetta online con un tocco.</p><ul class="tg"><li>PDF</li><li>Accettazione online</li><li>IVA 10% e 22%</li></ul><a class="tryl" href="app/?ref=sito-cap1">Provalo gratis</a></div>
     <div class="ch" data-s="2"><p class="lab">02 — Strumenti · 2 di 7</p><h2>Tariffario</h2><p>I prezzi di lavori e materiali divisi per categoria, con il margine di ogni voce. Li aumenti tutti in un colpo e con due tocchi crei il preventivo.</p><ul class="tg"><li>Margini</li><li>Categorie</li><li>+5% in un tocco</li></ul><a class="tryl" href="app/?ref=sito-cap2">Provalo gratis</a></div>
@@ -651,7 +681,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
     <div class="ch" data-s="7"><p class="lab">02 — Strumenti · 7 di 7</p><h2>Fogli di calcolo</h2><p>Tabelle con formule in italiano, grafici e calcoli dell'IVA. Apri e salvi i file Excel che già usi.</p><ul class="tg"><li>Formule</li><li>Grafici</li><li>Excel</li></ul><a class="tryl" href="app/?ref=sito-cap7">Provalo gratis</a></div>
     <div class="ch" data-s="8"><p class="lab">03 — Ovunque</p><h2>Lo scrivi in cantiere, <em>lo ritrovi in ufficio.</em></h2><p>Telefono, tablet e computer si aggiornano da soli in pochi secondi. Anche senza campo: Giornex sincronizza appena torna la rete.</p></div>
     <div class="ch" data-s="9"><p class="lab">04 — Il sì</p><h2>Il cliente accetta. <em>Tu lo sai subito.</em></h2><p>Il cliente apre il link, scrive il suo nome e accetta. A te arriva la notifica, ovunque tu sia.</p><div class="ntf" id="ntf"><i></i><div><b>Preventivo accettato!</b><span>Mario Rossi ha accettato il preventivo 2026-014, Sostituzione caldaia: 2.430,36 €</span></div><em>ora</em></div></div>
-    <div class="ch" data-s="10"><p class="lab">05 — Giornex</p><h2>Prova Giornex. <em>È gratis.</em></h2><p>Funziona su iPhone, Android e computer, senza installare nulla. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p><div class="cta"><a class="btn go" href="app/?ref=sito-intro">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Scopri di più</a></div>
+    <div class="ch" data-s="10"><p class="lab">05 — Giornex</p><h2>Prova Giornex. <em>È gratis.</em></h2><p>Funziona su iPhone, Android e computer, senza installare nulla. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p><div class="cta"><a class="btn go" href="app/?ref=sito-intro">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Scopri di più</a></div><button type="button" class="instl" data-inst hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m-3-3 3 3 3-3"/></svg>Installa l'app sul telefono</button>
       <div class="soci" id="soci" aria-live="polite"><b>Soci fondatori: Pro gratis per 3 mesi</b><p>I primi 100 artigiani che creano l'account hanno Giornex Pro gratis per 3 mesi, senza carta.<span id="sociN"></span></p><div class="meter" aria-hidden="true"><i id="sociM"></i></div></div>
     </div>
 
@@ -872,9 +902,30 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
       <li class="rv" style="--d:.16s"><h3>Avvisi dove sei</h3><p>Promemoria, scadenze e preventivi accettati ti arrivano come notifica su telefono e computer.</p></li>
       <li class="rv" style="--d:.24s"><h3>I dati restano tuoi</h3><p>Scarichi una copia di tutto quando vuoi, esporti i fogli in Excel e puoi cancellare l'account in ogni momento.</p></li>
     </ul>
+    <div class="instb rv" data-inst hidden>
+      <img src="/app/giornex-192.png" alt="" width="64" height="64">
+      <div><h3>Mettila sul telefono come un'app</h3><p>Un'icona sulla schermata Home, si apre a schermo intero e ti manda le notifiche. Niente App Store, niente da scaricare.</p></div>
+      <button type="button" class="btn go" data-inst-go>Installa Giornex</button>
+    </div>
   </div>
 </section>
 </main>
+<div class="ish" id="ish" hidden><div class="ish-bg" data-ish-x></div><div class="ish-c" role="dialog" aria-modal="true" aria-labelledby="ish-t">
+  <button type="button" class="ish-x" data-ish-x aria-label="Chiudi">&times;</button>
+  <div class="ish-h"><img src="/app/giornex-192.png" alt="" width="48" height="48"><h3 id="ish-t">Metti Giornex sul telefono</h3></div>
+  <ol class="ish-s" id="ish-ios">
+    <li><span class="ish-i"><svg viewBox="0 0 24 24"><path d="M12 3v12m-4-8 4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span><div>Tocca <b>Condividi</b>, il quadrato con la freccia in su. <small>In Safari su iOS 26 lo trovi toccando prima <b>···</b> in basso.</small></div></li>
+    <li><span class="ish-i"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span><div>Scorri e tocca <b>Aggiungi alla schermata Home</b>.</div></li>
+    <li><span class="ish-i ok">✓</span><div>Tocca <b>Aggiungi</b>. L'icona di Giornex compare tra le tue app.</div></li>
+  </ol>
+  <ol class="ish-s" id="ish-and">
+    <li><span class="ish-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg></span><div>Apri il menu del browser, i <b>tre puntini</b> in alto a destra.</div></li>
+    <li><span class="ish-i"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m-3-3 3 3 3-3"/></svg></span><div>Tocca <b>Installa app</b> oppure <b>Aggiungi a schermata Home</b>.</div></li>
+    <li><span class="ish-i ok">✓</span><div>Conferma. L'icona di Giornex compare tra le tue app.</div></li>
+  </ol>
+  <p class="ish-ok" id="ish-done">Fatto! Trovi Giornex tra le tue app: aprila dall'icona.</p>
+  <p class="ish-n">Si apre a schermo intero, come un'app normale, ed è sempre aggiornata.</p>
+</div></div>
 
 <footer><div class="wrap"><span>© 2026 Giornex, un servizio di Plaka di Plaka Euxhenjo, Via Valentina Zambra 12, Trento (TN), P.IVA 02785660222</span><span><a href="/privacy/">Privacy</a> · <a href="/cookie/">Cookie</a> · <a href="/termini/">Termini e condizioni</a> · <a href="mailto:info@giornex.com">info@giornex.com</a></span></div><div class="wrap"><nav class="fnav" aria-label="Giornex per mestiere"><a href="/app-preventivi/">App preventivi</a><a href="/app-preventivi-idraulico/">Idraulici</a><a href="/app-preventivi-elettricista/">Elettricisti</a><a href="/app-preventivi-imbianchino/">Imbianchini</a><a href="/app-preventivi-muratore/">Muratori</a><a href="/app-preventivi-piastrellista/">Piastrellisti</a><a href="/app-preventivi-falegname/">Falegnami</a><a href="/app-preventivi-giardiniere/">Giardinieri</a><a href="/app-preventivi-caldaie-condizionatori/">Caldaie e condizionatori</a><a href="/domande/">Domande frequenti</a></nav></div></footer>
 
@@ -937,7 +988,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
   function seqTop(){return seq.getBoundingClientRect().top+scrollY}
   function seqLen(){return seq.offsetHeight-innerHeight}
-  function goState(s){scrollTo({top:seqTop()+seqLen()*s/(K-1)+2,behavior:still?"auto":"smooth"})}
+  var gsT=-1,gsU=0;function goState(s){gsT=s;gsU=Date.now()+1600;scrollTo({top:seqTop()+seqLen()*s/(K-1)+2,behavior:still?"auto":"smooth"})}
   cbtn.forEach(function(b){b.addEventListener("click",function(){goState(+b.dataset.s)})});
   [].slice.call(document.querySelectorAll("[data-skip],#skip")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=$("strumenti"),d=document.documentElement,old=d.style.scrollBehavior;d.style.scrollBehavior="auto";var y=t.getBoundingClientRect().top+scrollY-hdr.offsetHeight+1;window.scrollTo({top:y,behavior:"instant"});d.style.scrollBehavior=old;setTimeout(function(){var y2=t.getBoundingClientRect().top+scrollY-hdr.offsetHeight+1;if(Math.abs(scrollY-y2)>4)window.scrollTo({top:y2,behavior:"instant"})},120)})});
   /* il mestiere che cambia nel titolo */
@@ -1088,12 +1139,52 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
   function tick(){if(!active)return;p+=(tp-p)*.12;if(Math.abs(tp-p)<.001)p=tp;texts();requestAnimationFrame(tick)}
   document.addEventListener("visibilitychange",function(){if(document.hidden){clear();state=-1}});
   readScroll();p=tp;
+  /* telefono: ogni gesto porta esattamente alla scena successiva (o precedente) e si ferma li */
+  if(matchMedia("(pointer:coarse)").matches){
+    var g={on:false,x:0,y:0,dir:0,done:false},tg=-1,until=0,rest=null;
+    var posOf=function(s){return seqTop()+seqLen()*s/(K-1)+2};
+    var cur=function(){if(Date.now()<gsU&&gsT>=0)return gsT;return Date.now()<until&&tg>=0?tg:clamp(Math.round(tp),0,K-1)};
+    var inSeq=function(){var y=scrollY-seqTop();return y>=-6&&y<=seqLen()+6};
+    var go=function(s){tg=s;until=Date.now()+950;scrollTo({top:posOf(s),behavior:"smooth"})};
+    window.gxGo=go;
+    addEventListener("touchstart",function(e){if(e.touches.length!==1){g.on=false;return}g.on=inSeq()&&!(e.target&&e.target.closest&&e.target.closest(".ish,input,textarea,select"));g.x=e.touches[0].clientX;g.y=e.touches[0].clientY;g.dir=0;g.done=false},{passive:true});
+    addEventListener("touchmove",function(e){if(!g.on)return;var t=e.touches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+      if(!g.dir){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;if(Math.abs(dx)>Math.abs(dy)){g.on=false;return}
+        var c=cur(),fw=dy<0;if(fw&&c>=K-1||!fw&&c<=0){g.on=false;return}g.dir=fw?1:-1}
+      if(e.cancelable)e.preventDefault();
+      if(!g.done&&Math.abs(dy)>26){g.done=true;go(clamp(cur()+g.dir,0,K-1))}},{passive:false});
+    addEventListener("touchend",function(){g.on=false},{passive:true});
+    addEventListener("touchcancel",function(){g.on=false},{passive:true});
+    /* se lo scorrimento libero si ferma a meta tra due scene, aggancia la piu vicina */
+    addEventListener("scroll",function(){clearTimeout(rest);rest=setTimeout(function(){if(g.on||Date.now()<until||Date.now()<gsU)return;var y=scrollY-seqTop(),L=seqLen();if(y<=3||y>=L-3)return;
+      var f=y/L*(K-1),s=Math.round(f);if(Math.abs(f-s)*L/(K-1)>4)go(s)},160)},{passive:true});
+  }
 })();
 </script>
 <script>
 (function(){var T=100;function set(n){var b=document.getElementById("soci");if(n<=0){b.hidden=true;var sp=document.getElementById("sociP");if(sp)sp.textContent="Ogni nuovo account parte con 14 giorni di Pro gratis, senza carta. Poi resti sul piano Gratis o scegli Pro.";var se=document.getElementById("sociE");if(se)se.textContent="Ci vogliono due minuti per provarla, e i primi 14 giorni di Pro sono gratis. Se non ti serve, chiudi la pagina e basta.";return}
 document.getElementById("sociN").textContent=" "+(n===1?"Resta 1 posto.":"Restano "+n+" posti.");document.getElementById("sociM").style.width=Math.max(4,Math.round((T-n)/T*100))+"%"}
 fetch("https://lfifvxxnvohzcfuwkroe.supabase.co/functions/v1/smooth-responder?soci=1").then(function(r){return r.ok?r.json():null}).then(function(j){if(j&&typeof j.left==="number"){T=j.total||100;set(j.left)}}).catch(function(){})})();
+</script>
+<script>
+/* installa l'app: Android e computer con un tocco, iPhone con la guida */
+(function(){
+  var std=false;try{std=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}if(std)return;
+  var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),and=/Android/.test(ua);
+  var dp=null,box=document.getElementById("ish"),done=false;
+  var els=function(){return[].slice.call(document.querySelectorAll("[data-inst]"))};
+  function vis(v){els().forEach(function(b){b.hidden=!v})}
+  function sheet(k){box.classList.toggle("done",k==="ok");document.getElementById("ish-ios").style.display=k==="ios"?"":"none";document.getElementById("ish-and").style.display=k==="and"?"":"none";box.hidden=false;var x=box.querySelector(".ish-x");if(x)x.focus()}
+  function close(){box.hidden=true}
+  [].slice.call(box.querySelectorAll("[data-ish-x]")).forEach(function(x){x.addEventListener("click",close)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close()});
+  async function go(){if(dp){var e=dp;dp=null;try{e.prompt();var r=await e.userChoice;if(r&&r.outcome==="accepted"){vis(false)}}catch(er){sheet(ios?"ios":"and")}return}sheet(ios?"ios":"and")}
+  els().forEach(function(b){(b.matches("[data-inst-go]")?b:(b.querySelector("[data-inst-go]")||b)).addEventListener("click",go)});
+  addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;if(!done)vis(true)});
+  addEventListener("appinstalled",function(){done=true;dp=null;vis(false);sheet("ok")});
+  if(ios||and)vis(true);
+  window.gxInstall=go;
+})();
 </script>
 </body>
 </html>
