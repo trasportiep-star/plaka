@@ -397,6 +397,9 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}input:focus,sel
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 a,button,input,select,textarea,label,[role=button]{touch-action:manipulation}
 @media (pointer:coarse){input,select,textarea{font-size:16px!important}}
+
+.aclg{margin:10px 0 0;font-size:12.5px;line-height:1.45;color:var(--mut,#5C7270)}.aclg a{color:inherit;text-decoration:underline}
+.aclinks{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin-top:12px;font-size:12.5px}.aclinks a{color:var(--mut,#5C7270)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 </defs></svg>
@@ -488,7 +491,7 @@ a,button,input,select,textarea,label,[role=button]{touch-action:manipulation}
 <label style="display:flex;gap:6px;align-items:center;color:var(--ink)"><input type="checkbox" id="tix3"> Festivi nazionali (anno in corso e prossimo)</label>
 <div class="row"><button class="gb" id="tixx">Chiudi</button><button class="pb" id="tixd">Scarica .ics</button></div></div></div>
 <div class="tdo" id="acm"><div class="box"><b id="acT">Accedi</b><div id="acI" style="font-size:13px;color:var(--mut);line-height:1.4"></div>
-<div id="acF"><input type="email" id="acE" placeholder="Email" autocomplete="email" autocapitalize="off" style="width:100%;margin-bottom:8px"><input type="password" id="acP" placeholder="Password (almeno 8 caratteri)" autocomplete="current-password" style="width:100%"><label class="acst"><input type="checkbox" id="acS" checked> Resta collegato su questo dispositivo</label></div>
+<div id="acF"><input type="email" id="acE" placeholder="Email" autocomplete="email" autocapitalize="off" style="width:100%;margin-bottom:8px"><input type="password" id="acP" placeholder="Password (almeno 8 caratteri)" autocomplete="current-password" style="width:100%"><label class="acst"><input type="checkbox" id="acS" checked> Resta collegato su questo dispositivo</label><p class="aclg">Creando l'account accetti i <a href="../termini/" target="_blank" rel="noopener">Termini e condizioni</a> e dichiari di aver letto l'<a href="../privacy/" target="_blank" rel="noopener">Informativa privacy</a>.</p></div>
 <div id="acM" style="font-size:13px"></div>
 <div class="row" id="acB"></div></div></div>
 <div id="cfm"><div class="box"><b>Formattazione condizionale</b><div id="cfl"></div>
@@ -1686,7 +1689,7 @@ acBtn(B,plPro()?(plMine()&&PL.source==="trial"?(PL.founder?"Socio fondatore: Pro
 acBtn(B,"La tua azienda e il tuo logo","gb",function(){$("#acm").style.display="none";azOpen()});if(plMine()&&PL.admin)acBtn(B,"Pannello di controllo","gb acadm",function(){location.href="../admin/"});acBtn(B,"Attiva notifiche su questo dispositivo","gb",function(){pushEnable()});acBtn(B,"Cambia password","gb",function(){if(!$("#acm .acpf"))acPassForm(B,"Nuova password")});
 acBtn(B,"Copia di sicurezza","gb",bkSave);acBtn(B,"Ripristina una copia","gb",bkLoad);
 acBtn(B,"Esci","gb",async function(){try{await SB.auth.signOut()}catch(e){}syStop();$("#acm").style.display="none"});
-var del=acBtn(B,"Elimina account","gb acdel",acDelete);acBtn(B,"Chiudi","pb",function(){$("#acm").style.display="none"})}
+var del=acBtn(B,"Elimina account","gb acdel",acDelete);acBtn(B,"Chiudi","pb",function(){$("#acm").style.display="none"});var lg=el("div","aclinks");[["Termini e condizioni","../termini/"],["Privacy","../privacy/"],["Cookie","../cookie/"],["Assistenza: info@giornex.com","mailto:info@giornex.com"]].forEach(function(x){var a=el("a",null,x[0]);a.href=x[1];if(x[1].charAt(0)!=="m"){a.target="_blank";a.rel="noopener"}lg.appendChild(a)});B.appendChild(lg)}
 else{$("#acT").textContent="Accedi";$("#acF").style.display="";I.textContent="Con l'account i tuoi dati si sincronizzano tra telefono e computer e ricevi i promemoria sul telefono.";
 acBtn(B,"Continua senza account","gb",function(){try{localStorage.setItem("plaka-skip","1")}catch(e){}$("#acm").style.display="none"});acBtn(B,"Crea account","gb",function(){acGo(true)});acBtn(B,"Accedi","pb",function(){acGo(false)});
 var x=el("div","acx");var fg=el("button","lnk","Password dimenticata?");fg.onclick=acForgot;x.appendChild(fg);B.parentNode.insertBefore(x,B.nextSibling)}
