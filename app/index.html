@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="it"><head><meta charset="utf-8"><title>Giornex</title><meta name="description" content="Giornex: fogli di calcolo, to-do, calendario, mezzi e scadenze, rubrica. Sincronizzato tra telefono e computer.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0FA697"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Giornex"><link rel="apple-touch-icon" sizes="180x180" href="giornex-180.png"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="icon" href="logo.svg" type="image/svg+xml">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
 @font-face {
   font-family:'Plus Jakarta Sans';
@@ -393,6 +393,10 @@ input,select,textarea{transition:border-color .2s,box-shadow .2s}input:focus,sel
 /* logo azienda riservato a Pro */
 .azlock{display:grid;gap:6px;padding:12px 14px;border-radius:14px;background:#FFF7E3;box-shadow:inset 0 0 0 1.5px #F2D38A;font-size:14px;line-height:1.4}
 .azlock .pb{justify-self:start;margin-top:4px}
+/* niente zoom con i tocchi: doppio tocco e pizzico disattivati, campi a 16px (iPhone ingrandisce i campi più piccoli) */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+a,button,input,select,textarea,label,[role=button]{touch-action:manipulation}
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 </defs></svg>
@@ -1228,6 +1232,15 @@ function libPdf(){return needLib(LIB_P).then(function(){return needLib(["vendor/
 function exportAs(x){var w=function(p,t){$("#st").textContent="Preparo "+t+"...";return p.then(function(){exportAs0(x)},function(){say("Non riesco a caricare la libreria "+t+": controlla la connessione.")})};
 if(x=="xlsx"&&!window.XLSX)return w(needLib(LIB_X),"Excel");if(x=="pdf"&&!(window.jspdf&&window.jspdf.jsPDF&&window.jspdf.jsPDF.API&&window.jspdf.jsPDF.API.autoTable))return w(libPdf(),"PDF");return exportAs0(x)}
 (function(){var pre=function(){needLib(LIB_X).then(libPdf).catch(function(){})};if(window.requestIdleCallback)requestIdleCallback(function(){setTimeout(pre,2500)});else setTimeout(pre,4000);var b=$("#bImp");if(b)b.addEventListener("click",function(){needLib(LIB_X).catch(function(){})})})();
+
+// ---- niente zoom: blocca il pizzico (iPhone) e il doppio tocco ----
+(function(){
+  ["gesturestart","gesturechange","gestureend"].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault()},{passive:false})});
+  document.addEventListener("touchmove",function(e){if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
+  // il doppio tocco lo blocca il CSS (touch-action: manipulation) senza rallentare i tocchi normali
+  // se per qualche motivo la pagina risulta ingrandita, torna normale
+  if(window.visualViewport){var fix=function(){if(visualViewport.scale>1.01){var m=document.querySelector('meta[name=viewport]');if(m){var c=m.content;m.content=c+",";m.content=c}}};visualViewport.addEventListener("resize",fix)}
+})();
 
 // ---- MEZZI E SCADENZE + RUBRICA (dati sincronizzati: m = {v: mezzi, s: scadenze}, r = rubrica)
 var SCK={as:"Assicurazione",rv:"Revisione",bo:"Bollo",tx:"Tasse e F24",ce:"Certificazione",co:"Contratto",ta:"Tachigrafo",tg:"Tagliando",pa:"Patente",cq:"CQC",ad:"ADR",al:"Altro"};
