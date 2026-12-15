@@ -4,7 +4,7 @@
  "description": "Preventivi su WhatsApp, tariffario, agenda e scadenze per artigiani.",
  "id": "/app/",
  "start_url": "/app/?src=home",
- "scope": "/",
+ "scope": "/app/",
  "display": "standalone",
  "background_color": "#0FA697",
  "theme_color": "#0FA697",
