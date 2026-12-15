@@ -361,14 +361,20 @@ section.hero{padding:0}
 .cnav button.on{background:var(--ink);color:#fff}.cnav button.on small{color:#7FE3D8}
 .cnav button:hover:not(.on){color:var(--ink)}
 .cpct{display:none;font:700 12.5px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--water-d);min-width:3em;text-align:right}
-.skip{display:none;border:0;cursor:pointer;border-radius:12px;padding:0 16px;min-height:40px;background:var(--water);color:#fff;font:700 14.5px/1 var(--body);white-space:nowrap}
-.skip:hover{background:var(--water-d)}
+.skip{display:none;border:0;cursor:pointer;border-radius:12px;padding:0 14px;min-height:40px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font:700 14px/1 var(--body);white-space:nowrap}
+.skip:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.skip .sk-s{display:none}
+.hcta{display:none;align-items:center;min-height:40px;padding:0 16px;border-radius:12px;background:var(--water);color:#fff;font:700 14.5px/1 var(--body);text-decoration:none;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(15,168,155,.7)}
+.hcta:hover{background:var(--water-d)}
+.top.inseq .hcta{display:inline-flex}
+.tryl{display:inline-flex;margin-top:16px;font:700 15.5px/1 var(--body);color:var(--water-d);text-decoration:underline;text-underline-offset:4px}
 .top.inseq .cnav{display:flex}.top.inseq .cpct{display:inline-block}.top.inseq .skip{display:inline-block}
 .top.inseq nav.main{display:none}
 @media (max-width:1020px){.cnav button:not(.on){display:none}.cpct{display:none!important}}
-@media (max-width:560px){.top.inseq .brand span{display:none}.cnav button{padding:8px 11px;font-size:13px}.skip{padding:0 12px;font-size:13.5px}}
+@media (max-width:560px){.top.inseq .brand span{display:none}.cnav button{padding:8px 11px;font-size:13px}.skip{padding:0 10px;font-size:13px}.skip .sk-l{display:none}.skip .sk-s{display:inline}.hcta{padding:0 12px;font-size:13.5px}}
+@media (max-width:360px){.top.inseq .cnav{display:none}}
 
-#seq{position:relative;height:880vh;padding:0;background:#fff}
+#seq{position:relative;height:600vh;padding:0;background:#fff}
 .gxpin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;margin-top:-64px;background-color:#fff;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px}
 .gxpin::before{content:"";position:absolute;top:0;bottom:0;left:max(20px,calc(50% - 560px - 28px));width:2px;background:rgba(229,72,77,.22)}
 .gxpin::after{content:"";position:absolute;inset:auto 0 0;height:90px;background:linear-gradient(transparent,#fff);pointer-events:none}
@@ -401,9 +407,17 @@ section.hero{padding:0}
 .gxvis{position:absolute;z-index:2;top:64px;bottom:0;right:max(10px,calc(50% - 580px));width:min(600px,50vw);display:grid;place-items:center}
 .gxvis{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
 .gxvis>*{grid-area:1/1;align-self:center;justify-self:center}
-.gx-ph{position:relative;width:300px;height:620px;border-radius:46px;background:#0E1B27;padding:11px;box-shadow:0 40px 80px -30px rgba(15,36,54,.5),0 0 0 1px rgba(15,36,54,.08);transform:scale(var(--s,1)) rotate(1.5deg);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.gx-ph.off{opacity:0;transform:scale(calc(var(--s,1)*.92)) rotate(1.5deg);pointer-events:none}
-.gxsync{width:100%;transition:opacity .5s,transform .6s;transform:scale(var(--s2,1))}
+.gxvis{perspective:1300px;perspective-origin:50% 40%}
+.gx-ph{position:relative;width:300px;height:620px;border-radius:46px;background:linear-gradient(135deg,#22384B,#0E1B27 30%,#0A141E);padding:11px;transform-style:preserve-3d;transform:scale(var(--s,1)) rotateY(var(--ry,-14deg)) rotateX(var(--rx,6deg)) rotateZ(1deg);transition:opacity .5s;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12),0 0 0 1px rgba(15,36,54,.15)}
+.gx-ph::before,.gx-ph::after{content:"";position:absolute;inset:0;border-radius:46px;pointer-events:none}
+.gx-ph::before{background:#0B1520;transform:translateZ(-9px)}
+.gx-ph::after{background:#060D14;transform:translateZ(-18px);box-shadow:0 60px 90px -20px rgba(15,36,54,.55),0 30px 40px -25px rgba(15,36,54,.5)}
+.gx-sc::after{content:"";position:absolute;inset:0;z-index:25;pointer-events:none;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 58%);background-size:260% 100%;background-position:var(--gl,50%) 0;mix-blend-mode:screen}
+.gx-ph.off{opacity:0;pointer-events:none}
+.gxsync{width:100%;transition:opacity .5s,transform .6s;transform:scale(var(--s2,1));transform-style:preserve-3d}
+.gxsync .sync{transform:rotateX(9deg) rotateY(-9deg);transform-style:preserve-3d}
+.gxsync .lap{transform:translateZ(-30px)}
+.gxsync .ph{transform:translateZ(60px) rotate(-3deg)}
 .gxsync.off{opacity:0;transform:scale(calc(var(--s2,1)*.94));pointer-events:none}
 .gx-sc{position:relative;height:100%;border-radius:36px;overflow:hidden;background:linear-gradient(180deg,#E2F4F1,#F3F8F7 46%);font:12.5px/1.35 var(--body);color:#15302E;-webkit-font-smoothing:antialiased}
 .gx-notch{position:absolute;top:9px;left:50%;transform:translateX(-50%);width:90px;height:25px;border-radius:14px;background:#0E1B27;z-index:12}
@@ -580,8 +594,6 @@ section.hero{padding:0}
 @media (max-width:820px){
   .gxpin::before{display:none}
   .gxvis{left:0;right:0;width:auto;top:64px;bottom:auto;height:var(--vh,52%)}
-  .gx-ph{transform:scale(var(--s,1))}
-  .gx-ph.off{transform:scale(calc(var(--s,1)*.92))}
   .ch{left:20px;right:20px;width:auto;top:auto;bottom:calc(22px + env(safe-area-inset-bottom));transform:none}
   .ch h1,.ch h2{font-size:clamp(32px,9.5vw,46px);margin-bottom:10px}
   .ch p{font-size:15.5px;line-height:1.45;margin-bottom:14px}
@@ -595,7 +607,7 @@ section.hero{padding:0}
   .gxpin::after{display:none}
 }
 @media (max-width:820px) and (max-height:700px){
-  .ch .tg{display:none}
+  .ch .tg,.ch .tryl{display:none}
   .ch h1,.ch h2{font-size:30px;margin-bottom:8px}
   .ch p{font-size:14.5px;line-height:1.4;margin-bottom:12px}
   .lab{margin-bottom:6px;font-size:12px}
@@ -614,7 +626,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Giornex, inizio pagina"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF8A5B"/></linearGradient><clipPath id="gc"><rect width="512" height="300"/></clipPath></defs><rect x="16" y="16" width="480" height="480" rx="120" fill="url(#gb)"/><g clip-path="url(#gc)"><circle cx="256" cy="300" r="112" fill="url(#gs)"/></g><g stroke-linecap="round" stroke="#fff" stroke-width="26"><line x1="112" y1="300" x2="400" y2="300"/><line x1="160" y1="352" x2="352" y2="352" opacity=".85"/><line x1="208" y1="404" x2="304" y2="404" opacity=".7"/></g></svg><span>Giornex</span></a>
-    <nav class="cnav" aria-label="Capitoli"><button data-s="0" class="on"><small>01</small>Per artigiani</button><button data-s="1"><small>02</small>Strumenti</button><button data-s="8"><small>03</small>Ovunque</button><button data-s="9"><small>04</small>Il sì</button><button data-s="10"><small>05</small>Prova</button></nav><span class="cpct" id="cpct">0%</span><button class="skip" id="skip">Salta intro</button>
+    <nav class="cnav" aria-label="Capitoli"><button data-s="0" class="on"><small>01</small>Per artigiani</button><button data-s="1"><small>02</small>Strumenti</button><button data-s="8"><small>03</small>Ovunque</button><button data-s="9"><small>04</small>Il sì</button><button data-s="10"><small>05</small>Prova</button></nav><span class="cpct" id="cpct">0%</span><button class="skip" id="skip"><span class="sk-l">Salta intro</span><span class="sk-s">Salta</span></button><a class="hcta" href="app/?ref=sito-barra">Prova gratis</a>
     <nav class="main" aria-label="Sezioni"><a href="#strumenti">Cosa fa</a><a href="#ovunque">Sincronizzazione</a><a class="btn go" href="app/?ref=sito">Apri Giornex</a></nav>
   </div>
 </header>
@@ -630,13 +642,13 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
       <p>Fai i preventivi e li mandi su WhatsApp, tieni i tuoi prezzi, il calendario dei lavori, le cose da fare e le scadenze. Sul telefono e sul computer, sempre allineati.</p>
       <div class="cta"><a class="btn go" href="app/?ref=sito-hero">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Salta l'intro</a></div>
     </div>
-    <div class="ch" data-s="1"><p class="lab">02 — Strumenti · 1 di 7</p><h2>Preventivi</h2><p>Dal tariffario al preventivo in due minuti. Lo mandi su WhatsApp, SMS o email e il cliente lo accetta online con un tocco.</p><ul class="tg"><li>PDF</li><li>Accettazione online</li><li>IVA 10% e 22%</li></ul></div>
-    <div class="ch" data-s="2"><p class="lab">02 — Strumenti · 2 di 7</p><h2>Tariffario</h2><p>I prezzi di lavori e materiali divisi per categoria, con il margine di ogni voce. Li aumenti tutti in un colpo e con due tocchi crei il preventivo.</p><ul class="tg"><li>Margini</li><li>Categorie</li><li>+5% in un tocco</li></ul></div>
-    <div class="ch" data-s="3"><p class="lab">02 — Strumenti · 3 di 7</p><h2>Calendario</h2><p>Tocchi il giorno, scrivi l'appuntamento ed è fatto. Festivi nazionali già segnati, e quando hai finito lo spunti come fatto.</p><ul class="tg"><li>Mese e anno</li><li>Festivi</li><li>Calendario del telefono</li></ul></div>
-    <div class="ch" data-s="4"><p class="lab">02 — Strumenti · 4 di 7</p><h2>To-do</h2><p>Scrivi come parli: «chiamare Rossi domani alle 15». Giornex capisce giorno e ora e ti avvisa con la suoneria.</p><ul class="tg"><li>Promemoria</li><li>Priorità</li><li>Ripetizioni</li></ul></div>
-    <div class="ch" data-s="5"><p class="lab">02 — Strumenti · 5 di 7</p><h2>Scadenze</h2><p>Assicurazione e revisione del furgone, F24, certificazioni: ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso.</p><ul class="tg"><li>Notifiche</li><li>Furgone</li><li>Tasse</li></ul></div>
-    <div class="ch" data-s="6"><p class="lab">02 — Strumenti · 6 di 7</p><h2>Rubrica</h2><p>Clienti, fornitori e corrieri in un posto solo. Li trovi in un attimo e li chiami, scrivi su WhatsApp o apri la mappa con un tocco.</p><ul class="tg"><li>Chiama</li><li>WhatsApp</li><li>Mappa</li></ul></div>
-    <div class="ch" data-s="7"><p class="lab">02 — Strumenti · 7 di 7</p><h2>Fogli di calcolo</h2><p>Tabelle con formule in italiano, grafici e calcoli dell'IVA. Apri e salvi i file Excel che già usi.</p><ul class="tg"><li>Formule</li><li>Grafici</li><li>Excel</li></ul></div>
+    <div class="ch" data-s="1"><p class="lab">02 — Strumenti · 1 di 7</p><h2>Preventivi</h2><p>Dal tariffario al preventivo in due minuti. Lo mandi su WhatsApp, SMS o email e il cliente lo accetta online con un tocco.</p><ul class="tg"><li>PDF</li><li>Accettazione online</li><li>IVA 10% e 22%</li></ul><a class="tryl" href="app/?ref=sito-cap1">Provalo gratis</a></div>
+    <div class="ch" data-s="2"><p class="lab">02 — Strumenti · 2 di 7</p><h2>Tariffario</h2><p>I prezzi di lavori e materiali divisi per categoria, con il margine di ogni voce. Li aumenti tutti in un colpo e con due tocchi crei il preventivo.</p><ul class="tg"><li>Margini</li><li>Categorie</li><li>+5% in un tocco</li></ul><a class="tryl" href="app/?ref=sito-cap2">Provalo gratis</a></div>
+    <div class="ch" data-s="3"><p class="lab">02 — Strumenti · 3 di 7</p><h2>Calendario</h2><p>Tocchi il giorno, scrivi l'appuntamento ed è fatto. Festivi nazionali già segnati, e quando hai finito lo spunti come fatto.</p><ul class="tg"><li>Mese e anno</li><li>Festivi</li><li>Calendario del telefono</li></ul><a class="tryl" href="app/?ref=sito-cap3">Provalo gratis</a></div>
+    <div class="ch" data-s="4"><p class="lab">02 — Strumenti · 4 di 7</p><h2>To-do</h2><p>Scrivi come parli: «chiamare Rossi domani alle 15». Giornex capisce giorno e ora e ti avvisa con la suoneria.</p><ul class="tg"><li>Promemoria</li><li>Priorità</li><li>Ripetizioni</li></ul><a class="tryl" href="app/?ref=sito-cap4">Provalo gratis</a></div>
+    <div class="ch" data-s="5"><p class="lab">02 — Strumenti · 5 di 7</p><h2>Scadenze</h2><p>Assicurazione e revisione del furgone, F24, certificazioni: ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso.</p><ul class="tg"><li>Notifiche</li><li>Furgone</li><li>Tasse</li></ul><a class="tryl" href="app/?ref=sito-cap5">Provalo gratis</a></div>
+    <div class="ch" data-s="6"><p class="lab">02 — Strumenti · 6 di 7</p><h2>Rubrica</h2><p>Clienti, fornitori e corrieri in un posto solo. Li trovi in un attimo e li chiami, scrivi su WhatsApp o apri la mappa con un tocco.</p><ul class="tg"><li>Chiama</li><li>WhatsApp</li><li>Mappa</li></ul><a class="tryl" href="app/?ref=sito-cap6">Provalo gratis</a></div>
+    <div class="ch" data-s="7"><p class="lab">02 — Strumenti · 7 di 7</p><h2>Fogli di calcolo</h2><p>Tabelle con formule in italiano, grafici e calcoli dell'IVA. Apri e salvi i file Excel che già usi.</p><ul class="tg"><li>Formule</li><li>Grafici</li><li>Excel</li></ul><a class="tryl" href="app/?ref=sito-cap7">Provalo gratis</a></div>
     <div class="ch" data-s="8"><p class="lab">03 — Ovunque</p><h2>Lo scrivi in cantiere, <em>lo ritrovi in ufficio.</em></h2><p>Telefono, tablet e computer si aggiornano da soli in pochi secondi. Anche senza campo: Giornex sincronizza appena torna la rete.</p></div>
     <div class="ch" data-s="9"><p class="lab">04 — Il sì</p><h2>Il cliente accetta. <em>Tu lo sai subito.</em></h2><p>Il cliente apre il link, scrive il suo nome e accetta. A te arriva la notifica, ovunque tu sia.</p><div class="ntf" id="ntf"><i></i><div><b>Preventivo accettato!</b><span>Mario Rossi ha accettato il preventivo 2026-014, Sostituzione caldaia: 2.430,36 €</span></div><em>ora</em></div></div>
     <div class="ch" data-s="10"><p class="lab">05 — Giornex</p><h2>Prova Giornex. <em>È gratis.</em></h2><p>Funziona su iPhone, Android e computer, senza installare nulla. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p><div class="cta"><a class="btn go" href="app/?ref=sito-intro">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Scopri di più</a></div>
@@ -927,7 +939,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
   function seqLen(){return seq.offsetHeight-innerHeight}
   function goState(s){scrollTo({top:seqTop()+seqLen()*s/(K-1)+2,behavior:still?"auto":"smooth"})}
   cbtn.forEach(function(b){b.addEventListener("click",function(){goState(+b.dataset.s)})});
-  [].slice.call(document.querySelectorAll("[data-skip],#skip")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=$("strumenti");scrollTo({top:t.getBoundingClientRect().top+scrollY-60,behavior:still?"auto":"smooth"})})});
+  [].slice.call(document.querySelectorAll("[data-skip],#skip")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=$("strumenti"),d=document.documentElement,old=d.style.scrollBehavior;d.style.scrollBehavior="auto";var y=t.getBoundingClientRect().top+scrollY-hdr.offsetHeight+1;window.scrollTo({top:y,behavior:"instant"});d.style.scrollBehavior=old;setTimeout(function(){var y2=t.getBoundingClientRect().top+scrollY-hdr.offsetHeight+1;if(Math.abs(scrollY-y2)>4)window.scrollTo({top:y2,behavior:"instant"})},120)})});
   /* il mestiere che cambia nel titolo */
   (function(){var W=["idraulici","elettricisti","imbianchini","muratori","falegnami","piastrellisti","serramentisti","giardinieri"],k=0,el=$("rot");if(!el||still)return;
     setInterval(function(){if(document.hidden)return;el.classList.add("out");setTimeout(function(){k=(k+1)%W.length;el.textContent=W[k];el.classList.remove("out")},350)},1900)})();
@@ -936,11 +948,18 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
   /* ---- misure ---- */
   var ph=$("gxph"),vis=seq.querySelector(".gxvis"),syncw=$("gxsync");
   var fitState=0;
-  function fit(){var w=innerWidth,h=innerHeight,mob=w<=820,vh,s;
-    if(mob){var c=chs[fitState]||chs[0];vh=Math.max(190,h-64-c.offsetHeight-30);vis.style.setProperty("--vh",vh+"px");s=Math.min(1,(vh-12)/640,(w-40)/320)}
+  var pinEl=document.getElementById("pin");
+  function fit(){var w=innerWidth,h=pinEl.clientHeight||innerHeight,mob=w<=820,vh,s;
+    if(mob){var c=chs[fitState]||chs[0];vh=Math.max(190,h-64-c.offsetHeight-38);vis.style.setProperty("--vh",vh+"px");s=Math.min(1,(vh-24)/680,(w-48)/330)}
     else{vis.style.removeProperty("--vh");s=Math.min(1,(h-64-36)/640,vis.clientWidth/330)}
     ph.style.setProperty("--s",s.toFixed(3));syncw.style.setProperty("--s2",mob?Math.min(1,(vh-10)/(w*.76+72)).toFixed(3):"1")}
-  fit();addEventListener("resize",fit);
+  fit();addEventListener("resize",fit);if(window.visualViewport)visualViewport.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  /* rotazione 3D del telefono: ondeggia piano e "gira" a ogni capitolo */
+  var ry=-14,rx=6,kick=0,kv=0,t0=performance.now();
+  function spin(now){if(!active){requestAnimationFrame(spin);return}var t=(now-t0)/1000,mob=innerWidth<=820;
+    kv+=(-kick*.06)-kv*.12;kick+=kv;var base=mob?-8:-16;var tr=base+Math.sin(t*.6)*5+kick,txr=(mob?4:6)+Math.cos(t*.45)*2.2;
+    ry+=(tr-ry)*.15;rx+=(txr-rx)*.15;ph.style.setProperty("--ry",ry.toFixed(2)+"deg");ph.style.setProperty("--rx",rx.toFixed(2)+"deg");ph.style.setProperty("--gl",(50+ry*2.2).toFixed(1)+"%");requestAnimationFrame(spin)}
+  requestAnimationFrame(spin);
 
   /* ---- utilita' per le animazioni ---- */
   var sc=$("gxsc"),fg=$("gxfg"),scr=[].slice.call(sc.querySelectorAll(".gx-s")),nav=[].slice.call($("gxnav").children),push=$("gxpush");
@@ -950,7 +969,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
   function clear(){T.forEach(clearTimeout);T=[];run++}
   function q(s,root){return(root||sc).querySelector(s)}
   function qa(s,root){return[].slice.call((root||sc).querySelectorAll(s))}
-  function tap(el){if(!el)return;var a=sc.getBoundingClientRect(),b=el.getBoundingClientRect(),k=a.width/sc.offsetWidth||1;
+  function tap(el){if(!el)return;var x=el.offsetWidth/2,y=el.offsetHeight/2,e=el;while(e&&e!==sc){x+=e.offsetLeft;y+=e.offsetTop;e=e.offsetParent}fg.style.left=x+"px";fg.style.top=y+"px";fg.classList.remove("t");void fg.offsetWidth;fg.classList.add("t");if(el.classList.contains("gx-btn")||el.classList.contains("gx-mini")||el.classList.contains("gx-opt")){el.classList.add("press");setTimeout(function(){el.classList.remove("press")},220)}return;var a=sc.getBoundingClientRect(),b=el.getBoundingClientRect(),k=a.width/sc.offsetWidth||1;
     fg.style.left=((b.left+b.width/2-a.left)/k)+"px";fg.style.top=((b.top+b.height/2-a.top)/k)+"px";fg.classList.remove("t");void fg.offsetWidth;fg.classList.add("t");
     if(el.classList.contains("gx-btn")||el.classList.contains("gx-mini")||el.classList.contains("gx-opt")){el.classList.add("press");setTimeout(function(){el.classList.remove("press")},220)}}
   function type(el,txt,sp,done){if(!el)return;el.classList.add("f");el.innerHTML="";var s=document.createElement("span"),c=document.createElement("i");c.className="gx-car";el.appendChild(s);el.appendChild(c);var i=0,r=run;
@@ -1047,7 +1066,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
 
   /* quale schermo per ogni capitolo */
   var VIEW=[0,1,2,3,4,5,6,7,"sync",9,0];
-  function show(state){var vw=VIEW[state];fitState=state;fit();
+  function show(state){var vw=VIEW[state];fitState=state;fit();kick=state%2?26:-26;
     if(vw==="sync"){ph.classList.add("off");syncw.classList.remove("off");clear();if(window.gxSync)gxSync.play();return}
     if(window.gxSync)gxSync.stop();syncw.classList.add("off");ph.classList.remove("off");
     clear();push.classList.remove("in");
@@ -1062,7 +1081,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
     var on=y>-innerHeight&&y<L+innerHeight;if(on!==active){active=on;if(!on){clear();state=-1;if(window.gxSync)gxSync.stop()}else tick()}}
   addEventListener("scroll",readScroll,{passive:true});
   function texts(){chs.forEach(function(c,i){var d=p-i,a=clamp(1-(Math.abs(d)-.14)/.3,0,1);c.style.opacity=a;c.style.visibility=a>.01?"visible":"hidden";c.style.pointerEvents=a>.6?"auto":"none";
-      c.style.transform=(innerWidth>820?"translateY(-50%) ":"")+"translateY("+(-d*40).toFixed(1)+"px)"});
+      c.style.transform=innerWidth>820?"translateY(-50%) translateY("+(-d*40).toFixed(1)+"px)":"translateY("+(Math.abs(d)*30).toFixed(1)+"px)"});
     var s=clamp(Math.round(p),0,K-1),ch=CHAP[s];cbtn.forEach(function(b,i){b.classList.toggle("on",i===ch)});gn.textContent=CHN[ch];
     var tot=Math.round(p/(K-1)*100);pct.textContent=tot+"%";sbl.textContent="CAPITOLO "+CHN[ch];sbb.style.width=tot+"%";hint.style.opacity=p<.15?1:0;
     var ns=clamp(Math.round(tp),0,K-1);if(ns!==state&&!document.hidden){state=ns;show(ns)}}
