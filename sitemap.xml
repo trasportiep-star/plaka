@@ -1,4 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://giornex.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://giornex.com/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
+  <url><loc>https://giornex.com/app-preventivi/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://giornex.com/app-preventivi-idraulico/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://giornex.com/app-preventivi-elettricista/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://giornex.com/app-preventivi-imbianchino/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://giornex.com/app-preventivi-muratore/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://giornex.com/app-preventivi-piastrellista/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://giornex.com/app-preventivi-falegname/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://giornex.com/app-preventivi-giardiniere/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://giornex.com/app-preventivi-caldaie-condizionatori/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+  <url><loc>https://giornex.com/domande/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
 </urlset>
