@@ -425,6 +425,30 @@ a,button,input,select,textarea,label,[role=button]{touch-action:manipulation}
 .cd.fe .ev.nt{background:#fff;color:#c00}
 .cd .mo{font-size:9px;line-height:1.1}
 }
+/* fogli: tavolozza dei colori */
+.palb{position:relative}.palb.on{background:var(--hd)!important;box-shadow:inset 0 0 0 1.5px #0FA89B}
+.palp{position:fixed;z-index:60;width:256px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px #0003;padding:12px;animation:palin .14s ease-out}
+@keyframes palin{from{opacity:0;transform:translateY(-4px)}}
+.palh{display:flex;align-items:center;gap:8px;margin-bottom:10px}.palh b{flex:1;font-size:14px}
+.palx{width:32px;height:32px;border:0;border-radius:8px;background:var(--hd);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.palg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.palg .sw{aspect-ratio:1;min-height:40px;border-radius:10px;border:1px solid #0002;cursor:pointer;font:700 18px/1 inherit;background:var(--bg)}
+.palg .sw:hover,.palg .sw:focus-visible{outline:2.5px solid #0FA89B;outline-offset:2px}
+.palr{display:flex;gap:8px;margin-top:10px}.palr .gb{flex:1;padding:9px 8px;font-size:13px}
+/* fogli: grafici */
+#cp .cc{padding:12px;border-radius:12px}
+#cp .ch b{font-size:13.5px}
+.chd{background:transparent;border:1px solid var(--line);border-radius:8px;padding:5px 10px;cursor:pointer;color:var(--ink);font-size:13px}
+.cht{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0}
+.chb{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);cursor:pointer;font-size:12px;font-weight:600}
+.chb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.chb.on{border-color:#0FA89B;background:#E7F6F4;color:#0B8378}
+.chb:hover{border-color:#0FA89B}
+.chs{background:var(--panel);border-radius:10px}
+.chf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.chf .gb{padding:7px 10px;font-size:13px}.chf small{color:var(--mut);font-size:12px}
+.cc.chnw{animation:chnw 1.4s ease}@keyframes chnw{from{box-shadow:0 0 0 3px #0FA89B}}
+.chv p{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){.palp,.cc.chnw{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 </defs></svg>
@@ -1197,7 +1221,7 @@ if("serviceWorker"in navigator)navigator.serviceWorker.addEventListener("message
 $("#tdnb").onclick=function(){pushEnable()};
 // ---- avvio account
 // "Resta collegato": se tolto, l'accesso vale finché l'app resta aperta
-var STAND=false;try{STAND=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||/[?&]src=home/.test(location.search)}catch(e){}
+var STAND=false;try{STAND=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true||/[?&](src=home|accedi=1)/.test(location.search)}catch(e){}
 function acStay(){var k=true;try{k=$("#acS").checked}catch(e){}try{if(k)localStorage.removeItem("gx-nostay");else{localStorage.setItem("gx-nostay","1");sessionStorage.setItem("gx-alive","1")}}catch(e){}}
 function acStayExpired(){try{return localStorage.getItem("gx-nostay")==="1"&&!sessionStorage.getItem("gx-alive")}catch(e){return false}}
 (function(){try{if(!window.supabase||!CFG.url||!CFG.anon)return;SB=supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
@@ -1336,6 +1360,53 @@ g2.addEventListener("touchmove",function(e){var p=e.touches[0];if(!lp.on){if(Mat
 var h=document.elementFromPoint(p.clientX,p.clientY),td=h&&h.closest&&h.closest("#g td");if(td)sel(+td.dataset.r,+td.dataset.c,true)},{passive:false});
 var end=function(e){clearTimeout(lp.t);if(lp.on){lp.on=false;g2.classList.remove("lpsel");if(e.cancelable)e.preventDefault();e.stopPropagation()}};
 g2.addEventListener("touchend",end,true);g2.addEventListener("touchcancel",end,true)})();
+
+// ---- FOGLI: colori a portata di mano e grafici che cambiano forma con un tocco
+var PALT=[["#1B1B1F","Nero"],["#D92D20","Rosso"],["#EA580C","Arancio"],["#CA8A04","Ocra"],["#16A34A","Verde"],["#0B8378","Verde acqua"],["#2563EB","Blu"],["#7C3AED","Viola"],["#DB2777","Rosa"],["#6B7280","Grigio"]];
+var PALB=[["#FFF2A8","Giallo"],["#FFE0B8","Arancio"],["#FAD4DC","Rosa"],["#E5DAFB","Viola"],["#CFE6FB","Azzurro"],["#CDEFD5","Verde"],["#D5F3EF","Verde acqua"],["#E6E9ED","Grigio"],["#F6C343","Giallo forte"],["#FCA5A5","Rosso chiaro"]];
+var PAL={el:null,kind:null,pass:false};
+function palClose(){if(PAL.el){PAL.el.remove();PAL.el=null;PAL.kind=null}document.querySelectorAll(".palb.on").forEach(function(b){b.classList.remove("on")})}
+function palSet(kind,v){var k=kind=="t"?"col":"bg";styl(function(x){if(v)x[k]=v;else delete x[k]});var lb=kind=="t"?$("#cT").closest("label"):$("#cB").closest("label"),sp=lb&&lb.querySelector("span");if(sp&&v){if(kind=="t")sp.style.borderBottomColor=v;else sp.style.background=v}try{if(v)localStorage.setItem("plaka-pal-"+kind,v)}catch(e){}}
+function palOpen(lb,kind){if(PAL.kind==kind){palClose();return}palClose();lb.classList.add("on");
+var p=el("div","palp");p.setAttribute("role","dialog");p.setAttribute("aria-label",kind=="t"?"Colore del testo":"Colore di evidenziazione");
+var h=el("div","palh");h.appendChild(el("b",null,kind=="t"?"Colore del testo":"Evidenzia le celle"));var x=el("button","palx","×");x.type="button";x.title="Chiudi";x.onclick=palClose;h.appendChild(x);p.appendChild(h);
+var g=el("div","palg");(kind=="t"?PALT:PALB).forEach(function(c){var b=el("button","sw",kind=="t"?"A":"");b.type="button";b.title=c[1];b.setAttribute("aria-label",c[1]);if(kind=="t"){b.style.color=c[0]}else b.style.background=c[0];b.onclick=function(){palSet(kind,c[0]);palClose()};g.appendChild(b)});p.appendChild(g);
+var r=el("div","palr"),no=el("button","gb",kind=="t"?"Colore normale":"Nessun colore");no.type="button";no.onclick=function(){palSet(kind,"");palClose()};
+var mo=el("button","gb","Altro colore...");mo.type="button";mo.onclick=function(){var inp=kind=="t"?$("#cT"):$("#cB");palClose();PAL.pass=true;inp.click()};r.appendChild(no);r.appendChild(mo);p.appendChild(r);
+document.body.appendChild(p);PAL.el=p;PAL.kind=kind;
+var a=lb.getBoundingClientRect(),w=p.offsetWidth,left=Math.max(8,Math.min(innerWidth-w-8,a.left-8));p.style.left=left+"px";p.style.top=Math.min(innerHeight-p.offsetHeight-8,a.bottom+6)+"px";
+var f=p.querySelector(".sw");if(f)f.focus()}
+(function(){[["t","#cT"],["b","#cB"]].forEach(function(z){var inp=$(z[1]);if(!inp)return;var lb=inp.closest("label");if(!lb)return;lb.classList.add("palb");lb.tabIndex=0;lb.setAttribute("role","button");
+try{var last=localStorage.getItem("plaka-pal-"+z[0]),sp=lb.querySelector("span");if(last&&sp){if(z[0]=="t")sp.style.borderBottomColor=last;else sp.style.background=last}}catch(e){}
+lb.addEventListener("click",function(e){if(PAL.pass){PAL.pass=false;return}e.preventDefault();palOpen(lb,z[0])},true);
+lb.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();palOpen(lb,z[0])}})});
+document.addEventListener("pointerdown",function(e){if(PAL.el&&!e.target.closest(".palp")&&!e.target.closest(".palb"))palClose()},true);
+document.addEventListener("keydown",function(e){if(e.key=="Escape"&&PAL.el){palClose();e.stopPropagation()}},true);
+addEventListener("resize",palClose);var tb=$("#tbar");if(tb)tb.addEventListener("scroll",palClose,{passive:true})})();
+
+// grafici: tipo scelto con un tocco, dati presi dalla selezione, aggiornati da soli quando cambiano i calcoli
+var CHI={pie:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5V12l7.4 4.2"/></svg>',donut:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 3.5V8"/></svg>',bar:'<svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20V10M20 20V4M3 20.5h18"/></svg>',line:'<svg viewBox="0 0 24 24"><path d="M3 18l5-6 4 3 4-7 5 4"/><path d="M3 20.5h18"/></svg>'};
+var CHNEW=-1;
+renderCharts=function(){var p=$("#cp");if(!p.classList.contains("on"))return;p.textContent="";
+var hd=el("div","ph");hd.appendChild(el("b",null,"Grafici"));var cl=el("button",null,"Chiudi");cl.dataset.close="1";hd.appendChild(cl);p.appendChild(hd);
+if(!CH.length){var e0=el("div","cc chv");e0.appendChild(el("p",null,"Nessun grafico ancora."));e0.appendChild(el("p",null,"Seleziona i dati: nella prima colonna le etichette (es. i mesi), nelle altre i numeri. Poi scegli la forma:"));var ch0=el("div","cht");TYP.forEach(function(o){var b=el("button","chb");b.dataset.new=o[0];b.innerHTML=CHI[o[0]]||"";b.appendChild(el("span",null,o[1]));ch0.appendChild(b)});e0.appendChild(ch0);p.appendChild(e0);return}
+CH.forEach(function(c,i){var card=el("div","cc"+(i===CHNEW?" chnw":""));card.dataset.i=i;
+var top=el("div","ch");top.appendChild(el("b",null,"Grafico "+(i+1)+" - "+c.r));var dl=el("button","chd","Elimina");dl.dataset.del="1";dl.title="Elimina questo grafico";top.appendChild(dl);card.appendChild(top);
+var t=el("div","cht");t.setAttribute("role","radiogroup");t.setAttribute("aria-label","Forma del grafico");TYP.forEach(function(o){var b=el("button","chb"+(o[0]==c.t?" on":""));b.dataset.t=o[0];b.setAttribute("role","radio");b.setAttribute("aria-checked",o[0]==c.t?"true":"false");b.innerHTML=CHI[o[0]]||"";b.appendChild(el("span",null,o[1]));t.appendChild(b)});card.appendChild(t);
+var sv=el("div","chs");sv.innerHTML=chSVG(c);card.appendChild(sv);
+var ft=el("div","chf");var us=el("button","gb","Usa le celle selezionate");us.dataset.use="1";us.title="Prende i dati dalle celle che hai selezionato adesso";ft.appendChild(us);ft.appendChild(el("small",null,"Si aggiorna da solo quando cambi i numeri"));card.appendChild(ft);
+p.appendChild(card)});
+if(CHNEW>=0){var nw=p.querySelector('.cc[data-i="'+CHNEW+'"]');if(nw&&nw.scrollIntoView)nw.scrollIntoView({block:"nearest",behavior:"smooth"});CHNEW=-1}};
+function chAdd(t){var q=rng();if(q.r1==q.r2&&q.c1==q.c2){$("#st").textContent="Seleziona prima i dati (etichette e numeri), poi scegli il grafico";$("#cp").classList.add("on");renderCharts();return}
+CH.push({t:t,r:id(q.r1,q.c1)+":"+id(q.r2,q.c2)});CHNEW=CH.length-1;$("#cp").classList.add("on");renderCharts();saveX()}
+$("#cp").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;e.stopPropagation();e.preventDefault();
+if(b.dataset.close){$("#cp").classList.remove("on");return}
+if(b.dataset.new){chAdd(b.dataset.new);return}
+var c=b.closest(".cc");if(!c||c.dataset.i==null)return;var i=+c.dataset.i;
+if(b.dataset.t){CH[i].t=b.dataset.t;saveX();renderCharts();return}
+if(b.dataset.del){CH.splice(i,1);saveX();renderCharts();return}
+if(b.dataset.use){var q=rng();if(q.r1==q.r2&&q.c1==q.c2){$("#st").textContent="Seleziona prima le celle con i dati";return}CH[i].r=id(q.r1,q.c1)+":"+id(q.r2,q.c2);saveX();renderCharts()}},true);
+(function(){var s=$("#chs");if(!s)return;var n=s.cloneNode(true);s.parentNode.replaceChild(n,s);n.addEventListener("change",function(){var t=this.value;this.value="";if(t)chAdd(t)})})();
 
 // ---- MEZZI E SCADENZE + RUBRICA (dati sincronizzati: m = {v: mezzi, s: scadenze}, r = rubrica)
 var SCK={as:"Assicurazione",rv:"Revisione",bo:"Bollo",tx:"Tasse e F24",ce:"Certificazione",co:"Contratto",ta:"Tachigrafo",tg:"Tagliando",pa:"Patente",cq:"CQC",ad:"ADR",al:"Altro"};

@@ -528,6 +528,11 @@ section.hero{padding:0}
 .gx-cal .d i{position:absolute;left:3px;right:3px;height:5px;border-radius:3px;background:#2A7FD4;animation:gxn .5s cubic-bezier(.2,.9,.3,1.25)}
 .gx-cal .d i.b{bottom:4px}.gx-cal .d i.g{bottom:11px;background:#17A866}
 .gx-cal .d i.done{opacity:.35}
+.gx-cal .d i.n{top:3px;bottom:auto;left:auto;right:3px;width:7px;height:7px;border-radius:2px;background:#F6C343}
+.gx-evs li.nt{background:#FFF6D6;border-left-color:#F0B429;color:#6B4A00;font-style:italic;font-weight:600}
+.gx-seg{display:flex;gap:3px;padding:3px;border-radius:9px;background:#EEF4F3;margin-bottom:6px;font-size:10.5px;font-weight:600}
+.gx-seg span{flex:1;text-align:center;padding:4px 2px;border-radius:7px;color:#6B807E;transition:background .25s,color .25s}
+.gx-seg span.on{background:#fff;color:#15302E;box-shadow:0 1px 2px #0f2f2c22}
 .gx-dp{padding:9px 10px}.gx-dp b{font-size:12.5px}
 .gx-evs{margin:5px 0 7px;padding:0;list-style:none;min-height:24px}
 .gx-evs li{display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:8px;background:#EEF4FB;border-left:3px solid #2A7FD4;margin-bottom:4px;font-size:11px;font-weight:600}
@@ -693,7 +698,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
     </div>
     <div class="ch" data-s="1"><p class="lab">02 — Strumenti · 1 di 7</p><h2>Preventivi</h2><p>Dal tariffario al preventivo in due minuti. Lo mandi su WhatsApp, SMS o email e il cliente lo accetta online con un tocco.</p><ul class="tg"><li>PDF</li><li>Accettazione online</li><li>IVA 10% e 22%</li></ul><a class="tryl" href="app/?ref=sito-cap1">Provalo gratis</a></div>
     <div class="ch" data-s="2"><p class="lab">02 — Strumenti · 2 di 7</p><h2>Tariffario</h2><p>I prezzi di lavori e materiali divisi per categoria, con il margine di ogni voce. Li aumenti tutti in un colpo e con due tocchi crei il preventivo.</p><ul class="tg"><li>Margini</li><li>Categorie</li><li>+5% in un tocco</li></ul><a class="tryl" href="app/?ref=sito-cap2">Provalo gratis</a></div>
-    <div class="ch" data-s="3"><p class="lab">02 — Strumenti · 3 di 7</p><h2>Calendario</h2><p>Tocchi il giorno, scrivi l'appuntamento ed è fatto. Festivi nazionali già segnati, e quando hai finito lo spunti come fatto.</p><ul class="tg"><li>Mese e anno</li><li>Festivi</li><li>Calendario del telefono</li></ul><a class="tryl" href="app/?ref=sito-cap3">Provalo gratis</a></div>
+    <div class="ch" data-s="3"><p class="lab">02 — Strumenti · 3 di 7</p><h2>Calendario</h2><p>Tocchi il giorno e scrivi l'appuntamento, oppure una nota: le note si riconoscono subito. Festivi già segnati e lavori spuntati quando hai finito.</p><ul class="tg"><li>Appuntamenti e note</li><li>Festivi</li><li>Calendario del telefono</li></ul><a class="tryl" href="app/?ref=sito-cap3">Provalo gratis</a></div>
     <div class="ch" data-s="4"><p class="lab">02 — Strumenti · 4 di 7</p><h2>To-do</h2><p>Scrivi come parli: «chiamare Rossi domani alle 15». Giornex capisce giorno e ora e ti avvisa con la suoneria.</p><ul class="tg"><li>Promemoria</li><li>Priorità</li><li>Ripetizioni</li></ul><a class="tryl" href="app/?ref=sito-cap4">Provalo gratis</a></div>
     <div class="ch" data-s="5"><p class="lab">02 — Strumenti · 5 di 7</p><h2>Scadenze</h2><p>Assicurazione e revisione del furgone, F24, certificazioni: ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso.</p><ul class="tg"><li>Notifiche</li><li>Furgone</li><li>Tasse</li></ul><a class="tryl" href="app/?ref=sito-cap5">Provalo gratis</a></div>
     <div class="ch" data-s="6"><p class="lab">02 — Strumenti · 6 di 7</p><h2>Rubrica</h2><p>Clienti, fornitori e corrieri in un posto solo. Li trovi in un attimo e li chiami, scrivi su WhatsApp o apri la mappa con un tocco.</p><ul class="tg"><li>Chiama</li><li>WhatsApp</li><li>Mappa</li></ul><a class="tryl" href="app/?ref=sito-cap6">Provalo gratis</a></div>
@@ -765,6 +770,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
             <div class="gx-mb"><span>‹</span><b>Dicembre 2026</b><span>›</span><span class="gx-pill on">Mese</span></div>
             <div class="gx-cal" id="c-cal"></div>
             <div class="gx-card gx-dp"><b id="c-day">Lunedì 14 dicembre</b><ul class="gx-evs" id="c-evs"><li class="mut">Nessun appuntamento</li></ul>
+              <div class="gx-seg" id="c-seg"><span class="on" id="c-ta">● Appuntamento</span><span id="c-tn">✎ Nota</span></div>
               <div class="gx-row2"><div class="gx-in" id="c-in"><span class="ph0">Nuovo appuntamento</span></div><span class="gx-btn sq" id="c-add">+</span></div></div>
           </div>
         </div>
@@ -1098,7 +1104,12 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
     at(7400,function(){tap(q("#c-add",v))});
     at(7600,function(){clearIn(q("#c-in",v),"Nuovo appuntamento");q("#c-evs",v).innerHTML='<li class="g gx-new" id="c-e2">09:00 Caldaia Condominio Aurora<i></i></li>';var b=document.createElement("i");b.className="g";day(18).appendChild(b)});
     at(8700,function(){var e=q("#c-e2",v);tap(q("i",e));e.classList.add("done");q("i.g",day(18)).classList.add("done")});
-    return 11000};
+    /* oltre agli appuntamenti, le note: si riconoscono subito */
+    at(9700,function(){tap(q("#c-tn",v));q("#c-tn",v).classList.add("on");q("#c-ta",v).classList.remove("on");clearIn(q("#c-in",v),"Scrivi una nota")});
+    at(10300,function(){type(q("#c-in",v),"Portare il campione di piastrelle",42)});
+    at(11900,function(){tap(q("#c-add",v))});
+    at(12100,function(){clearIn(q("#c-in",v),"Scrivi una nota");var li=document.createElement("li");li.className="nt gx-new";li.textContent="✎ Portare il campione di piastrelle";q("#c-evs",v).appendChild(li);var b=document.createElement("i");b.className="n";day(18).appendChild(b)});
+    return 15000};
   S[4]=function(v){var inp=q("#d-in",v);
     at(500,function(){tap(inp);type(inp,"Chiamare Rossi domani alle 15",60)});
     at(500+60*14,function(){var d=q("#d-date",v);d.textContent="15/12/2026";d.classList.add("set")});
