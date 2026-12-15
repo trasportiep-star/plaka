@@ -110,6 +110,36 @@ label.f textarea{min-height:90px;resize:vertical}
   .fr{grid-template-columns:110px 1fr 44px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* visite dal vivo */
+.vhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.livep{display:inline-flex;align-items:center;gap:8px;background:#E8F8EF;color:#0E7A46;border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px}
+.livep i{width:10px;height:10px;border-radius:50%;background:#16A36A;box-shadow:0 0 0 0 rgba(22,163,106,.6);animation:lp 1.6s infinite}
+@keyframes lp{70%{box-shadow:0 0 0 9px rgba(22,163,106,0)}100%{box-shadow:0 0 0 0 rgba(22,163,106,0)}}
+.vgrid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:980px){.vgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.mapc{position:relative}
+.mapc svg{display:block;width:100%;height:auto;max-height:72vh}
+.mapc path{fill:#E5EEF0;stroke:#fff;stroke-width:1.6;stroke-linejoin:round}
+.mapc .dot{fill:#16A36A;stroke:#fff;stroke-width:2.5}
+.mapc .ring{fill:none;stroke:#16A36A;stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+.mapc .ring.go{animation:rg 1.8s ease-out 3}
+@keyframes rg{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(3.2)}}
+.mapc .dot.nw{animation:dp .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes dp{from{transform:scale(0)}}
+.mapc .dot{transform-box:fill-box;transform-origin:center}
+.mapn{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mut);background:rgba(255,255,255,.85);border-radius:8px;padding:4px 8px}
+.feed{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;max-height:420px;overflow:auto}
+.feed li{display:flex;gap:10px;align-items:baseline;font-size:14px;padding:8px 10px;border-radius:10px;background:var(--paper)}
+.feed li b{flex:1;min-width:0}.feed li small{color:var(--mut);white-space:nowrap}
+.feed li.nw{animation:fn 1.2s ease}
+@keyframes fn{from{background:#D5F3E3}}
+.rank{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.rank li{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;font-size:14px}
+.rank li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .tr{height:10px;background:var(--paper);border-radius:5px;overflow:hidden}.rank .tr i{display:block;height:100%;background:var(--water);border-radius:5px}
+.rank b{text-align:right}
+.note{font-size:12.5px;color:var(--mut);margin-top:14px;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.livep i,.mapc .ring.go,.mapc .dot.nw,.feed li.nw{animation:none}}
 </style>
 </head>
 <body>
@@ -118,6 +148,7 @@ label.f textarea{min-height:90px;resize:vertical}
     <button class="ib" id="reload" hidden>Aggiorna</button><a class="ib" href="../app/" style="display:inline-flex;align-items:center;text-decoration:none">App</a></div>
   <nav class="tabs" role="tablist" id="tabs" hidden>
     <button role="tab" data-t="numeri" aria-selected="true">Numeri</button>
+    <button role="tab" data-t="visite" aria-selected="false">Visite dal vivo</button>
     <button role="tab" data-t="vendite" aria-selected="false">Da contattare</button>
     <button role="tab" data-t="iscritti" aria-selected="false">Iscritti</button>
     <button role="tab" data-t="novita" aria-selected="false">Novità e offerte</button>
@@ -179,9 +210,54 @@ c.appendChild(svg);return c}
 function kpi(n,l,d,cls){var k=el("div","kpi"+(cls?" "+cls:""));k.appendChild(el("div","n",n));k.appendChild(el("div","l",l));if(d)k.appendChild(el("div","d",d));return k}
 function planPill(u){var s=el("span","pill p-"+u.src,{sub:u.interval==="year"?"Pro annuale":"Pro mensile",comp:"Titolare",trial:u.founder?"Socio "+u.founder:"In prova",free:"Gratis"}[u.src]);if(u.src==="trial"&&u.founder)s.className="pill p-f";return s}
 
+
+// ---------- visite dal vivo
+var V={t:null,svg:null,seen:{},hist:null,histAt:0,first:true};
+var PK=100,PC=Math.cos(42*Math.PI/180),PL=6.55,PT=47.15;
+function proj(lat,lon){return[(lon-PL)*PC*PK,(PT-lat)*PK]}
+function srcLabel(s){if(!s)return"Diretto o app";s=String(s);if(/google/.test(s))return"Google";if(/bing/.test(s))return"Bing";if(/facebook|fb\./.test(s))return"Facebook";if(/instagram/.test(s))return"Instagram";if(/whatsapp/.test(s))return"WhatsApp";if(/chatgpt|openai/.test(s))return"ChatGPT";if(/claude/.test(s))return"Claude";if(/linkedin/.test(s))return"LinkedIn";if(/tiktok/.test(s))return"TikTok";if(/youtube/.test(s))return"YouTube";return s}
+function pageLabel(p){var m={"/":"Pagina iniziale","/app-preventivi/":"App preventivi","/domande/":"Domande","/privacy/":"Privacy","/cookie/":"Cookie","/termini/":"Termini"};if(m[p])return m[p];var x=/^\/app-preventivi-([a-z-]+)\//.exec(p||"");return x?"Preventivi "+x[1].replace(/-/g," "):(p||"")}
+function since(iso){var s=Math.max(0,Math.round((Date.now()-Date.parse(iso))/1000));return s<60?s+" s":Math.floor(s/60)+" min"}
+function vStop(){clearTimeout(V.t);V.t=null}
+function rank(title,map,max){var c=el("div","card");c.appendChild(el("h3",null,title));var a=Object.keys(map).map(function(k){return[k,map[k]]}).sort(function(x,y){return y[1]-x[1]}).slice(0,max||8);
+if(!a.length){c.appendChild(el("p","dim","Ancora nessun dato."));return c}var mx=a[0][1],ul=el("ul","rank");a.forEach(function(x){var li=el("li");li.appendChild(el("span",null,x[0]));var tr=el("div","tr"),i=el("i");i.style.width=Math.max(4,x[1]/mx*100)+"%";tr.appendChild(i);li.appendChild(tr);li.appendChild(el("b",null,String(x[1])));ul.appendChild(li)});c.appendChild(ul);return c}
+function vVisite(m){vStop();V.seen={};V.first=true;
+var h=el("div","vhead");h.appendChild(el("h2",null,"Chi sta visitando il sito"));var lp=el("span","livep");lp.appendChild(el("i"));var lt=el("span",null,"...");lp.appendChild(lt);h.appendChild(lp);m.appendChild(h);
+m.appendChild(el("p","sub","La mappa si aggiorna da sola ogni 5 secondi. Ogni puntino verde è una persona sul sito in questo momento."));
+var g=el("div","vgrid"),mc=el("div","card mapc"),side=el("div","card");g.appendChild(mc);g.appendChild(side);m.appendChild(g);
+var mn=el("div","mapn","");mc.appendChild(mn);side.appendChild(el("h3",null,"Adesso sul sito"));var feed=el("ul","feed");side.appendChild(feed);
+var kp=el("div","kpis");kp.style.marginTop="12px";m.appendChild(kp);var more=el("div");m.appendChild(more);
+var nt=el("p","note","Statistiche senza cookie di profilazione: l'indirizzo IP non viene salvato, serve solo per stimare la città (dati DB-IP, CC BY 4.0). Le visite si cancellano da sole dopo 13 mesi.");m.appendChild(nt);
+var me=el("button","btn gh");var mine=function(){try{return localStorage.getItem("gx-noconta")==="1"}catch(e){return false}};var setMe=function(){me.textContent=mine()?"Le tue visite da questo dispositivo non sono contate (riattiva)":"Non contare le mie visite da questo dispositivo"};setMe();
+me.onclick=function(){try{if(mine())localStorage.removeItem("gx-noconta");else localStorage.setItem("gx-noconta","1")}catch(e){}setMe()};m.appendChild(me);
+(V.svg?Promise.resolve(V.svg):fetch("italia.svg").then(function(r){return r.text()}).then(function(t){V.svg=t;return t})).then(function(t){mc.insertAdjacentHTML("afterbegin",t);var sv=mc.querySelector("svg");sv.setAttribute("role","img");sv.setAttribute("aria-label","Mappa dell'Italia con i visitatori in questo momento");var gg=document.createElementNS("http://www.w3.org/2000/svg","g");gg.id="dots";sv.appendChild(gg);tick()}).catch(function(){mc.appendChild(el("p","err","Mappa non disponibile."));tick()});
+async function tick(){if(TAB!=="visite")return;try{var d=await call({admin:"live"});draw(d)}catch(e){lt.textContent="Non riesco a leggere le visite"}
+if(!V.hist||Date.now()-V.histAt>60000){try{V.hist=await call({admin:"visits"});V.histAt=Date.now();stats()}catch(e){}}
+if(TAB==="visite")V.t=setTimeout(tick,document.hidden?20000:5000)}
+function draw(d){var L=d.live||[];lt.textContent=L.length===1?"1 persona adesso":L.length+" persone adesso";var gg=mc.querySelector("#dots");var ns="http://www.w3.org/2000/svg",now={},est=0,NW={};
+L.forEach(function(x){now[x.id]=1;var nw=!V.seen[x.id]&&!V.first;NW[x.id]=nw;if(x.lat==null){est++;}else if(gg){var dot=gg.querySelector('[data-id="'+x.id+'"]');if(!dot){var p=proj(x.lat,x.lon),jx=(parseInt(x.id.slice(-3),36)%9)-4,jy=(parseInt(x.id.slice(-5,-3),36)%9)-4;
+var gr=document.createElementNS(ns,"g");gr.setAttribute("data-id",x.id);var ring=document.createElementNS(ns,"circle");ring.setAttribute("class","ring"+(nw?" go":""));ring.setAttribute("cx",p[0]+jx);ring.setAttribute("cy",p[1]+jy);ring.setAttribute("r",13);
+var c=document.createElementNS(ns,"circle");c.setAttribute("class","dot"+(nw?" nw":""));c.setAttribute("cx",p[0]+jx);c.setAttribute("cy",p[1]+jy);c.setAttribute("r",12);var tt=document.createElementNS(ns,"title");tt.textContent=(x.city||"")+" - "+pageLabel(x.path)+" - "+x.dev;c.appendChild(tt);gr.appendChild(ring);gr.appendChild(c);gg.appendChild(gr)}}
+V.seen[x.id]=1});
+if(gg)[].slice.call(gg.children).forEach(function(n){if(!now[n.getAttribute("data-id")])n.remove()});
+mn.textContent=est?("Fuori Italia o posizione sconosciuta: "+est):"";mn.hidden=!est;
+feed.textContent="";if(!L.length)feed.appendChild(el("li",null,"Nessuno in questo momento. Appena entra qualcuno compare qui e sulla mappa."));
+L.forEach(function(x){var li=el("li",NW[x.id]?"nw":"");li.appendChild(el("b",null,(x.city?x.city+(x.reg?" ("+x.reg+")":""):"Posizione sconosciuta")));li.appendChild(el("small",null,pageLabel(x.path)+" · "+x.dev+" · da "+srcLabel(x.src)+" · "+since(x.started_at)));feed.appendChild(li)});
+V.first=false;V.oggi=d.oggi}
+function stats(){var R=V.hist.rows||[],now=Date.now(),day=function(i){return new Date(i).toLocaleDateString("sv-SE",{timeZone:"Europe/Rome"})},td=day(now),yd=day(now-864e5),d7=now-7*864e5;
+var c={oggi:0,ieri:0,s7:0,m30:R.length,tel:0,pag:0},byDay={},city={},reg={},src={},ref={},page={};
+R.forEach(function(x){var d=day(x.started_at);byDay[d]=(byDay[d]||0)+1;if(d===td)c.oggi++;if(d===yd)c.ieri++;if(Date.parse(x.started_at)>=d7)c.s7++;if(x.dev==="telefono")c.tel++;c.pag+=x.pages||1;
+var ct=x.city?x.city:"Fuori Italia o sconosciuta";city[ct]=(city[ct]||0)+1;if(x.reg)reg[x.reg]=(reg[x.reg]||0)+1;var s=srcLabel(x.src);src[s]=(src[s]||0)+1;if(x.ref)ref[x.ref]=(ref[x.ref]||0)+1;var pg=pageLabel(x.entry);page[pg]=(page[pg]||0)+1});
+kp.textContent="";kp.appendChild(kpi(c.oggi,"Visite oggi",c.ieri+" ieri"));kp.appendChild(kpi(c.s7,"Ultimi 7 giorni",c.m30+" in 30 giorni"));
+kp.appendChild(kpi(c.m30?(c.pag/c.m30).toLocaleString("it-IT",{maximumFractionDigits:1}):"-","Pagine per visita","media degli ultimi 30 giorni"));kp.appendChild(kpi(pct(c.tel,c.m30),"Da telefono",(c.m30-c.tel)+" da computer o tablet"));
+more.textContent="";more.appendChild(el("h2",null,"Ultimi 30 giorni"));var bd={};Object.keys(byDay).forEach(function(k){bd[k]=byDay[k]});
+var sr=[];for(var i=29;i>=0;i--){var dd=day(now-i*864e5);sr.push([dd,bd[dd]||0])}more.appendChild(bars("Visite al giorno",sr,"#16A36A"));
+var g2=el("div","grid2");g2.style.marginTop="12px";g2.appendChild(rank("Città",city,10));g2.appendChild(rank("Regioni",reg,10));g2.appendChild(rank("Da dove arrivano",src,8));g2.appendChild(rank("Pagina di arrivo",page,8));if(Object.keys(ref).length)g2.appendChild(rank("Link con codice (ref)",ref,8));more.appendChild(g2)}
+}
+
 // ---------- schede
 function render(){document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.t===TAB?"true":"false")});var m=M();m.textContent="";
-({numeri:vNumeri,vendite:vVendite,iscritti:vIscritti,novita:vNovita,agg:vAgg})[TAB](m)}
+if(TAB!=="visite")vStop();({numeri:vNumeri,visite:vVisite,vendite:vVendite,iscritti:vIscritti,novita:vNovita,agg:vAgg})[TAB](m)}
 function vNumeri(m){m.appendChild(el("h2",null,"Come sta andando"));m.appendChild(el("p","sub","Dati aggiornati al "+new Date(D.now).toLocaleString("it-IT")+". Il tuo account non è contato."));
 var g=el("div","kpis");
 g.appendChild(kpi(eur(K.mrr),"Incasso al mese (IVA esclusa)",K.sub+" paganti: "+K.subM+" mensili, "+K.subY+" annuali","money"));

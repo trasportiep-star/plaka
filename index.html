@@ -384,6 +384,10 @@ section.hero{padding:0}
 .ch h1,.ch h2{font:800 clamp(40px,5.2vw,72px)/.98 var(--display);font-stretch:84%;letter-spacing:-.025em;margin:0 0 18px;color:var(--ink);max-width:none;text-wrap:balance}
 .ch h1 em,.ch h2 em{font-style:normal;color:var(--water-d)}
 .ch p{margin:0 0 24px;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--ink-2);max-width:30em}
+.sol{list-style:none;margin:0 0 24px;padding:0;display:grid;gap:10px;max-width:31em}
+.sol li{position:relative;padding-left:32px;font-size:clamp(16.5px,1.35vw,18.5px);line-height:1.4;color:var(--ink-2)}
+.sol li b{color:var(--ink);font-weight:700}
+.sol li::before{content:"";position:absolute;left:0;top:.12em;width:22px;height:22px;border-radius:50%;background:var(--water) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
 .ch .tg{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
 .ch .tg li{font:600 13.5px/1 var(--body);color:var(--ink-2);padding:9px 13px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}
 .ch .soci{margin-top:22px}
@@ -605,6 +609,7 @@ section.hero{padding:0}
   .ch{left:20px;right:20px;width:auto;top:auto;bottom:calc(22px + env(safe-area-inset-bottom));transform:none}
   .ch h1,.ch h2{font-size:clamp(32px,9.5vw,46px);margin-bottom:10px}
   .ch p{font-size:15.5px;line-height:1.45;margin-bottom:14px}
+  .sol{gap:6px;margin-bottom:14px}.sol li{font-size:15px;line-height:1.35;padding-left:28px}.sol li::before{width:19px;height:19px;background-size:12px}
   .lab{margin-bottom:10px}
   .ch .tg li{font-size:12.5px;padding:7px 11px}
   .ch .soci,.ch .ntf span{display:none}
@@ -618,6 +623,8 @@ section.hero{padding:0}
   .ch .tg,.ch .tryl{display:none}
   .ch h1,.ch h2{font-size:30px;margin-bottom:8px}
   .ch p{font-size:14.5px;line-height:1.4;margin-bottom:12px}
+  .sol{gap:4px;margin-bottom:12px}.sol li{font-size:14px}
+  .ch[data-s="0"] .lab{display:none}
   .lab{margin-bottom:6px;font-size:12px}
   .ch .cta .btn{min-height:42px}
 }
@@ -676,7 +683,11 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
     <div class="ch" data-s="0">
       <p class="lab">01 — Per artigiani</p>
       <h1 id="h1">L'app di lavoro per <em class="rot" id="rot">idraulici</em></h1>
-      <p>Fai i preventivi e li mandi su WhatsApp, tieni i tuoi prezzi, il calendario dei lavori, le cose da fare e le scadenze. Sul telefono e sul computer, sempre allineati.</p>
+      <ul class="sol" aria-label="Cosa risolve Giornex">
+        <li><b>Il preventivo in 2 minuti</b>, anche dal cantiere</li>
+        <li><b>Il cliente lo accetta con un tocco</b>, senza rincorrerlo</li>
+        <li><b>Appuntamenti e scadenze</b> ti avvisano da soli</li>
+      </ul>
       <div class="cta"><a class="btn go" href="app/?ref=sito-hero">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Salta l'intro</a></div>
       <button type="button" class="instl" data-inst hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m-3-3 3 3 3-3"/></svg>Installa l'app sul telefono</button>
     </div>
@@ -1012,7 +1023,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
   var fitState=0;
   var pinEl=document.getElementById("pin");
   function fit(){var w=innerWidth,h=pinEl.clientHeight||innerHeight,mob=w<=820,vh,s;
-    if(mob){var c=chs[fitState]||chs[0];vh=Math.max(190,h-64-c.offsetHeight-38);vis.style.setProperty("--vh",vh+"px");s=Math.min(1,(vh-24)/680,(w-48)/330)}
+    if(mob){var c=chs[fitState]||chs[0];vh=Math.max(190,h-64-c.offsetHeight-46);vis.style.setProperty("--vh",vh+"px");s=Math.min(1,(vh-24)/680,(w-48)/330)}
     else{vis.style.removeProperty("--vh");s=Math.min(1,(h-64-36)/640,vis.clientWidth/330)}
     curS=+s.toFixed(3);ph.style.setProperty("--s",curS);syncw.style.setProperty("--s2",mob?Math.min(1,(vh-10)/(w*.76+72)).toFixed(3):"1")}
   fit();addEventListener("resize",fit);if(window.visualViewport)visualViewport.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
@@ -1211,5 +1222,6 @@ fetch("https://lfifvxxnvohzcfuwkroe.supabase.co/functions/v1/smooth-responder?so
   window.gxInstall=go;
 })();
 </script>
+<script src="/js/v.js" defer></script>
 </body>
 </html>

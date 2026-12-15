@@ -82,6 +82,8 @@ async function handle(req) {
   webpush.setVapidDetails(subj, pub.trim(), prv.trim());
   const db = createClient(url, key, { auth: { persistSession: false } });
   const now = Date.now();
+  // le visite del sito si tengono 13 mesi, poi si cancellano
+  try { if (new Date(now).getUTCMinutes() < 15) await db.from("site_visits").delete().lt("started_at", new Date(now - 395 * 864e5).toISOString()); } catch (_e) { /* niente */ }
 
   const { data: subs, error } = await db.from("push_subs").select("*");
   if (error) return new Response("errore: " + error.message, { status: 500 });
@@ -390,6 +392,8 @@ async function handleAdmin(db, user, body) {
   const a = String(body.admin || "");
   if (a === "check") return j({ ok: true });
   if (a === "stats") return j(await adminStats(db));
+  if (a === "live") return j(await adminLive(db));
+  if (a === "visits") return j(await adminVisits(db));
   if (a === "news_list") { const { data, error } = await db.from("app_news").select("*").order("created_at", { ascending: false }).limit(100); return error ? j({ error: "db" }, 500) : j({ news: data || [] }); }
   if (a === "news_save") {
     const n = cleanNews(body.news || {}); if (!n) return j({ error: "title" }, 400);
@@ -399,6 +403,94 @@ async function handleAdmin(db, user, body) {
   }
   if (a === "news_del") { const id = Number(body.id) || 0; if (!id) return j({ error: "bad" }, 400); const r = await db.from("app_news").delete().eq("id", id); return r.error ? j({ error: "db" }, 500) : j({ ok: true }); }
   return j({ error: "bad" }, 400);
+}
+
+// ---- VISITE DEL SITO: statistiche senza cookie di profilazione. L'indirizzo IP serve solo a stimare la citta e non viene salvato.
+const GEO_BASE = "https://giornex.com/geo/";
+let GEO = null, GEO_P = null;
+async function geoLoad() {
+  if (GEO) return GEO;
+  if (!GEO_P) GEO_P = (async () => {
+    const [c, a, b] = await Promise.all([
+      fetch(GEO_BASE + "it-citta.json").then((r) => r.json()),
+      fetch(GEO_BASE + "it-v4.bin").then((r) => r.arrayBuffer()),
+      fetch(GEO_BASE + "it-v6.bin").then((r) => r.arrayBuffer()),
+    ]);
+    GEO = { c, v4: new DataView(a), n4: a.byteLength / 10, v6: new DataView(b), n6: b.byteLength / 18 };
+    return GEO;
+  })().catch((e) => { GEO_P = null; throw e; });
+  return GEO_P;
+}
+function ip4num(s) { const p = s.split(".").map(Number); if (p.length !== 4 || p.some((x) => !(x >= 0 && x <= 255) || !Number.isInteger(x))) return null; return ((p[0] * 256 + p[1]) * 256 + p[2]) * 256 + p[3]; }
+function ip6top(s) {
+  if (!/^[0-9a-f:]+$/i.test(s)) return null;
+  const parts = s.split("::"); if (parts.length > 2) return null;
+  const a = parts[0] ? parts[0].split(":") : [], b = parts.length === 2 && parts[1] ? parts[1].split(":") : [];
+  const fill = parts.length === 2 ? Array(Math.max(0, 8 - a.length - b.length)).fill("0") : [];
+  const g = [...a, ...fill, ...b].map((x) => parseInt(x || "0", 16)); if (g.length !== 8 || g.some((x) => isNaN(x))) return null;
+  return [(g[0] * 65536 + g[1]) >>> 0, (g[2] * 65536 + g[3]) >>> 0];
+}
+function geoFind(G, ip) {
+  ip = String(ip || "").trim(); const mp = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(ip); if (mp) ip = mp[1];
+  let ci = -1; const n = ip4num(ip);
+  if (n !== null) {
+    let lo = 0, hi = G.n4 - 1;
+    while (lo <= hi) { const mid = (lo + hi) >> 1; if (G.v4.getUint32(mid * 10, true) <= n) lo = mid + 1; else hi = mid - 1; }
+    if (hi >= 0 && G.v4.getUint32(hi * 10 + 4, true) >= n) ci = G.v4.getUint16(hi * 10 + 8, true);
+  } else {
+    const k = ip6top(ip);
+    if (k) {
+      const cmp = (o) => { const a = G.v6.getUint32(o, true), b = G.v6.getUint32(o + 4, true); return a !== k[0] ? (a < k[0] ? -1 : 1) : (b !== k[1] ? (b < k[1] ? -1 : 1) : 0); };
+      let lo = 0, hi = G.n6 - 1;
+      while (lo <= hi) { const mid = (lo + hi) >> 1; if (cmp(mid * 18) <= 0) lo = mid + 1; else hi = mid - 1; }
+      if (hi >= 0 && cmp(hi * 18 + 8) >= 0) ci = G.v6.getUint16(hi * 18 + 16, true);
+    }
+  }
+  if (ci < 0) return null;
+  const c = G.c.c[ci]; return c ? { city: c[0], reg: G.c.r[c[1]], lat: c[2], lon: c[3] } : null;
+}
+const BOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit|whatsapp|telegram|curl|wget|python|httpclient|monitor/i;
+async function handleHit(req) {
+  const ok = new Response(null, { status: 204, headers: CORS });
+  let b = null; try { b = JSON.parse(await req.text()); } catch (_e) { return ok; }
+  if (!b || typeof b !== "object") return ok;
+  const v = String(b.v || ""); if (!/^[a-z0-9]{8,32}$/.test(v)) return ok;
+  const ua = req.headers.get("user-agent") || ""; if (!ua || BOT.test(ua)) return ok;
+  const db = svc(); if (!db) return ok;
+  const now = new Date().toISOString();
+  if (b.k === "hb") { await db.from("site_visits").update({ last_seen: now }).eq("id", v); return ok; }
+  const { data: ex } = await db.from("site_visits").select("pages").eq("id", v).maybeSingle();
+  if (ex) { await db.from("site_visits").update({ last_seen: now, pages: Math.min(999, (ex.pages || 1) + 1), path: String(b.p || "/").slice(0, 120) }).eq("id", v); return ok; }
+  const ip = (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "").split(",")[0].trim();
+  let g = null; try { g = geoFind(await geoLoad(), ip); } catch (_e) { g = null; }
+  const src = String(b.r || "").toLowerCase().replace(/^www\./, "").slice(0, 80);
+  await db.from("site_visits").insert({
+    id: v, last_seen: now, path: String(b.p || "/").slice(0, 120), entry: String(b.p || "/").slice(0, 120), src, ref: String(b.ref || "").slice(0, 40),
+    dev: /ipad|tablet/i.test(ua) ? "tablet" : /mobi|android|iphone/i.test(ua) ? "telefono" : "computer",
+    city: g ? g.city : null, reg: g ? g.reg : null, lat: g ? g.lat : null, lon: g ? g.lon : null,
+  });
+  return ok;
+}
+function romeDay(iso) { return new Date(iso).toLocaleDateString("sv-SE", { timeZone: "Europe/Rome" }); }
+async function adminLive(db) {
+  const since = new Date(Date.now() - 75000).toISOString();
+  const { data, error } = await db.from("site_visits").select("id,started_at,last_seen,path,src,ref,dev,city,reg,lat,lon,pages").gte("last_seen", since).order("started_at", { ascending: false }).limit(500);
+  if (error) throw new Error("db");
+  const today = romeDay(new Date().toISOString());
+  const start = new Date(Date.now() - 36 * 3600000).toISOString();
+  const { data: d2 } = await db.from("site_visits").select("started_at").gte("started_at", start).limit(20000);
+  const oggi = (d2 || []).filter((x) => romeDay(x.started_at) === today).length;
+  return { now: new Date().toISOString(), live: data || [], oggi };
+}
+async function adminVisits(db) {
+  const start = new Date(Date.now() - 31 * 864e5).toISOString();
+  let rows = [], from = 0;
+  while (from < 60000) {
+    const { data, error } = await db.from("site_visits").select("started_at,last_seen,entry,src,ref,dev,city,reg,lat,lon,pages").gte("started_at", start).order("started_at", { ascending: true }).range(from, from + 999);
+    if (error) throw new Error("db");
+    rows = rows.concat(data || []); if (!data || data.length < 1000) break; from += 1000;
+  }
+  return { now: new Date().toISOString(), rows };
 }
 async function publicNews(db) {
   try {
@@ -497,6 +589,7 @@ Deno.serve(async (req) => {
     if (qs.get("pq")) return await handleQuotePublic(req, qs.get("pq"));
     if (req.method === "GET" && qs.get("news")) { const db = svc(); const news = db ? await publicNews(db) : []; return new Response(JSON.stringify({ news }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=120" } }); }
     if (req.method === "GET" && qs.get("soci")) { const db = svc(); const left = db ? await foundersLeft(db) : null; return new Response(JSON.stringify({ left, total: FOUNDER_SEATS }), { headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "public, max-age=60" } }); }
+    if (req.method === "POST" && qs.get("hit")) return await handleHit(req);
     if (req.method === "GET") { const c = qs.get("cal"); if (c) return await handleCalFeed(c); return new Response("ok"); }
     if (req.headers.get("x-cron-secret")) return await handle(req);
     if (req.headers.get("stripe-signature")) return await handleStripe(req);
