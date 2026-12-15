@@ -568,11 +568,18 @@ section.hero{padding:0}
 .gx-bdf{padding:0;background:#fff}
 .gx-tb{display:flex;align-items:center;gap:12px;padding:7px 10px;border-bottom:1px solid #DCE7E5;font-size:12px;color:#15302E}.gx-tb .u{text-decoration:underline;text-decoration-color:#E5484D;text-decoration-thickness:2px}.gx-tb .gx-pill{margin-left:auto}
 .gx-fx{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid #DCE7E5;font-size:11px;min-height:28px}.gx-fx b{color:#0B8378;width:24px}.gx-fx i{color:#93A4A2;font-family:serif}
-.gx-grid{display:grid;grid-template-columns:18px 72px 68px 28px 1fr;font-size:10.5px}
-.gx-grid>span{height:24px;line-height:24px;padding:0 4px;border-right:1px solid #E6EEEC;border-bottom:1px solid #E6EEEC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;transition:background .3s}
+.gx-grid{display:grid;grid-template-columns:22px minmax(0,1.3fr) minmax(0,1.15fr) 30px minmax(0,1.3fr);font-size:10.5px}
+.gx-grid>span{height:27px;line-height:27px;padding:0 4px;border-right:1px solid #E6EEEC;border-bottom:1px solid #E6EEEC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;transition:background .3s}
 .gx-grid>span.h{background:#EEF4F3;color:#5C7270;text-align:center;font-weight:600}
 .gx-grid>span.n{text-align:right}.gx-grid>span.b{font-weight:700}
 .gx-grid>span.act{box-shadow:inset 0 0 0 2px #0FA697;background:#F0FBF9}
+.gx-grid>span.in{background:#DDF3EF}
+.gx-grid>span.sg{box-shadow:inset 0 0 0 1.5px #0FA697;outline:1.5px dashed #0FA697;outline-offset:-4px;color:#0B8378;font-weight:700;background:#F0FBF9}
+.gx-sgc{display:flex;align-items:center;gap:8px;margin:10px 10px 0;padding:8px 10px;border-radius:12px;background:#fff;box-shadow:0 6px 20px rgba(15,47,44,.14),0 0 0 1px #DCE7E5;font-size:11px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.gx-sgc.in{opacity:1;transform:none}
+.gx-sgc span{flex:1;color:#4A6260}.gx-sgc span b{color:#15302E}
+.gx-sgc i{font-style:normal;padding:4px 8px;border-radius:7px;box-shadow:inset 0 0 0 1px #DCE7E5;color:#15302E}
+.gx-sgc .gx-btn{padding:5px 10px;border-radius:7px;background:#0FA697;color:#fff;font-weight:700}
 /* pagina del cliente */
 .gx-cli{background:#F6F9FA}
 .gx-chd{height:96px;padding:46px 14px 0;display:flex;align-items:center;gap:10px;background:#fff;border-bottom:1px solid #DCE7E5}
@@ -679,7 +686,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
     <div class="ch" data-s="4"><p class="lab">02 — Strumenti · 4 di 7</p><h2>To-do</h2><p>Scrivi come parli: «chiamare Rossi domani alle 15». Giornex capisce giorno e ora e ti avvisa con la suoneria.</p><ul class="tg"><li>Promemoria</li><li>Priorità</li><li>Ripetizioni</li></ul><a class="tryl" href="app/?ref=sito-cap4">Provalo gratis</a></div>
     <div class="ch" data-s="5"><p class="lab">02 — Strumenti · 5 di 7</p><h2>Scadenze</h2><p>Assicurazione e revisione del furgone, F24, certificazioni: ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso.</p><ul class="tg"><li>Notifiche</li><li>Furgone</li><li>Tasse</li></ul><a class="tryl" href="app/?ref=sito-cap5">Provalo gratis</a></div>
     <div class="ch" data-s="6"><p class="lab">02 — Strumenti · 6 di 7</p><h2>Rubrica</h2><p>Clienti, fornitori e corrieri in un posto solo. Li trovi in un attimo e li chiami, scrivi su WhatsApp o apri la mappa con un tocco.</p><ul class="tg"><li>Chiama</li><li>WhatsApp</li><li>Mappa</li></ul><a class="tryl" href="app/?ref=sito-cap6">Provalo gratis</a></div>
-    <div class="ch" data-s="7"><p class="lab">02 — Strumenti · 7 di 7</p><h2>Fogli di calcolo</h2><p>Tabelle con formule in italiano, grafici e calcoli dell'IVA. Apri e salvi i file Excel che già usi.</p><ul class="tg"><li>Formule</li><li>Grafici</li><li>Excel</li></ul><a class="tryl" href="app/?ref=sito-cap7">Provalo gratis</a></div>
+    <div class="ch" data-s="7"><p class="lab">02 — Strumenti · 7 di 7</p><h2>Fogli di calcolo</h2><p>Tabelle con formule in italiano e calcoli dell'IVA. Selezioni i numeri e il totale te lo propone lui. Apri e salvi i file Excel che già usi.</p><ul class="tg"><li>Formule</li><li>Grafici</li><li>Excel</li></ul><a class="tryl" href="app/?ref=sito-cap7">Provalo gratis</a></div>
     <div class="ch" data-s="8"><p class="lab">03 — Ovunque</p><h2>Lo scrivi in cantiere, <em>lo ritrovi in ufficio.</em></h2><p>Telefono, tablet e computer si aggiornano da soli in pochi secondi. Anche senza campo: Giornex sincronizza appena torna la rete.</p></div>
     <div class="ch" data-s="9"><p class="lab">04 — Il sì</p><h2>Il cliente accetta. <em>Tu lo sai subito.</em></h2><p>Il cliente apre il link, scrive il suo nome e accetta. A te arriva la notifica, ovunque tu sia.</p><div class="ntf" id="ntf"><i></i><div><b>Preventivo accettato!</b><span>Mario Rossi ha accettato il preventivo 2026-014, Sostituzione caldaia: 2.430,36 €</span></div><em>ora</em></div></div>
     <div class="ch" data-s="10"><p class="lab">05 — Giornex</p><h2>Prova Giornex. <em>È gratis.</em></h2><p>Funziona su iPhone, Android e computer, senza installare nulla. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p><div class="cta"><a class="btn go" href="app/?ref=sito-intro">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Scopri di più</a></div><button type="button" class="instl" data-inst hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m-3-3 3 3 3-3"/></svg>Installa l'app sul telefono</button>
@@ -804,6 +811,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
             <div class="gx-tb"><span>↶</span><span>↷</span><b>G</b><i>C</i><span class="u">A</span><span class="gx-pill">+ Grafico</span></div>
             <div class="gx-fx"><b id="f-nm">A1</b><i>fx</i><span id="f-fx"></span></div>
             <div class="gx-grid" id="f-grid"></div>
+            <div class="gx-sgc" id="f-sgc"><span>Suggerimento: <b id="f-sgv">5.083,00 €</b></span><i>Σ Somma ▾</i><span class="gx-btn" id="f-ins">Inserisci</span></div>
           </div>
         </div>
 
@@ -1101,22 +1109,24 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
     at(2700,function(){tap(q("#r-wa",v))});
     at(3000,function(){q("#r-chat",v).classList.add("in")});at(3500,function(){q("#r-bub",v).classList.add("in")});
     return 7200};
-  S[7]=function(v){var g=q("#f-grid",v),nm=q("#f-nm",v),fx=q("#f-fx",v),cols=["","A","B","C","D"],H="",r,c;
-    var data={A1:"Cantiere",B1:"Materiali",C1:"Ore",D1:"Totale",A2:"Bagno Rossi",B2:1240,C2:24,A3:"Caldaia Aurora",B3:1890,C3:8,A4:"Cucina Verdi",B4:85,C4:3,A5:"Scarico Bianchi",B5:310,C5:6,B7:"Totale",B8:"IVA 22%",B9:"Con IVA"};
+  S[7]=function(v){var g=q("#f-grid",v),nm=q("#f-nm",v),fx=q("#f-fx",v),sgc=q("#f-sgc",v),cols=["","A","B","C","D"],H="",r,c;
+    var data={A1:"Cantiere",B1:"Materiali",C1:"Ore",D1:"Totale",A2:"Bagno Rossi",B2:1240,C2:24,A3:"Caldaia Neri",B3:1890,C3:8,A4:"Cucina Verdi",B4:85,C4:3,A5:"Scarico Bini",B5:310,C5:6,B6:"Totale",B7:"IVA 22%",B8:"Con IVA"};
     for(c=0;c<5;c++)H+='<span class="h">'+cols[c]+'</span>';
-    for(r=1;r<=10;r++){H+='<span class="h">'+r+'</span>';for(c=1;c<5;c++)H+='<span id="f'+cols[c]+r+'" class="'+(r===1||(c===2&&r>6)?"b":"")+'"></span>'}
-    g.innerHTML=H;var cell=function(k){return q("#f"+k,v)},act=function(k){qa(".act",g).forEach(function(e){e.classList.remove("act")});cell(k).classList.add("act");nm.textContent=k};
-    var keys=["A1","B1","C1","D1","A2","B2","C2","A3","B3","C3","A4","B4","C4","A5","B5","C5","B7","B8","B9"],t=200;
+    for(r=1;r<=10;r++){H+='<span class="h">'+r+'</span>';for(c=1;c<5;c++)H+='<span id="f'+cols[c]+r+'" class="'+(r===1||(c===2&&r>5&&r<9)?"b":"")+'"></span>'}
+    g.innerHTML=H;var cell=function(k){return q("#f"+k,v)},act=function(k){qa(".act",g).forEach(function(e){e.classList.remove("act")});if(k){cell(k).classList.add("act");nm.textContent=k}};
+    var keys=["A1","B1","C1","D1","A2","B2","C2","A3","B3","C3","A4","B4","C4","A5","B5","C5","B6","B7","B8"],t=200;
     keys.forEach(function(k){at(t,function(){act(k);var x=data[k],e=cell(k);fx.textContent=typeof x==="number"?String(x):x;e.textContent=typeof x==="number"?(k.charAt(0)==="C"?String(x):eur(x)):x;if(typeof x==="number")e.classList.add("n")});t+=110});
     var D=[2152,2194,199,538];
     [2,3,4,5].forEach(function(r,k){at(t+200+k*260,function(){act("D"+r);fx.textContent="=B"+r+"+C"+r+"*38";var e=cell("D"+r);e.classList.add("n");e.textContent=eur(D[k]);flash(e)})});
-    t+=1400;
-    at(t,function(){act("D7");fx.textContent=""});
-    at(t+300,function(){var s="=SOMMA(D2:D5)",i=0,r0=run;(function k(){if(r0!==run)return;fx.textContent=s.slice(0,++i);if(i<s.length)T.push(setTimeout(k,70))})()});
-    at(t+1500,function(){var e=cell("D7");e.classList.add("n","b");count(e,0,5083,700);flash(e)});
-    at(t+2300,function(){act("D8");fx.textContent="=D7*22%";var e=cell("D8");e.classList.add("n");count(e,0,1118.26,500);flash(e)});
-    at(t+2900,function(){act("D9");fx.textContent="=D7+D8";var e=cell("D9");e.classList.add("n","b");count(e,0,6201.26,500);flash(e)});
-    return t+5600};
+    t+=1500;
+    /* selezioni i totali: Giornex propone la somma nella cella sotto */
+    [2,3,4,5].forEach(function(r,k){at(t+k*120,function(){act(k?null:"D2");cell("D"+r).classList.add("in");if(!k)tap(cell("D2"))})});
+    at(t+700,function(){var e=cell("D6");e.classList.add("sg","n");e.textContent=eur(5083);sgc.classList.add("in")});
+    at(t+2000,function(){tap(q("#f-ins",v))});
+    at(t+2250,function(){qa(".in",g).forEach(function(e){e.classList.remove("in")});sgc.classList.remove("in");var e=cell("D6");e.classList.remove("sg");e.classList.add("b");act("D6");fx.textContent="=SOMMA(D2:D5)";flash(e)});
+    at(t+3200,function(){act("D7");fx.textContent="=D6*22%";var e=cell("D7");e.classList.add("n");count(e,0,1118.26,500);flash(e)});
+    at(t+3900,function(){act("D8");fx.textContent="=D6+D7";var e=cell("D8");e.classList.add("n","b");count(e,0,6201.26,500);flash(e)});
+    return t+7000};
   S[9]=function(v){var n=$("ntf");n.classList.remove("in");
     at(900,function(){tap(q("#k-in",v));type(q("#k-in",v),"Mario Rossi",75)});
     at(2200,function(){tap(q("#k-ok",v))});at(2450,function(){q("#k-done",v).classList.add("in")});
