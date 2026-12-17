@@ -747,6 +747,32 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
 .ish.done .ish-s{display:none}.ish.done .ish-ok{display:block}
 .ish-n{margin:16px 0 0;color:var(--ink-2);font-size:14px}
 @keyframes ishu{from{transform:translateY(40px);opacity:0}}@keyframes ishf{from{opacity:0}}
+#prezzi{padding-bottom:40px}
+.plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--sheet);border-radius:22px;padding:26px 24px 22px;box-shadow:0 0 0 1px var(--line),0 14px 34px -24px rgba(15,36,54,.35)}
+.plan h3{margin:0;font-size:19px}
+.plan .pp{margin:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.plan .pp b{font:800 38px/1 var(--head,var(--body));letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.plan .pp span{font-size:14.5px;color:var(--ink-2)}
+.plan .pd{margin:0;font-size:15px;line-height:1.45;color:var(--ink-2);min-height:2.9em}
+.plan ul{list-style:none;margin:2px 0 6px;padding:0;display:grid;gap:9px;flex:1}
+.plan ul li{display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.4}
+.plan ul svg{width:18px;height:18px;flex:none;margin-top:1px;fill:none;stroke:var(--water);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.plan .btn{width:100%}
+.plan .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.plan .btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--water)}
+.plan .pn{margin:-4px 0 0;text-align:center;font-size:13px;color:var(--ink-2)}
+.plan.best{box-shadow:0 0 0 2px var(--water),0 18px 40px -22px rgba(11,134,124,.55)}
+.plan .ptag{position:absolute;top:-12px;left:24px;background:var(--water);color:#fff;font-size:12.5px;font-weight:800;padding:5px 11px;border-radius:999px}
+.pfoot{margin:22px 0 0;font-size:15px;line-height:1.5;color:var(--ink-2);max-width:48em}
+@media (max-width:900px){.plans{grid-template-columns:1fr;max-width:480px}.plan .pd{min-height:0}.plan.best{margin-top:8px}#prezzi{padding-top:36px}#prezzi .intro{margin-bottom:26px}.plan{padding:22px 20px 20px}}
+.sure{list-style:none;margin:30px 0 0;padding:24px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 26px;background:rgba(15,168,155,.07);border-radius:20px;box-shadow:inset 0 0 0 1px rgba(15,168,155,.18)}
+.sure li{display:flex;flex-direction:column;gap:10px;align-items:flex-start}@media (max-width:600px){.sure li{flex-direction:row;gap:12px}}
+.sure svg{width:30px;height:30px;flex:none;padding:6px;box-sizing:content-box;border-radius:11px;background:var(--sheet);fill:none;stroke:var(--water-d);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 0 0 1px rgba(15,168,155,.2)}
+.sure h3{margin:2px 0 4px;font-size:16px}
+.sure p{margin:0;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.sure a{color:var(--water-d);font-weight:700}
+@media (max-width:1100px){.sure{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.sure{grid-template-columns:1fr;padding:20px 18px;gap:16px}}
 </style>
 </head>
 <body>
@@ -754,7 +780,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
   <div class="wrap">
     <a class="brand" href="#" aria-label="Giornex, inizio pagina"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#2563EB"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#FF8A5B"/></linearGradient><clipPath id="gc"><rect width="512" height="300"/></clipPath></defs><rect x="16" y="16" width="480" height="480" rx="120" fill="url(#gb)"/><g clip-path="url(#gc)"><circle cx="256" cy="300" r="112" fill="url(#gs)"/></g><g stroke-linecap="round" stroke="#fff" stroke-width="26"><line x1="112" y1="300" x2="400" y2="300"/><line x1="160" y1="352" x2="352" y2="352" opacity=".85"/><line x1="208" y1="404" x2="304" y2="404" opacity=".7"/></g></svg><span>Giornex</span></a>
     <nav class="cnav" aria-label="Capitoli"><button data-s="0" class="on"><small>01</small>Per artigiani</button><button data-s="1"><small>02</small>Il cliente</button><button data-s="7"><small>03</small>L'ufficio</button><button data-s="9"><small>04</small>Ovunque</button><button data-s="10"><small>05</small>Prova</button></nav><span class="cpct" id="cpct">0%</span><button class="skip" id="skip"><span class="sk-l">Salta intro</span><span class="sk-s">Salta</span></button><a class="hcta" href="app/?ref=sito-barra">Prova gratis</a>
-    <nav class="main" aria-label="Sezioni"><a href="#strumenti">Cosa fa</a><a href="#ovunque">Sincronizzazione</a><a class="btn go" href="app/?ref=sito">Apri Giornex</a></nav>
+    <nav class="main" aria-label="Sezioni"><a href="#prezzi">Prezzi</a><a href="#strumenti">Cosa fa</a><a href="#ovunque">Sincronizzazione</a><a class="btn go" href="app/?ref=sito">Apri Giornex</a></nav>
   </div>
 </header>
 
@@ -772,7 +798,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
         <li><b>Appuntamenti e scadenze</b> ti avvisano da soli</li>
       </ul>
       <div class="efat" role="note"><svg class="efi" viewBox="0 0 56 56" aria-hidden="true"><rect class="eft" width="56" height="56" rx="15"/><path d="M15 9h18l9 9v29H15z" fill="#fff"/><path d="M33 9v9h9" fill="#CFE3EA"/><rect x="15" y="9" width="6" height="4" fill="#1E9E58"/><rect x="21" y="9" width="6" height="4" fill="#fff"/><rect x="27" y="9" width="6" height="4" fill="#D83A3A"/><path d="M20 22h12M20 27.5h17M20 33h10" stroke="#9FB4C2" stroke-width="2.6" stroke-linecap="round" fill="none"/><g class="efs"><circle cx="41" cy="41" r="10.5"/><path d="M36.3 41.2l3.2 3.2 6.2-6.6"/></g></svg><p><b>Fattura elettronica pronta per l'Agenzia delle Entrate</b><span>Dal preventivo accettato al file ufficiale FatturaPA, in un tocco</span></p></div>
-      <div class="cta"><a class="btn go" href="app/?ref=sito-hero">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Salta l'intro</a></div>
+      <div class="cta"><a class="btn go" href="app/?ref=sito-hero">Prova Giornex gratis</a><a class="btn ghost" href="#prezzi" data-skip>Salta l'intro</a></div>
       <ul class="trust trust-h" aria-label="Perché fidarsi">
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span><b>Privacy secondo il GDPR</b>, niente pubblicità</span></li>
       <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Fatto in Italia, <b>a Trento</b></span></li>
@@ -788,7 +814,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
     <div class="ch" data-s="7"><p class="lab">03 — L'ufficio · 1 di 2</p><h2>Fogli di calcolo</h2><p>Lavoro finito, si fanno i conti: materiali, ore e guadagno di ogni cantiere in una tabella con formule in italiano. Selezioni i numeri e il totale te lo propone lui. Apri e salvi anche i file Excel.</p><ul class="tg"><li>Formule</li><li>Grafici</li><li>Excel</li></ul><a class="tryl" href="app/?ref=sito-cap7">Provalo gratis</a></div>
     <div class="ch" data-s="8"><p class="lab">03 — L'ufficio · 2 di 2</p><h2>Scadenze</h2><p>E intanto niente ti scappa: assicurazione e revisione del furgone, F24, certificazioni. Giornex ti avvisa 30 giorni prima, 7 giorni prima e il giorno stesso.</p><ul class="tg"><li>Notifiche</li><li>Furgone</li><li>Tasse</li></ul><a class="tryl" href="app/?ref=sito-cap8">Provalo gratis</a></div>
     <div class="ch" data-s="9"><p class="lab">04 — Ovunque</p><h2>Lo scrivi in cantiere, <em>lo ritrovi in ufficio.</em></h2><p>Telefono, tablet e computer si aggiornano da soli in pochi secondi. Anche senza campo: Giornex sincronizza appena torna la rete.</p></div>
-    <div class="ch" data-s="10"><p class="lab">05 — Prova</p><h2>Prova Giornex. <em>È gratis.</em></h2><p>Funziona su iPhone, Android e computer, senza installare nulla. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p><div class="cta"><a class="btn go" href="app/?ref=sito-intro">Prova Giornex gratis</a><a class="btn ghost" href="#strumenti" data-skip>Scopri di più</a></div><button type="button" class="instl" data-inst hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m-3-3 3 3 3-3"/></svg>Installa l'app sul telefono</button>
+    <div class="ch" data-s="10"><p class="lab">05 — Prova</p><h2>Prova Giornex. <em>È gratis.</em></h2><p>Funziona su iPhone, Android e computer, senza installare nulla. Gratis per sempre fino a 3 preventivi al mese, nessuna carta richiesta.</p><div class="cta"><a class="btn go" href="app/?ref=sito-intro">Prova Giornex gratis</a><a class="btn ghost" href="#prezzi" data-skip>Scopri di più</a></div><button type="button" class="instl" data-inst hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7.5v7m-3-3 3 3 3-3"/></svg>Installa l'app sul telefono</button>
       <div class="soci" id="soci" aria-live="polite"><b>Soci fondatori: Pro gratis per 3 mesi</b><p>I primi 100 artigiani che creano l'account hanno Giornex Pro gratis per 3 mesi, senza carta.<span id="sociN"></span></p><div class="meter" aria-hidden="true"><i id="sociM"></i></div></div>
     </div>
 
@@ -979,6 +1005,40 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
 </section>
 
 
+<section id="prezzi" aria-labelledby="h-pr">
+  <div class="wrap">
+    <h2 id="h-pr" class="rv">Scegli come usarla</h2>
+    <p class="intro rv">Inizi gratis e resti gratis quanto vuoi. Passi a Pro solo quando ti servono più preventivi o la fattura elettronica.</p>
+    <ul class="plans">
+      <li class="plan rv" style="--d:0s">
+        <h3>Gratis</h3>
+        <p class="pp"><b>0 €</b><span>per sempre</span></p>
+        <p class="pd">Per provarla e per chi fa pochi preventivi.</p>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>3 preventivi al mese</b> con accettazione online</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Calendario con note, to-do e promemoria</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Fogli di calcolo, rubrica, scadenze e tariffario</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Sincronizzazione tra telefono, tablet e computer</span></li></ul>
+        <a class="btn ghost" href="app/?ref=sito-prezzi-gratis">Inizia gratis</a>
+      </li>
+      <li class="plan rv" style="--d:.08s">
+        <h3>Pro mensile</h3>
+        <p class="pp"><b>11,99 €</b><span>al mese, IVA inclusa</span></p>
+        <p class="pd">Tutto quello che c'è in Gratis, più:</p>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Preventivi illimitati</b></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Il tuo logo su ogni preventivo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Fattura elettronica dal preventivo accettato</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Assistente che scrive e calcola per te</span></li></ul>
+        <a class="btn go" href="app/?ref=sito-prezzi-mensile">Prova Pro gratis</a>
+        <p class="pn">Disdici quando vuoi.</p>
+      </li>
+      <li class="plan best rv" style="--d:.16s">
+        <span class="ptag">2 mesi gratis</span>
+        <h3>Pro annuale</h3>
+        <p class="pp"><b>119,90 €</b><span>all'anno, IVA inclusa</span></p>
+        <p class="pd">Come il mensile, ma paghi 10 mesi invece di 12: <b>9,99 € al mese</b>.</p>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Preventivi illimitati</b></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Il tuo logo su ogni preventivo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Fattura elettronica dal preventivo accettato</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Risparmi 23,98 € rispetto al mensile</span></li></ul>
+        <a class="btn go" href="app/?ref=sito-prezzi-annuale">Prova Pro gratis</a>
+        <p class="pn">Un solo pagamento all'anno.</p>
+      </li>
+    </ul>
+    <ul class="sure"><li class="rv" style="--d:0.00s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18"/><path d="M4 20L20 4"/></svg><div><h3>Provi senza carta</h3><p>14 giorni di Pro gratis senza inserire la carta. Alla fine nessun addebito automatico.</p></div></li><li class="rv" style="--d:0.06s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M15 9l-6 6M9 9l6 6"/></svg><div><h3>Nessun vincolo</h3><p>Disdici con un tocco dall'app, quando vuoi. Nessuna penale, nessun costo nascosto.</p></div></li><li class="rv" style="--d:0.12s"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.4"/></svg><div><h3>Pagamento protetto</h3><p>Paghi con carta su Stripe: i dati della tua carta non passano da Giornex.</p></div></li><li class="rv" style="--d:0.18s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 8-7 9-4-1-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>I dati restano tuoi</h3><p>Li scarichi quando vuoi. Se torni a Gratis non perdi niente.</p></div></li><li class="rv" style="--d:0.24s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><div><h3>Persone vere, in italiano</h3><p>Scrivi a <a href="mailto:info@giornex.com">info@giornex.com</a>: ti risponde chi ha fatto Giornex.</p></div></li></ul>
+  </div>
+</section>
+
 <section id="strumenti" aria-labelledby="h-str">
   <div class="wrap">
     <h2 id="h-str" class="rv">Nove strumenti, un posto solo</h2>
@@ -1108,7 +1168,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
   function seqLen(){return GL}
   var gsT=-1,gsU=0;function goState(s){gsT=s;gsU=Date.now()+1600;scrollTo({top:seqTop()+seqLen()*s/(K-1)+2,behavior:still?"auto":"smooth"})}
   cbtn.forEach(function(b){b.addEventListener("click",function(){goState(+b.dataset.s)})});
-  [].slice.call(document.querySelectorAll("[data-skip],#skip")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=$("strumenti"),d=document.documentElement,old=d.style.scrollBehavior;d.style.scrollBehavior="auto";var y=t.getBoundingClientRect().top+scrollY-hdr.offsetHeight+1;window.scrollTo({top:y,behavior:"instant"});d.style.scrollBehavior=old;setTimeout(function(){var y2=t.getBoundingClientRect().top+scrollY-hdr.offsetHeight+1;if(Math.abs(scrollY-y2)>4)window.scrollTo({top:y2,behavior:"instant"})},120)})});
+  [].slice.call(document.querySelectorAll("[data-skip],#skip")).forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();var t=$("prezzi"),d=document.documentElement,old=d.style.scrollBehavior;d.style.scrollBehavior="auto";var y=t.getBoundingClientRect().top+scrollY-hdr.offsetHeight+1;window.scrollTo({top:y,behavior:"instant"});d.style.scrollBehavior=old;setTimeout(function(){var y2=t.getBoundingClientRect().top+scrollY-hdr.offsetHeight+1;if(Math.abs(scrollY-y2)>4)window.scrollTo({top:y2,behavior:"instant"})},120)})});
   /* il mestiere che cambia nel titolo */
   (function(){var W=["idraulici","elettricisti","imbianchini","muratori","falegnami","piastrellisti","serramentisti","giardinieri"],k=0,el=$("rot");if(!el||still)return;
     setInterval(function(){if(document.hidden)return;el.classList.add("out");setTimeout(function(){k=(k+1)%W.length;el.textContent=W[k];el.classList.remove("out")},350)},1900)})();
