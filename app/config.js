@@ -4,6 +4,6 @@ window.PLAKA_CFG = {
   anon: "sb_publishable_w6zbLBBLHO8pGUytjM3IiA_I0FW192X",     // chiave "anon public"
   payM: "",   // link di pagamento Stripe, Pro mensile
   payY: "",   // link di pagamento Stripe, Pro annuale
-  portal: "", // link del portale clienti Stripe
+  portal: "https://billing.stripe.com/p/login/fZu9AT8Widw83tS2rl87K00", // link del portale clienti Stripe
   vapid: "BFd2P_EBrsW2U7xkJ9qVceyyROpv4rg9mf7B7u46vpPj8kwoj9cHZDbEJynW2MjMuh_f0vfBsAm-aClvbG8LXXg"
 };
