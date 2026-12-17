@@ -479,6 +479,46 @@ a,button,input,select,textarea,label,[role=button]{touch-action:manipulation}
 .ftsteps{margin:8px 0 14px;padding-left:20px;display:grid;gap:6px;font-size:14px}
 .pvact .ftb,.pvmore .ftb{border-color:#0FA89B;color:#0B8378;font-weight:700}
 @media (max-width:520px){.ftg{grid-template-columns:1fr}}
+/* preventivo guidato */
+#gwm{padding:0}
+.gwbox{max-width:520px;width:100%;display:flex;flex-direction:column;gap:12px}
+.gwh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gwst{display:flex;gap:6px}.gwst i{width:28px;height:6px;border-radius:9px;background:var(--line,#dde5ec)}.gwst i.on{background:var(--brand,#0FA89B)}
+.gwbox .gwn{margin:0;font-size:12.5px;color:var(--mut,#5b6b7a);font-weight:600}
+.gwbox h3{margin:-6px 0 0;font-size:22px;line-height:1.2}
+.gwbox .gws{margin:-4px 0 0;font-size:14px;line-height:1.45;color:var(--mut,#5b6b7a)}
+.gwbox .gwl{margin:4px 0 -4px;font-size:12.5px;font-weight:600;color:var(--mut,#5b6b7a)}
+.gwin{width:100%;box-sizing:border-box;font-size:17px!important;padding:13px 14px!important;border-radius:12px!important}
+textarea.gwin{resize:vertical;min-height:58px;line-height:1.4}
+.gwrow{display:flex;gap:8px;align-items:stretch}.gwrow .gwin{flex:1;min-width:0}
+.gwrow .gwmic{flex:none;padding:0 14px}
+.gwrow2{display:grid;grid-template-columns:72px 92px 1fr;gap:8px}
+.gwmic{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;background:var(--brand,#0FA89B);color:#fff;font:inherit;font-weight:700;font-size:15.5px;min-height:50px;cursor:pointer;padding:0 16px}
+.gwmic svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.gwmic svg rect{fill:#fff;stroke:none}
+.gwmic.on{background:#D8343F;animation:gwp 1.2s ease-in-out infinite}
+@keyframes gwp{50%{box-shadow:0 0 0 8px rgba(216,52,63,.18)}}
+@media (prefers-reduced-motion:reduce){.gwmic.on{animation:none}}
+.gwch{display:flex;flex-wrap:wrap;gap:8px}
+.gwch .chip{border:1px solid var(--line,#dde5ec);background:var(--panel,#fff);border-radius:999px;padding:9px 14px;font:inherit;font-size:14px;cursor:pointer;color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gwch .chip.on{background:var(--brand,#0FA89B);border-color:var(--brand,#0FA89B);color:#fff;font-weight:600}
+.gwadd{align-self:flex-start}
+.gwlist{display:flex;flex-direction:column;gap:6px}
+.gwli{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(15,168,155,.08)}
+.gwli b{display:block;font-size:15px;line-height:1.3}.gwli span{font-size:13.5px;color:var(--mut,#5b6b7a);font-variant-numeric:tabular-nums}
+.gwdel{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:var(--mut,#5b6b7a);padding:4px 8px}
+.gwsum{display:flex;flex-direction:column;gap:8px}
+.gwsum>b{font-size:17px}
+.gwtot{display:flex;align-items:baseline;justify-content:space-between;border-top:1px solid var(--line,#dde5ec);padding-top:10px;margin-top:4px}
+.gwtot span{font-size:14px;color:var(--mut,#5b6b7a)}.gwtot b{font-size:28px;color:var(--brand,#0FA89B);font-variant-numeric:tabular-nums}
+.gwf{display:flex;justify-content:space-between;gap:10px;margin-top:4px}
+.gwf button{min-height:48px;font-size:16px!important}
+.gwf .pb{flex:1;max-width:60%}
+.gwf3 .gwgo{max-width:none}
+.gwbtn{display:inline-flex;align-items:center;gap:6px}
+.gwbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}.gwbtn svg rect{fill:currentColor;stroke:none}
+.gwbox .lnk{align-self:center}
+@media (max-width:600px){#gwm .gwbox{min-height:100%;border-radius:0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}.gwf{position:sticky;bottom:0;background:var(--panel,#fff);padding:8px 0 4px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 </defs></svg>
@@ -551,6 +591,7 @@ a,button,input,select,textarea,label,[role=button]{touch-action:manipulation}
 <div class="tdo" id="tam"><div class="box tabox" id="tamb"></div></div>
 <div class="tdo" id="tum"><div class="box tabox" id="tumb"></div></div>
 <div class="tdo" id="plm"><div class="box tabox plbox" id="plmb"></div></div>
+<div class="tdo" id="gwm"><div class="box gwbox" id="gwmb" role="dialog" aria-label="Preventivo guidato"></div></div>
 <div id="vC"><div class="cbar"><button class="hb" id="cpv" title="Mese precedente">&lsaquo;</button><b id="ctt"></b><button class="hb" id="cnx" title="Mese successivo">&rsaquo;</button><button class="hb" id="cto">Oggi</button><span class="sp"></span><button class="hb on" id="cmm">Mese</button><button class="hb" id="cyy">Anno</button></div><div class="cbody"><div id="cal"></div><aside id="cs"></aside></div></div>
 <div id="hub"><div class="hw"><h2>Cosa vuoi aprire?</h2><p id="hn"></p><div class="hg"><button class="hc" id="hS"><svg viewBox="0 0 48 48"><rect x="5" y="8" width="38" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 18h38M5 28h38M17 8v32M30 8v32" stroke="currentColor" stroke-width="2.5"/></svg><b>Fogli di calcolo</b><span>Tabelle, formule, grafici, IVA e calcoli guidati</span></button><button class="hc" id="hT"><svg viewBox="0 0 48 48"><rect x="7" y="5" width="34" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M14 17l4 4 7-8M14 31l4 4 7-8M30 19h6M30 33h6" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><b>To-do</b><span>Cose da fare e appuntamenti con promemoria e suoneria</span></button><button class="hc" id="hC"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="33" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 19h38M15 4v9M33 4v9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="29" y="26" width="8" height="8" rx="2" fill="#ff2200"/></svg><b>Calendario</b><span>Festivi nazionali in rosso, appuntamenti e giorni lavorativi</span></button><button class="hc" id="hP"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M29 5v9h9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M18 24h14M18 31h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="37" r="7" fill="#16A36A"/><path d="M31.8 37l2.2 2.2 4.2-4.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Preventivi</b><span>Dal tariffario al PDF su WhatsApp, il cliente accetta online</span></button><button class="hc" id="hL"><svg viewBox="0 0 48 48"><path d="M6 25V9a3 3 0 0 1 3-3h16l17 17-19 19z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><circle cx="16" cy="16" r="3.5" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="36" cy="37" r="7" fill="#2A8BE0"/><path d="M36 33.5v7M33.5 35.5c0-1 1.1-1.6 2.5-1.6s2.5.6 2.5 1.6-1.1 1.4-2.5 1.5-2.5.6-2.5 1.6 1.1 1.6 2.5 1.6 2.5-.6 2.5-1.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg><b>Tariffario</b><span>I tuoi prezzi e i margini, nei preventivi con un tocco</span></button><button class="hc" id="hM"><svg viewBox="0 0 48 48"><circle cx="24" cy="26" r="16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24 17v10l6 4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 9l-4 4M38 9l4 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="38" cy="38" r="6" fill="#ff2200"/><path d="M38 35v3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><b>Scadenze</b><span>Assicurazioni, tasse e F24, furgone, certificazioni con avvisi</span></button><button class="hc" id="hR"><svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="24" cy="19" r="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 35c2-6 16-6 18 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M5 13h6M5 24h6M5 35h6" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg><b>Rubrica</b><span>Clienti, corrieri e fornitori: chiama, WhatsApp, mappa</span></button></div></div></div>
 <nav id="bn" aria-label="Sezioni"><button data-v="H"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</button><button data-v="T"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 9l2 2 4-4M8 16h8"/></svg>To-do</button><button data-v="P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2.5h8.5L19 7v14.5H6z"/><path d="M14 2.5V7h5M9.5 12h6M9.5 16h4"/></svg>Preventivi</button><button data-v="C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendario</button><button data-v="L"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12.5V4.5A1.5 1.5 0 0 1 4.5 3h8L21 11.5 12.5 20z"/><circle cx="8" cy="8" r="1.6"/></svg>Tariffario</button></nav>
@@ -1591,7 +1632,7 @@ var now=new Date(),ym=now.toISOString().slice(0,7),acc=0,att=0;QV.pv.forEach(fun
 var PB=$("#plb");if(PB){PB.textContent="";plBar(PB)}var K=$("#pvk");K.textContent="";[["Accettati questo mese",eur(acc),"ka"],["In attesa di risposta",eur(att),"ki"],["Da sollecitare",String(cnt("sol")),"ks"]].forEach(function(a){var c=el("div","pvkc "+a[2]);c.appendChild(el("span",null,a[0]));c.appendChild(el("b",null,a[1]));K.appendChild(c)});
 [["tutti","Tutti"],["b","Bozze"],["i","In attesa"],["a","Accettati"],["r","Rifiutati"],["sol","Da sollecitare"]].forEach(function(a){var c=cnt(a[0]);if(a[0]=="sol"&&!c)return;var b=el("button",PF==a[0]?"on":"",a[1]+" "+c);b.onclick=function(){PF=a[0];pvRender()};F.appendChild(b)});
 var L=$("#pvl");L.textContent="";var q=PQ.toLowerCase(),a=QV.pv.filter(function(x){return(PF=="tutti"||x.st==PF||(PF=="sol"&&pvLate(x)))&&(!q||[x.num,x.ti,x.cn].join(" ").toLowerCase().indexOf(q)>-1)}).sort(function(x,y){return(y.upd||0)-(x.upd||0)});
-if(!QV.pv.length){var e=el("div","pve");e.appendChild(el("b",null,"Il tuo primo preventivo in un minuto"));e.appendChild(el("span",null,"Scrivi i tuoi prezzi nel Tariffario, poi crea il preventivo: il cliente lo riceve su WhatsApp, SMS o email e lo accetta online con un tocco."));var b1=el("button","pb","+ Nuovo preventivo");b1.onclick=function(){pvEdit(null)};var b2=el("button","gb","Apri il tariffario");b2.onclick=function(){show("L")};var rw=el("div","row");rw.appendChild(b2);rw.appendChild(b1);e.appendChild(rw);if(!QV.az.n){var b3=el("button","lnk","Prima inserisci i dati della tua azienda");b3.onclick=azOpen;e.appendChild(b3)}L.appendChild(e);return}
+if(!QV.pv.length){var e=el("div","pve");e.appendChild(el("b",null,"Il tuo primo preventivo in un minuto"));e.appendChild(el("span",null,"Tre passaggi: per chi è, che lavoro fai (anche a voce, con il prezzo) e invio. Il cliente lo riceve su WhatsApp e lo accetta online con un tocco."));var b1=el("button","pb","Crea il preventivo in 3 passaggi");b1.id="pvGw1";b1.onclick=function(){gwOpen()};var b2=el("button","gb","Modulo completo");b2.onclick=function(){pvEdit(null)};var rw=el("div","row");rw.appendChild(b2);rw.appendChild(b1);e.appendChild(rw);if(!QV.az.n){var b3=el("button","lnk","Prima inserisci i dati della tua azienda");b3.onclick=azOpen;e.appendChild(b3)}L.appendChild(e);return}
 if(!a.length){L.appendChild(el("div","tdv","Nessun preventivo qui."));return}
 a.forEach(function(x){var t=pvTot(x),c=el("div","pvc s"+x.st),h=el("div","pvh");h.appendChild(el("span","pvn",x.num));h.appendChild(el("span","pvs s"+x.st,pvStLab(x)));if(pvLate(x))h.appendChild(el("span","pvs sl","Da sollecitare"));c.appendChild(h);
 c.appendChild(el("div","pvt",x.ti||"(senza oggetto)"));var m=el("div","mt",(x.cn||"Cliente non indicato")+"  -  "+itD(x.d)+(x.st=="a"&&x.an?"  -  accettato da "+x.an:"")+(x.anote?"  -  \u201c"+x.anote+"\u201d":""));c.appendChild(m);
@@ -1732,6 +1773,73 @@ setInterval(function(){pvSync(false)},60000);document.addEventListener("visibili
 $("#hP").onclick=function(){show("P")};$("#pvAdd").onclick=function(){pvEdit(null)};$("#pvAz").onclick=azOpen;$("#pvq").oninput=function(){PQ=this.value.trim();pvRender()};
 document.addEventListener("keydown",function(e){if(e.key=="Escape")["#lip","#azm","#pvsm"].forEach(function(q){$(q).style.display="none"})});
 if(VIEW=="H")hubInfo();
+
+// ---- preventivo guidato in 3 passaggi (anche a voce)
+var GW=null,GWREC=null;
+function gwNum(s){s=String(s||"").trim().replace(/\s/g,"");if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"");s=s.replace(",",".");var v=parseFloat(s);return isFinite(v)?v:0}
+var GWU={"ora":"ore","ore":"ore","h":"ore","mq":"mq","metri quadri":"mq","metri quadrati":"mq","metro quadro":"mq","metri lineari":"ml","ml":"ml","metri":"m","metro":"m","pezzi":"pz","pezzo":"pz","pz":"pz","giorni":"gg","giorno":"gg","gg":"gg","chili":"kg","kg":"kg","litri":"lt","km":"km","chilometri":"km"};
+function gwParse(t){t=String(t||"").replace(/\s+/g," ").trim();var o={n:"",q:1,u:"pz",p:0},N="(\\d{1,3}(?:\\.\\d{3})+(?:,\\d{1,2})?|\\d+(?:[.,]\\d{1,2})?)";
+var m=new RegExp("(?:\\b(?:a|da|per|prezzo|costo|totale)\\s+)?(?:€\\s*"+N+"|"+N+"\\s*(?:euro|eur|€))","i").exec(t);
+if(m){o.p=gwNum(m[1]||m[2]);t=(t.slice(0,m.index)+" "+t.slice(m.index+m[0].length)).trim()}
+var ks=Object.keys(GWU).sort(function(a,b){return b.length-a.length}).map(function(k){return k.replace(/ /g,"\\s+")}).join("|");
+var q=new RegExp("\\b"+N+"\\s+("+ks+")\\b(?:\\s+di)?","i").exec(t);
+if(q){o.q=gwNum(q[1])||1;o.u=GWU[q[2].toLowerCase().replace(/\s+/g," ")]||"pz";t=(t.slice(0,q.index)+" "+t.slice(q.index+q[0].length)).trim()}
+t=t.replace(/\s+(a|per|da|di)\s*$/i,"").replace(/^[\s,.;:-]+|[\s,.;:-]+$/g,"").replace(/\s{2,}/g," ");
+o.n=t?t.charAt(0).toUpperCase()+t.slice(1):"";return o}
+function gwIvaDef(){var az=QV.az||{};if(az.rf=="RF19")return 0;return IVA.indexOf(+az.iv)>-1?+az.iv:22}
+function gwOpen(){if(!plCanNew()){plOpen("limit");return}GW={st:1,cn:"",ctel:"",cid:"",ti:"",r:[],iv:gwIvaDef(),dr:{n:"",p:"",q:1,u:"pz"}};gwDraw();$("#gwm").style.display="flex"}
+function gwClose(force){if(!force&&GW&&(GW.r.length||GW.cn)&&!confirm("Uscire? Il preventivo non è ancora salvato."))return;gwStop();$("#gwm").style.display="none";GW=null}
+function gwStop(){if(GWREC){try{GWREC.abort()}catch(e){}GWREC=null}document.querySelectorAll("#gwmb .gwmic.on").forEach(function(b){b.classList.remove("on");b.lastChild.textContent=b.dataset.l})}
+function gwMic(lab,onText,onEnd){var b=el("button","gwmic");b.type="button";b.dataset.l=lab;b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';b.appendChild(el("span",null,lab));
+b.onclick=function(){if(GWREC){var r0=GWREC;gwStop();try{r0.stop()}catch(e){}return}
+var GWSR=window.SpeechRecognition||window.webkitSpeechRecognition||null;if(!GWSR){pvToast("Su questo telefono usa il microfono della tastiera per dettare.");return}
+var r;try{r=new GWSR()}catch(e){pvToast("Il microfono non è disponibile qui: usa quello della tastiera.");return}
+r.lang="it-IT";r.interimResults=true;r.continuous=false;r.maxAlternatives=1;var fin="";
+r.onresult=function(ev){var tmp="";for(var i=ev.resultIndex;i<ev.results.length;i++){var t=ev.results[i][0].transcript;if(ev.results[i].isFinal)fin+=t+" ";else tmp+=t}onText((fin+tmp).trim(),false)};
+r.onerror=function(ev){if(ev.error=="not-allowed"||ev.error=="service-not-allowed")pvToast("Per dettare consenti l'uso del microfono, oppure usa quello della tastiera.");else if(ev.error=="no-speech")pvToast("Non ho sentito niente: riprova parlando vicino al telefono.")};
+r.onend=function(){if(GWREC===r){GWREC=null;b.classList.remove("on");b.lastChild.textContent=lab}if(fin.trim())onText(fin.trim(),true);if(onEnd)onEnd()};
+GWREC=r;b.classList.add("on");b.lastChild.textContent="Ti ascolto... tocca per finire";try{r.start()}catch(e){GWREC=null;b.classList.remove("on");b.lastChild.textContent=lab}};return b}
+function gwHead(B,t,sub){var hd=el("div","gwh");var st=el("div","gwst");[1,2,3].forEach(function(i){st.appendChild(el("i",i<=GW.st?"on":""))});hd.appendChild(st);var cx=el("button","pvx","\u00d7");cx.setAttribute("aria-label","Chiudi");cx.onclick=function(){gwClose()};hd.appendChild(cx);B.appendChild(hd);
+B.appendChild(el("p","gwn","Passaggio "+GW.st+" di 3"));B.appendChild(el("h3",null,t));if(sub)B.appendChild(el("p","gws",sub))}
+function gwFoot(B,back,next,nextLab,nextCls){var f=el("div","gwf");if(back){var b=el("button","gb","Indietro");b.onclick=back;f.appendChild(b)}else f.appendChild(el("span"));var n=el("button",nextCls||"pb",nextLab);n.onclick=next;f.appendChild(n);B.appendChild(f);return n}
+function gwDraw(){var B=$("#gwmb");if(!B||!GW)return;gwStop();B.textContent="";var X=GW;
+if(X.st==1){gwHead(B,"Per chi è il preventivo?","Scrivi o detta il nome. Il cellulare serve per mandarlo su WhatsApp.");
+var iN=el("input","gwin");iN.placeholder="Nome e cognome del cliente";iN.value=X.cn;iN.autocomplete="off";iN.oninput=function(){X.cn=iN.value.slice(0,120);X.cid=""};
+var r1=el("div","gwrow");r1.appendChild(iN);r1.appendChild(gwMic("Detta",function(t){iN.value=t.replace(/[.]+$/,"");X.cn=iN.value.slice(0,120);X.cid=""}));B.appendChild(r1);
+var iT=el("input","gwin");iT.type="tel";iT.inputMode="tel";iT.placeholder="Cellulare (facoltativo)";iT.value=X.ctel;iT.oninput=function(){X.ctel=iT.value.slice(0,40)};B.appendChild(iT);
+var cl=(typeof RB!="undefined"?RB:[]).filter(function(r){return r&&r.n&&(r.ty||"c")=="c"}).slice(-6).reverse();
+if(cl.length){B.appendChild(el("p","gwl","Oppure scegli dalla rubrica"));var ch=el("div","gwch");cl.forEach(function(r){var b=el("button","chip"+(X.cid==r.id?" on":""),r.n);b.onclick=function(){X.cid=r.id;X.cn=r.n;X.ctel=r.tel||"";gwDraw()};ch.appendChild(b)});B.appendChild(ch)}
+var full=el("button","lnk","Preferisci il modulo completo? Aprilo qui");full.id="gwFull";full.onclick=function(){gwToFull()};B.appendChild(full);
+gwFoot(B,null,function(){if(!X.cn.trim()){pvToast("Scrivi il nome del cliente");iN.focus();return}X.st=2;gwDraw()},"Avanti");setTimeout(function(){if(!X.cn)iN.focus()},60);return}
+if(X.st==2){gwHead(B,"Che lavoro fai?","Detta il lavoro con il prezzo, per esempio: «sostituzione rubinetto cucina 180 euro» oppure «manodopera 3 ore a 40 euro».");
+var D=X.dr,ta=el("textarea","gwin");ta.rows=2;ta.placeholder="Descrizione del lavoro o del materiale";ta.value=D.n;ta.oninput=function(){D.n=ta.value.slice(0,300)};
+var rw=el("div","gwrow2"),iq=el("input","gwin gwq");iq.inputMode="decimal";iq.value=D.q==1&&D.u=="pz"?"":String(D.q).replace(".",",");iq.placeholder="Q.tà";iq.oninput=function(){D.q=gwNum(iq.value)||1};
+var su=el("select","gwin gwu");UNI.forEach(function(u){var o=el("option",null,u);o.value=u;su.appendChild(o)});su.value=D.u;su.onchange=function(){D.u=su.value};
+var ip=el("input","gwin gwp");ip.inputMode="decimal";ip.placeholder="Prezzo €";ip.value=D.p;ip.oninput=function(){D.p=ip.value};
+var apply=function(t,fin){var o=gwParse(t);ta.value=o.n||t;D.n=ta.value.slice(0,300);if(fin){if(o.p){D.p=String(o.p).replace(".",",");ip.value=D.p}if(o.q!=1||o.u!="pz"){D.q=o.q;D.u=o.u;iq.value=String(o.q).replace(".",",");su.value=o.u}}};
+B.appendChild(gwMic("Tocca e parla",apply));B.appendChild(ta);rw.appendChild(iq);rw.appendChild(su);rw.appendChild(ip);B.appendChild(rw);
+var add=el("button","gb gwadd","+ Aggiungi questa voce");var push=function(){var p=gwNum(D.p);if(!String(D.n).trim()){return false}if(!p){pvToast("Scrivi il prezzo di questa voce");ip.focus();return null}X.r.push({n:String(D.n).trim(),u:D.u,q:D.q||1,p:p,iv:X.iv,sc:0});X.dr={n:"",p:"",q:1,u:"pz"};return true};
+add.onclick=function(){var k=push();if(k===false){pvToast("Scrivi o detta il lavoro");ta.focus();return}if(k)gwDraw()};B.appendChild(add);
+var li=(QV.li||[]).slice(0,40);if(li.length){B.appendChild(el("p","gwl","Dal tuo tariffario, con un tocco"));var ch=el("div","gwch");li.slice(0,8).forEach(function(x){var b=el("button","chip",x.n+" \u00b7 "+eur(x.p));b.onclick=function(){X.r.push({n:x.n,u:x.u,q:1,p:x.p,iv:X.iv==0?0:x.iv,sc:0});gwDraw()};ch.appendChild(b)});B.appendChild(ch)}
+if(X.r.length){var L=el("div","gwlist");X.r.forEach(function(r,i){var row=el("div","gwli");var t=el("div");t.appendChild(el("b",null,r.n));t.appendChild(el("span",null,(r.q!=1||r.u!="pz"?String(r.q).replace(".",",")+" "+r.u+" \u00d7 ":"")+eur(r.p)));row.appendChild(t);var x=el("button","gwdel","\u00d7");x.setAttribute("aria-label","Togli "+r.n);x.onclick=function(){X.r.splice(i,1);gwDraw()};row.appendChild(x);L.appendChild(row)});B.insertBefore(L,B.querySelector(".gwmic"))}
+var fl=el("button","lnk","Preferisci il modulo completo? Aprilo qui");fl.onclick=function(){gwToFull()};B.appendChild(fl);gwFoot(B,function(){X.st=1;gwDraw()},function(){var k=push();if(k===null)return;if(!X.r.length){pvToast("Aggiungi almeno un lavoro con il prezzo");ta.focus();return}X.st=3;gwDraw()},"Avanti");return}
+// passaggio 3
+gwHead(B,"Controlla e invia","Il cliente riceve il preventivo e lo accetta con un tocco.");
+var box=el("div","gwsum");box.appendChild(el("p","gwl","Cliente"));box.appendChild(el("b",null,X.cn+(X.ctel?" \u00b7 "+X.ctel:"")));
+var ti=el("input","gwin");ti.placeholder="Oggetto del lavoro (facoltativo)";ti.value=X.ti||(X.r.length==1?X.r[0].n:"");X.ti=ti.value;ti.oninput=function(){X.ti=ti.value.slice(0,200)};box.appendChild(el("p","gwl","Oggetto"));box.appendChild(ti);
+var L=el("div","gwlist");X.r.forEach(function(r){var row=el("div","gwli");var t=el("div");t.appendChild(el("b",null,r.n));t.appendChild(el("span",null,(r.q!=1||r.u!="pz"?String(r.q).replace(".",",")+" "+r.u+" \u00d7 "+eur(r.p)+" = ":"")+eur(r2(r.q*r.p))));row.appendChild(t);L.appendChild(row)});box.appendChild(L);
+box.appendChild(el("p","gwl","IVA"));var ivc=el("div","gwch");[[22,"22%"],[10,"10% (casa)"],[4,"4%"],[0,"Senza IVA"]].forEach(function(a){var b=el("button","chip"+(X.iv==a[0]?" on":""),a[1]);b.onclick=function(){X.iv=a[0];X.r.forEach(function(r){r.iv=a[0]});gwDraw()};ivc.appendChild(b)});box.appendChild(ivc);
+var T=pvTot({r:X.r}),tt=el("div","gwtot");tt.appendChild(el("span",null,X.iv?"Totale con IVA":"Totale"));tt.appendChild(el("b",null,eur(T.tot)));box.appendChild(tt);B.appendChild(box);
+var f=el("div","gwf gwf3");var bk=el("button","gb","Indietro");bk.onclick=function(){X.st=2;gwDraw()};var sv=el("button","gb","Salva bozza");sv.onclick=function(){gwSave(false)};var go=el("button","pb gwgo","Invia al cliente");go.onclick=function(){gwSave(true)};f.appendChild(bk);f.appendChild(sv);f.appendChild(go);B.appendChild(f);
+var full=el("button","lnk","Aggiungi altri dettagli nel modulo completo");full.onclick=function(){gwToFull()};B.appendChild(full)}
+function gwDraft(){var X=GW;var d={id:rid(),ct:Date.now(),num:"",d:tdToday(),val:30,cid:X.cid||"",cn:X.cn.trim(),ctel:X.ctel.trim(),cem:"",ti:(X.ti||"").trim(),r:X.r.map(function(r){return{n:r.n,u:r.u,q:r.q,p:r.p,iv:r.iv,sc:0}}),no:QV.az.cond||"",st:"b"};if(X.cid){var c=(RB||[]).filter(function(r){return r.id==X.cid})[0];if(c)d.cem=c.em||""}d.num=pvNextNum(d.d);return d}
+function gwSave(send){if(!GW)return;if(!GW.r.length){GW.st=2;gwDraw();return}PVU=null;PVD=gwDraft();pvCommit();var x=PVU;gwClose(true);if(VIEW!="P")show("P");pvRender();
+if(send)pvSendOpen(x);else pvToast("Preventivo "+x.num+" salvato tra le bozze")}
+function gwToFull(){if(!GW)return;var X=GW;if(X.st==2&&String(X.dr.n).trim()&&gwNum(X.dr.p)){X.r.push({n:String(X.dr.n).trim(),u:X.dr.u,q:X.dr.q||1,p:gwNum(X.dr.p),iv:X.iv,sc:0})}
+var d=gwDraft();gwClose(true);PVU=null;PVD=d;if(!PVD.r.length)PVD.r.push({n:"",u:"pz",q:1,p:0,iv:QV.az.iv||22,sc:0});pvForm();$("#pvm").style.display="flex";pvFit()}
+(function(){var A=$("#pvAdd");if(A&&!$("#pvGw")){var g=el("button","gb gwbtn");g.id="pvGw";g.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';g.appendChild(document.createTextNode("Veloce, anche a voce"));g.onclick=gwOpen;A.parentNode.insertBefore(g,A.nextSibling)}
+var M=$("#gwm");if(M)M.addEventListener("click",function(e){if(e.target===M)gwClose()})})();
+if(navigator.webdriver)window.__gw={parse:gwParse,qv:function(){return QV},rb:function(){return RB},sheetClose:pvSheetClose};
 
 // ---- TARIFFARIO: i tuoi prezzi in una sezione (stessi dati usati nei preventivi, sincronizzati in o.q.li)
 var TF={q:"",c:"",sel:{}};
