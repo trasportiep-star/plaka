@@ -632,8 +632,8 @@ section.hero{padding:0}
 .gx-done b{font:800 18px/1.1 var(--display);color:#0E7A46}.gx-done span{color:#5C7270;font-size:12px}
 
 /* scena iniziale: computer, tablet e telefono */
-.gxhero{position:relative;width:min(100%,640px,calc(var(--vh,9999px)*1.36));aspect-ratio:640/470;container-type:inline-size;transition:opacity .5s,transform .6s;font-family:var(--body);color:#15302E}
-.gxhero.off{opacity:0;transform:scale(.95);pointer-events:none}
+.gxhero{position:relative;width:min(100%,640px,calc(var(--vhh,9999px)*1.36));aspect-ratio:640/470;container-type:inline-size;transition:opacity .3s;contain:layout style;font-family:var(--body);color:#15302E}
+.gxhero.off{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility 0s .3s}
 .hx-lap{position:absolute;left:11%;top:0;width:78%}
 .hx-lscr{background:#0E1B27;border-radius:2.2cqw 2.2cqw .6cqw .6cqw;padding:1.3cqw;box-shadow:0 3cqw 6cqw -2cqw rgba(15,36,54,.35)}
 .hx-lin{background:#F5F9F8;border-radius:.9cqw;overflow:hidden;aspect-ratio:16/10;display:flex;flex-direction:column}
@@ -697,7 +697,8 @@ section.hero{padding:0}
   .ch .soci,.ch .ntf span{display:none}
   .ch .cta .btn{min-height:46px}
   .ch .cta .btn.ghost{display:none}
-  .gxvis{transition:height .4s ease}
+  .gxhero{position:absolute;left:50%;top:calc(var(--vhh,300px)/2);translate:-50% -50%;will-change:opacity}
+  .gx-ph{will-change:transform,opacity}.gx-ph.off,.gxsync.off{visibility:hidden;transition:opacity .3s,visibility 0s .3s}
   .ghost-n,.sbar,.hint{display:none}
   .gxpin::after{display:none}
 }
@@ -1016,7 +1017,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
         <h3>Pro mensile</h3>
         <p class="pp"><b>11,99 €</b><span>al mese, IVA inclusa</span></p>
         <p class="pd">Tutto quello che c'è in Gratis, più:</p>
-        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Preventivi illimitati</b></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Il tuo logo su ogni preventivo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Fattura elettronica dal preventivo accettato</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Assistente che scrive e calcola per te</span></li></ul>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Preventivi illimitati</b></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>3 modelli di preventivo con il tuo logo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Fattura elettronica dal preventivo accettato</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Assistente che scrive e calcola per te</span></li></ul>
         <a class="btn go" href="https://buy.stripe.com/fZu9AT8Widw83tS2rl87K00?locale=it" rel="noopener">Abbonati a Giornex Pro</a>
         <p class="pn">Pagamento sicuro con Stripe. Disdici quando vuoi.</p>
       </li>
@@ -1025,7 +1026,7 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
         <h3>Pro annuale</h3>
         <p class="pp"><b>119,90 €</b><span>all'anno, IVA inclusa</span></p>
         <p class="pd">Come il mensile, ma paghi 10 mesi invece di 12: <b>9,99 € al mese</b>.</p>
-        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Preventivi illimitati</b></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Il tuo logo su ogni preventivo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Fattura elettronica dal preventivo accettato</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Risparmi 23,98 € rispetto al mensile</span></li></ul>
+        <ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>Preventivi illimitati</b></span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>3 modelli di preventivo con il tuo logo</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Fattura elettronica dal preventivo accettato</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>Risparmi 23,98 € rispetto al mensile</span></li></ul>
         <a class="btn go" href="https://buy.stripe.com/6oU14na0m63GaWk2rl87K01?locale=it" rel="noopener">Abbonati a Giornex Pro</a>
         <p class="pn">Un solo pagamento all'anno, con Stripe.</p>
       </li>
@@ -1174,11 +1175,18 @@ footer .fnav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:
   var ph=$("gxph"),vis=seq.querySelector(".gxvis"),syncw=$("gxsync");
   var fitState=0;
   var pinEl=document.getElementById("pin");
-  function fit(){var w=innerWidth,h=pinEl.clientHeight||innerHeight,mob=w<=820,vh,s;
-    if(mob){var c=chs[fitState]||chs[0],ch=c.offsetHeight,rt=fitState===0&&document.getElementById("rot");if(rt){var t0=rt.textContent;["serramentisti","piastrellisti","elettricisti"].forEach(function(x){rt.textContent=x;ch=Math.max(ch,c.offsetHeight)});rt.textContent=t0}vh=Math.max(190,h-64-ch-46);vis.style.setProperty("--vh",vh+"px");s=Math.min(1,(vh-24)/680,(w-48)/330)}
-    else{vis.style.removeProperty("--vh");s=Math.min(1,(h-64-36)/640,vis.clientWidth/330)}
-    curS=+s.toFixed(3);ph.style.setProperty("--s",curS);syncw.style.setProperty("--s2",mob?Math.min(1,(vh-10)/(w*.76+72)).toFixed(3):"1")}
-  fit();addEventListener("resize",fit);if(window.visualViewport)visualViewport.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  var FM={},FK="";
+  function chH(i){if(FM[i])return FM[i];var c=chs[i]||chs[0],ch=c.offsetHeight,rt=i===0&&document.getElementById("rot");if(rt){var t0=rt.textContent;["serramentisti","piastrellisti","elettricisti"].forEach(function(x){rt.textContent=x;ch=Math.max(ch,c.offsetHeight)});rt.textContent=t0}return FM[i]=ch}
+  function refit(){FM={};fit()}
+  function fit(){var w=innerWidth,h=pinEl.clientHeight||innerHeight,mob=w<=820,vh,s,k=w+"x"+h;
+    if(k!==FK){FK=k;FM={}}
+    if(mob){vh=Math.max(190,h-64-chH(fitState)-46);vis.style.setProperty("--vh",vh+"px");var vh0=Math.max(190,h-64-chH(0)-46)+"px";if(LHV!==vh0){LHV=vh0;vis.style.setProperty("--vhh",vh0)}s=Math.min(1,(vh-24)/680,(w-48)/330)}
+    else{vis.style.removeProperty("--vh");vis.style.removeProperty("--vhh");LHV="";s=Math.min(1,(h-64-36)/640,vis.clientWidth/330)}
+    curS=+s.toFixed(3);ph.style.setProperty("--s",curS);syncw.style.setProperty("--s2",mob?Math.min(.92,(vh-10)/(w*.76+72)).toFixed(3):"1")}
+  var LHV="";
+  fit();addEventListener("resize",fit);addEventListener("load",refit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(refit);
+  /* misuro le altre scene quando il telefono e fermo */
+  (window.requestIdleCallback||function(f){setTimeout(f,900)})(function(){if(innerWidth<=820)chs.forEach(function(c,i){chH(i)})});
   /* rotazione 3D del telefono: ondeggia piano e "gira" a ogni capitolo */
   var ry=-14,rx=6,kick=0,kv=0,t0=performance.now(),spinOn=false,glEl=null,curS=1;
   function spin(now){if(!active||document.hidden||ph.classList.contains("off")){spinOn=false;return}
@@ -1417,7 +1425,7 @@ fetch("https://lfifvxxnvohzcfuwkroe.supabase.co/functions/v1/smooth-responder?so
     at(1600+Q.length*2600+1800,function(){play()})}
   function stop(){run++;T.forEach(clearTimeout);T=[];on=false}
   if(matchMedia("(prefers-reduced-motion: reduce)").matches){reset();EV.forEach(function(a){ev(a,a[4]).classList.add("in")});window.gxHero={play:function(){},stop:function(){}};return}
-  reset();window.gxHero={play:function(){if(!on)play()},stop:stop};
+  reset();var wt=null;window.gxHero={play:function(){clearTimeout(wt);if(!on)wt=setTimeout(play,650)},stop:function(){clearTimeout(wt);stop()}};
   if(!H.classList.contains("off"))play();
   document.addEventListener("visibilitychange",function(){if(document.hidden)stop()});
 })();
