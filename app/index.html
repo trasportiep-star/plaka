@@ -562,6 +562,9 @@ textarea.gwin{resize:vertical;min-height:58px;line-height:1.4}
 .rpf textarea{height:auto!important;min-height:0!important;resize:vertical}
 .rpbox .rpf textarea[rows="4"]{height:112px!important}.rpbox .rpf textarea[rows="2"]{height:70px!important}
 .rpg3{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 70px}
+.pncard{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:60;max-width:520px;margin:0 auto;background:#fff;color:#0F2436;border-radius:18px;padding:14px 16px;box-shadow:0 0 0 1.5px rgba(15,168,155,.45),0 18px 40px -14px rgba(15,36,54,.45);display:flex;flex-direction:column;gap:10px}
+.pncard b{display:block;font-size:16px}.pncard span{display:block;margin-top:3px;font-size:14px;line-height:1.4}
+.pnact{display:flex;gap:8px}.pnact button{flex:1;min-height:44px}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 </defs></svg>
@@ -1885,7 +1888,7 @@ var M=$("#gwm");if(M)M.addEventListener("click",function(e){if(e.target===M)gwCl
 if(navigator.webdriver)window.__gw={parse:gwParse,qv:function(){return QV},rb:function(){return RB},sheetClose:pvSheetClose};
 // ---- dopo l'invio: proponi le notifiche per sapere subito quando il cliente accetta
 var gwSheet0=pvSheet;pvSheet=function(){gwSheet0.apply(this,arguments);try{var B=$("#pvsmb");if(!B||B.querySelector(".pvnot")||!SY.on)return;var ok=("Notification" in window)&&Notification.permission==="granted";if(ok)return;
-var d=el("div","pvnot");d.appendChild(el("span",null,"Vuoi una notifica sul telefono appena il cliente accetta?"));var b=el("button","gb","Attiva le notifiche");b.onclick=function(){pushEnable();d.remove()};d.appendChild(b);B.appendChild(d)}catch(e){}};
+var d=el("div","pvnot");d.appendChild(el("span",null,"Vuoi una notifica sul telefono appena il cliente accetta?"));var b=el("button","gb","Attiva le notifiche");b.onclick=function(){if(!alOn())alSet(true);pushEnable();d.remove()};d.appendChild(b);B.appendChild(d)}catch(e){}};
 // ---- to-do a voce: detti "chiamare Rossi domani alle 15 e 30" e lo aggiunge con giorno e ora
 var TDGG=["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],TDMM=["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
 function tdVN(t){t=String(t||"");
@@ -2019,6 +2022,22 @@ var m=el("div","tdo");m.id="rpm";var bx=el("div","box rpbox");bx.id="rpmb";bx.se
 var h=$("#hR");if(h){h.id="hW";h.innerHTML='<svg viewBox="0 0 48 48"><rect x="9" y="5" width="30" height="38" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 15h16M16 22h16M16 29h9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M27 37c2-3 4-3 5-1s3 2 5-2" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><b>Rapportini</b><span>Lavori fatti, ore e materiali, anche a voce. Il cliente firma sul telefono</span>';h.onclick=function(){show("W")}}})();
 var show0=show;show=function(v){var w=$("#vW");if(w)w.style.display=v=="W"?"flex":"none";show0(v);if(v=="W"){document.querySelector("header h1").textContent="Rapportini";document.title="Rapportini - Giornex";rpRender()}};
 if(navigator.webdriver&&window.__gw){window.__gw.rpParse=function(t){return rpParse(t)};window.__gw.rp=function(){return RP}}
+
+// ---- notifiche del telefono: si riattivano da sole a ogni accesso e, se mancano, l'app le propone
+async function pnRenew(){try{if(!SB||!SY.on||!alOn()||!CFG.vapid)return false;if(!("serviceWorker"in navigator)||!("PushManager"in window)||!window.Notification||Notification.permission!="granted")return false;
+var reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(CFG.vapid)});
+var j=sub.toJSON(),tz="Europe/Rome";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||tz}catch(e){}if(!SY.on)return false;
+var r=await SB.from("push_subs").upsert({endpoint:j.endpoint,user_id:SY.uid,p256dh:j.keys.p256dh,auth:j.keys.auth,tz:tz,hb:TS.hb,hd:TS.hd},{onConflict:"endpoint"});return !(r&&r.error)}catch(e){return false}}
+function pnCard(){if($("#pnc")||!SY.on||!alOn()||!tdIsPhone())return;var std=false;try{std=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true}catch(e){}
+var has=("PushManager"in window)&&!!window.Notification,ios=/iPhone|iPod|iPad/i.test(navigator.userAgent)||(/Macintosh/i.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
+if(has&&Notification.permission=="granted")return;if(!has&&!(ios&&!std))return;
+try{if(sessionStorage.getItem("gx-pn"))return;sessionStorage.setItem("gx-pn","1")}catch(e){}
+var den=has&&Notification.permission=="denied",c=el("div","pncard");c.id="pnc";c.setAttribute("role","status");var t=el("div");
+t.appendChild(el("b",null,"Ricevi le notifiche sul telefono"));
+t.appendChild(el("span",null,!has?"Su iPhone: in Safari tocca Condividi, poi Aggiungi alla schermata Home. Apri Giornex da quell'icona e attiva le notifiche.":den?"Ora sono bloccate. Apri le Impostazioni del telefono, cerca Giornex (o il browser), poi Notifiche, e consentile.":"Preventivi accettati, scadenze e promemoria ti arrivano anche con l'app chiusa."));c.appendChild(t);
+var a=el("div","pnact");if(has&&!den){var y=el("button","pb","Attiva");y.id="pnGo";y.onclick=function(){c.remove();pushEnable()};a.appendChild(y)}var n=el("button","gb",has&&!den?"Più tardi":"Ho capito");n.onclick=function(){c.remove()};a.appendChild(n);c.appendChild(a);document.body.appendChild(c)}
+var pnStart0=syStart;syStart=function(s){pnStart0(s);setTimeout(function(){pnRenew().then(function(ok){if(!ok)pnCard()})},1200)};
+document.addEventListener("visibilitychange",function(){if(!document.hidden)pnRenew()});
 
 // ---- TARIFFARIO: i tuoi prezzi in una sezione (stessi dati usati nei preventivi, sincronizzati in o.q.li)
 var TF={q:"",c:"",sel:{}};
