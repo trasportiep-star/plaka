@@ -258,10 +258,20 @@ async function foundersLeft(db) {
 function monthStartIso() { const d = new Date(); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1)).toISOString(); }
 async function planFor(db, user, claim = true) {
   const uid = user.id;
-  const [{ data: comp }, { data: bc }] = await Promise.all([
+  const [{ data: comp }, { data: bc0 }] = await Promise.all([
     db.from("billing_comp").select("user_id").eq("user_id", uid).maybeSingle(),
     db.from("billing_customers").select("customer").eq("user_id", uid).maybeSingle(),
   ]);
+  let bc = bc0;
+  if (!bc && user.email && (user.email_confirmed_at || user.confirmed_at)) {
+    const em = String(user.email).trim().toLowerCase();
+    const { data: pend } = await db.from("billing_pending").select("customer").eq("email", em).order("created_at", { ascending: false }).limit(1).maybeSingle();
+    if (pend && pend.customer) {
+      const { error: pe } = await db.from("billing_customers").upsert({ user_id: uid, customer: String(pend.customer), email: em }, { onConflict: "user_id" });
+      if (!pe) { await db.from("billing_pending").delete().eq("customer", String(pend.customer)); bc = { customer: String(pend.customer) }; }
+      else console.error("ABBINA: " + pe.message);
+    }
+  }
   let sub = null;
   if (bc && bc.customer) { const r = await db.from("billing_subs").select("status,interval,period_end,cancel_at_period_end").eq("customer", bc.customer).maybeSingle(); sub = r.data || null; }
   const created = Date.parse(user.created_at || "") || Date.now();
@@ -300,8 +310,15 @@ async function handleStripe(req) {
     if (/^[0-9a-f-]{36}$/.test(uid) && o.customer) {
       const { error } = await db.from("billing_customers").upsert({ user_id: uid, customer: String(o.customer), email: (o.customer_details && o.customer_details.email) || null }, { onConflict: "user_id" });
       if (error) { console.error("STRIPE cliente: " + error.message); return j({ error: "db" }, 500); }
+    } else if (o.customer) {
+      // pagato dal sito senza account: lo abbiniamo all'account con la stessa email (verificata) quando entra
+      const em = String((o.customer_details && o.customer_details.email) || o.customer_email || "").trim().toLowerCase();
+      if (em) {
+        const { error } = await db.from("billing_pending").upsert({ customer: String(o.customer), email: em, created_at: now }, { onConflict: "customer" });
+        if (error) { console.error("STRIPE in attesa: " + error.message); return j({ error: "db" }, 500); }
+      }
     }
-    if (o.customer && o.subscription && o.payment_status === "paid") {
+    if (o.customer && o.subscription && (o.payment_status === "paid" || o.payment_status === "no_payment_required")) {
       await db.from("billing_subs").upsert({ customer: String(o.customer), sub: String(o.subscription), status: "active", ev_ts: evTs, updated_at: now }, { onConflict: "customer", ignoreDuplicates: true });
     }
   } else if (typ.indexOf("customer.subscription.") === 0 && o.customer) {
