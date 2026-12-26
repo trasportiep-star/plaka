@@ -58,18 +58,32 @@ label{font-size:13px;font-weight:600;color:var(--mut)}
 @media (max-width:520px){.to{text-align:left}}
 @media print{body::before,body::after,.act,.frm,.ct{display:none}.top{background:#fff!important;color:#000;padding:10px 0}.card{box-shadow:none;border:0;margin-top:0;backdrop-filter:none;background:#fff}.tt .big b{color:#000;-webkit-text-fill-color:#000;background:none}}
 @media (prefers-reduced-motion:reduce){.ring,.tick{animation:none;stroke-dashoffset:0}}
+
+/* pagina del cliente: stesso modello e stesso colore del PDF */
+:root{--acc:#0B8378;--bg:#F3F6F8;--panel:#fff;--solid:#fff;--ink:#16212D;--mut:#5C6A78;--line:#DEE4E9;--brand:var(--acc);--ok:#128048;--no:#C22F36;--btn:var(--acc);--btnink:#fff;--sh:0 1px 2px rgba(16,35,58,.05),0 14px 40px rgba(16,35,58,.08);color-scheme:light}
+body::before,body::after{display:none}.gb.wa{color:#0F7A4B}.pb{background:var(--acc);color:#fff;box-shadow:none}.tt .big b{background:none;-webkit-text-fill-color:currentColor;color:var(--acc)}.card{margin-top:0;border:0}
+.top{background:#fff;color:var(--ink);padding:22px 0 0}.top .wrap{justify-content:space-between;align-items:flex-start;padding-bottom:20px;border-bottom:4px solid var(--acc)}.top .wrap .az:only-child b{font-size:28px;color:var(--acc)}.lg{box-shadow:none;padding:0;border-radius:0;max-height:110px;object-fit:contain}.az{min-width:0;overflow-wrap:anywhere}.lg+.az{text-align:right}.az span{color:var(--mut);opacity:1}.lg+.az b{font-size:17px}
+body>.wrap{padding-top:22px}.sum{display:none}
+.m2 .top{background:linear-gradient(115deg,var(--acc) 72%,var(--acc2) 72.2%);color:#fff}.m2 .top .wrap{border:0}.m2 .lg{background:#fff;border-radius:14px;padding:12px 16px;box-sizing:content-box}.m2 .az span,.m2 .top .wrap .az:only-child b{color:#fff}
+.m2 .sum{display:block;background:#16212D;color:#fff;padding:14px 0}.m2 .sum .wrap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;align-items:flex-end}.sum span{display:block;font-size:12.5px;color:#CDD6DE}.sum b{font-weight:700}.sum .t{text-align:right}.sum .t b{font:800 32px/1.1 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap}
+.m2 .hd .to{display:none}
+.m1 .lg,.m3 .lg{background:none}.m3 .top{background:var(--soft);border-top:7px solid var(--acc)}.m3 .top .wrap{border:0}.m3 h1{color:var(--acc)}
+@media (min-width:860px){.m3{display:grid;grid-template-columns:300px minmax(0,1fr);grid-template-rows:1fr;padding:0}.m3 .top{padding:34px 0;min-height:100vh}.m3 .top .wrap{position:sticky;top:34px;flex-direction:column;gap:20px;padding:0 28px}.m3 .lg{max-width:244px;max-height:200px}.m3 .lg+.az{text-align:left}.m3>.wrap{width:100%;padding:34px 28px}.m3 .sum{display:none}}
+@media (max-width:520px){.top .wrap{gap:16px}.lg{max-width:46vw;max-height:88px}.lg+.az b{font-size:15px}.az span{font-size:12px}.m2 .lg{padding:9px 11px;max-width:42vw}.sum .t b{font-size:27px}body>.wrap{padding:14px 10px 0}.top .wrap,.sum .wrap{padding-left:16px;padding-right:16px}}
+@media print{.m2 .top{background:var(--acc)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap" id="az"></div></div>
+<div class="top"><div class="wrap" id="az"></div></div><div class="sum" id="sm"></div>
 <div class="wrap"><div class="card" id="c"><div class="load">Carico il preventivo...</div></div>
 <div class="foot"><a href="../?ref=preventivo" target="_blank" rel="noopener"><img src="giornex-192.png" alt="" width="24" height="24">Preventivo inviato con Giornex</a><span>, l’app per artigiani</span><br><small class="pv">I dati che inserisci per rispondere arrivano solo a chi ti ha mandato il preventivo. <a href="../privacy/" target="_blank" rel="noopener">Privacy</a></small></div></div>
 <script src="config.js"></script>
+<script src="vendor/pdf-preventivo.js"></script>
 <script>
 (function(){
 var C=window.PLAKA_CFG||{},tok=(new URLSearchParams(location.search).get("t")||"").replace(/[^A-Za-z0-9_-]/g,"").slice(0,40),API=(C.url||"")+"/functions/v1/smooth-responder?pq="+encodeURIComponent(tok);
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function eur(v){try{return new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR"}).format(v||0)}catch(e){return(v||0).toFixed(2)+" €"}}
+function eur(v){try{return new Intl.NumberFormat("it-IT",{style:"currency",currency:"EUR",useGrouping:"always"}).format(v||0)}catch(e){return(v||0).toFixed(2)+" €"}}
 function r2(v){return Math.round((v+Number.EPSILON)*100)/100}
 function num(v){return String(Math.round(v*1000)/1000).replace(".",",")}
 function waN(t){var d=String(t||"").replace(/[^\d+]/g,"");if(d.indexOf("00")==0)d=d.slice(2);d=d.replace(/\+/g,"");if(/^3\d{8,9}$/.test(d)||/^0\d{5,10}$/.test(d))d="39"+d;return d.length>=8?d:""}
@@ -82,20 +96,23 @@ function itD(k){var p=String(k||"").split("-");return p.length==3?p[2]+"/"+p[1]+
 var Cd=document.getElementById("c"),AZ=document.getElementById("az");
 function err(t){Cd.textContent="";var d=el("div","load",t);Cd.appendChild(d)}
 if(!tok||!C.url){err("Link non valido. Chiedi a chi ti ha mandato il preventivo di inviartelo di nuovo.");return}
-function draw(o){var q=o.q||{},az=q.az||{};document.title="Preventivo "+(q.num||"")+(az.n?" - "+az.n:"");AZ.textContent="";
+var QP=new URLSearchParams(location.search),MOD=[1,2,3].indexOf(+QP.get("m"))>-1?+QP.get("m"):1,COL=/^[0-9a-f]{6}$/i.test(QP.get("c")||"")?"#"+QP.get("c"):"";
+function paint(c){var s=document.documentElement.style,G=window.GxPdf;if(!G||!c)return;s.setProperty("--acc",G.str(c));s.setProperty("--acc2",G.str(c.map(function(v){return v*.78})));s.setProperty("--soft",G.str(c.map(function(v){return 255-(255-v)*.08})))}
+function pdfBtn(q,o){var b=el("button","gb","Scarica il PDF");b.onclick=function(){if(!window.GxPdf){print();return}b.disabled=true;b.textContent="Preparo il PDF...";var A={};for(var k in q.az)A[k]=q.az[k];A.mod=MOD;A.col=COL;var x={num:String(q.num||""),d:q.d,val:q.val,cn:q.cn,ti:q.ti,no:q.no,r:q.r||[],st:o.status,an:o.acc_name||"",ans:o.answered_at?Date.parse(o.answered_at):0};GxPdf.make(x,A,o.pro===true,location.href).then(GxPdf.save).catch(function(){print()}).then(function(){b.disabled=false;b.textContent="Scarica il PDF"})};return b}
+function draw(o){var q=o.q||{},az=q.az||{};if(o.pro!==true){MOD=1;COL=""}document.body.className="m"+MOD;var G=window.GxPdf;if(G){paint(COL?G.dark(G.hex(COL)):[11,131,120]);if(o.pro===true&&az.logo)G.logo(az.logo).then(function(l){if(!l)return;if(!COL&&l.col)paint(l.col);var i=document.querySelector('#az .lg');if(i&&/^data:image\/png/.test(l.url)){i.src=l.url;i.style.width=Math.round(Math.min(l.w,i.closest('.m2')?230:270)*Math.max(.55,Math.min(1,l.w/l.h*.6)))+'px'}})}document.title="Preventivo "+(q.num||"")+(az.n?" - "+az.n:"");AZ.textContent="";
 if(o.pro===true&&az.logo&&/^data:image\/(png|jpeg|webp);base64,/.test(az.logo)){var im=el("img","lg");im.alt="";im.src=az.logo;AZ.appendChild(im)}
 var a=el("div","az");a.appendChild(el("b",null,az.n||"Preventivo"));[az.ind,az.pi?"P.IVA "+az.pi:"",[az.tel,az.em].filter(Boolean).join("  -  ")].filter(Boolean).forEach(function(t){a.appendChild(el("span",null,t))});AZ.appendChild(a);
 Cd.textContent="";var hd=el("div","hd"),l=el("div");l.appendChild(el("h1",null,"Preventivo n. "+(q.num||"")));var exp="";if(q.d&&q.val){var dd=new Date(q.d+"T12:00:00");dd.setDate(dd.getDate()+q.val);exp=dd.toISOString().slice(0,10)}
-l.appendChild(el("div","mut","Del "+itD(q.d)+(exp?"  -  valido fino al "+itD(exp):"")));hd.appendChild(l);var rt=el("div","to");rt.appendChild(el("span","mut","Per"));rt.appendChild(el("b",null,q.cn||"-"));hd.appendChild(rt);Cd.appendChild(hd);
+l.appendChild(el("div","mut","Del "+itD(q.d)+(exp?"  -  valido fino al "+itD(exp):"")));hd.appendChild(l);var rt=el("div","to");rt.appendChild(el("span","mut","Per"));rt.appendChild(el("b",null,q.cn||"-"));hd.appendChild(rt);Cd.appendChild(hd);var SM=document.getElementById("sm"),sw=el("div","wrap"),sx=function(a,b,c){var d=el("div",c||"");d.appendChild(el("span",null,a));d.appendChild(el("b",null,b));sw.appendChild(d)},tt=0,tg={};SM.textContent="";(q.r||[]).forEach(function(x){var v=r2(x.q*x.p*(1-(x.sc||0)/100));tt+=v;tg[x.iv]=(tg[x.iv]||0)+v});for(var tk in tg)tt+=r2(tg[tk]*tk/100);sx("Preparato per",q.cn||"-");if(exp)sx("Valido fino al",itD(exp));sx("Totale IVA inclusa",eur(r2(tt)),"t");SM.appendChild(sw);
 if(o.status=="a"||o.status=="r"){var bg=el("div");bg.style.marginTop="10px";bg.appendChild(el("span","badge "+o.status,o.status=="a"?"Accettato"+(o.acc_name?" da "+o.acc_name:"")+(o.answered_at?" il "+new Date(o.answered_at).toLocaleDateString("it-IT"):""):"Rifiutato"));Cd.appendChild(bg)}
 else if(exp&&exp<new Date().toISOString().slice(0,10)){var bx=el("div");bx.style.marginTop="10px";bx.appendChild(el("span","badge x","Validità scaduta: puoi comunque accettarlo, verrà confermato da "+(az.n||"chi l'ha inviato")));Cd.appendChild(bx)}
 if(q.ti){var og=el("div","ogg");og.appendChild(el("span","mut","Oggetto: "));og.appendChild(el("b",null,q.ti));Cd.appendChild(og)}
 var R=el("div","rows"),imp=0,g={};(q.r||[]).forEach(function(x){var v=r2(x.q*x.p*(1-(x.sc||0)/100));imp+=v;g[x.iv]=(g[x.iv]||0)+v;var r=el("div","r");r.appendChild(el("div","n",x.n));r.appendChild(el("div","q",num(x.q)+" "+x.u+" x "+eur(x.p)+(x.sc?"  -  sconto "+num(x.sc)+"%":"")+"  -  IVA "+x.iv+"%"));r.appendChild(el("div","a",eur(v)));R.appendChild(r)});Cd.appendChild(R);
 var T=el("div","tt"),iva=0,ln=function(a,b,c){var d=el("div",c||"");d.appendChild(el("span",null,a));d.appendChild(el("b",null,b));T.appendChild(d)};ln("Imponibile",eur(r2(imp)));Object.keys(g).sort(function(a,b){return b-a}).forEach(function(k){var t=r2(g[k]*k/100);iva+=t;if(+k>0)ln("IVA "+k+"%",eur(t))});ln("Totale",eur(r2(imp+iva)),"big");Cd.appendChild(T);
 if(q.no){var no=el("div","no",q.no);Cd.appendChild(no)}
-if(o.status=="i")answerUi(q,r2(imp+iva));else{var ac=el("div","act"),pr=el("button","gb","Stampa o salva PDF");pr.onclick=function(){print()};ac.appendChild(pr);Cd.appendChild(ac)}
+PROQ=o.pro===true;if(o.status=="i")answerUi(q,r2(imp+iva));else{var ac=el("div","act"),pr=pdfBtn(q,o);ac.appendChild(pr);Cd.appendChild(ac)}
 var ct=contacts(q,o.status=="i"?"Hai una domanda o preferisci confermare a voce?":"Contatta "+(az.n||"l'azienda"),"Buongiorno, la contatto per il preventivo n. "+(q.num||"")+(q.ti?" ("+q.ti+")":"")+".");if(ct)Cd.appendChild(ct)}
-function answerUi(q,tot){var ac=el("div","act"),ok=el("button","pb","Accetto il preventivo"),no=el("button","gb no2","Non accetto"),pr=el("button","gb","Stampa");ac.appendChild(ok);ac.appendChild(no);ac.appendChild(pr);Cd.appendChild(ac);pr.onclick=function(){print()};
+var PROQ=false;function answerUi(q,tot){var ac=el("div","act"),ok=el("button","pb","Accetto il preventivo"),no=el("button","gb no2","Non accetto"),pr=pdfBtn(q,{status:"i",pro:PROQ});ac.appendChild(ok);ac.appendChild(no);ac.appendChild(pr);Cd.appendChild(ac);
 var F=el("div","frm"),lb=el("label",null,"Nome e cognome (come firma)"),nm=el("input");nm.autocomplete="name";nm.placeholder="Mario Rossi";var lb2=el("label",null,"Nota per l'azienda (facoltativa)"),nt=el("textarea");nt.rows=2;nt.placeholder="es. Possiamo iniziare a gennaio?";
 var cw=el("label","ck"),cb=el("input");cb.type="checkbox";cw.appendChild(cb);cw.appendChild(el("span",null,"Ho letto il preventivo e accetto lavori, importo di "+eur(tot)+" e condizioni indicate."));var ms=el("div","msg"),go=el("button","pb","Conferma");
 [lb,nm,lb2,nt,cw,ms,go].forEach(function(x){F.appendChild(x)});Cd.appendChild(F);var mode="";

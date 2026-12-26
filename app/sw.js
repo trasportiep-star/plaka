@@ -1,6 +1,6 @@
 // Giornex - service worker: funzionamento offline + notifiche push
-const CACHE = "giornex-v28";
-const SHELL = ["./", "index.html", "config.js", "manifest.webmanifest", "giornex-192.png", "icon-512.png", "giornex-180.png", "giornex-maskable-512.png", "giornex-512.png", "favicon-32.png", "logo.svg", "vendor/jspdf.umd.min.js", "vendor/jspdf.plugin.autotable.min.js", "vendor/xlsx.full.min.js", "vendor/supabase.js", "vendor/qrcode.min.js", "fonts/pdf-testo.ttf", "fonts/pdf-forte.ttf", "fonts/pdf-titolo.ttf", "fonts/plus-jakarta-sans-latin-wght-normal.woff2", "fonts/bricolage-grotesque-latin-standard-normal.woff2", "fonts/anton-latin-400-normal.woff2"];
+const CACHE = "giornex-v29";
+const SHELL = ["./", "index.html", "config.js", "manifest.webmanifest", "giornex-192.png", "icon-512.png", "giornex-180.png", "giornex-maskable-512.png", "giornex-512.png", "favicon-32.png", "logo.svg", "vendor/jspdf.umd.min.js", "vendor/jspdf.plugin.autotable.min.js", "vendor/xlsx.full.min.js", "vendor/supabase.js", "vendor/qrcode.min.js", "vendor/pdf-preventivo.js", "fonts/pdf-testo.ttf", "fonts/pdf-forte.ttf", "fonts/pdf-titolo.ttf", "fonts/plus-jakarta-sans-latin-wght-normal.woff2", "fonts/bricolage-grotesque-latin-standard-normal.woff2", "fonts/anton-latin-400-normal.woff2"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
