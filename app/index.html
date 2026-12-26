@@ -1948,6 +1948,26 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)plFe
 setTimeout(function(){if(PLWANT&&SB&&!SY.on){try{acOpen();$("#acm").style.display="flex";acMsg("Crea l'account gratuito o accedi: poi scegli e attivi il piano Pro.")}catch(e){}}},2200);
 (function plBoot(){var last=null;setInterval(function(){if(SY.on&&SY.uid!==last){last=SY.uid;plFetch(true)}if(!SY.on)last=null},2500)})();
 setTimeout(function(){if(!SY.on)plSoci()},1500);
+// ---- chi usa l'app senza account: a ogni apertura gli riproponiamo account + Pro
+function plGuest(){var B=$("#plmb");if(!B)return;B.textContent="";var hd=el("div","pvmh");hd.appendChild(el("b",null,"Prova Giornex Pro gratis"));var cx=el("button","pvx","\u00d7");cx.setAttribute("aria-label","Chiudi");cx.onclick=function(){$("#plm").style.display="none"};hd.appendChild(cx);B.appendChild(hd);
+B.appendChild(el("div","plwhy","Stai usando Giornex senza account: i tuoi dati restano solo su questo dispositivo. Crea l'account gratis e hai 14 giorni di Pro, senza carta."));
+var ul=el("ul","plul");["Preventivi illimitati, con il tuo logo e accettazione online","Fattura elettronica dal preventivo accettato","Dati al sicuro e sincronizzati su telefono e computer","Alla fine della prova nessun addebito: resti gratis o scegli Pro da 11,99 € al mese"].forEach(function(t){ul.appendChild(el("li",null,t))});B.appendChild(ul);
+var A=el("div","row"),go=el("button","pb","Crea l'account gratis");go.id="plGuestGo";go.onclick=function(){$("#plm").style.display="none";acOpen();$("#acm").style.display="flex"};A.appendChild(go);B.appendChild(A);
+var no=el("button","lnk","Continua senza account");no.id="plGuestNo";no.onclick=function(){$("#plm").style.display="none"};B.appendChild(no);
+B.appendChild(el("div","plsm","Ci vogliono 30 secondi: email e password, poi una conferma via email."));$("#plm").style.display="flex"}
+(function(){var K="gx-ospite";if(/[?&]pro=ok/.test(location.search))return;if(navigator.webdriver&&!window.__gxGuestTest)return;try{if(sessionStorage.getItem(K))return;sessionStorage.setItem(K,"1")}catch(e){}
+setTimeout(async function(){if(!SB||SY.on)return;try{var s=(await SB.auth.getSession()).data.session;if(s)return}catch(e){}
+if(SY.on)return;var busy=[].some.call(document.querySelectorAll(".tdo,#acm,#pvm,#gwm,#plm"),function(m){return m.style.display=="flex"});if(busy)return;plGuest()},2500)})();
+
+// ---- ritorno da Stripe dopo il pagamento (?pro=ok)
+function plPaid(logged){var B=$("#plmb");if(!B)return;B.textContent="";var hd=el("div","pvmh");hd.appendChild(el("b",null,"Grazie! Pagamento ricevuto"));var cx=el("button","pvx","\u00d7");cx.setAttribute("aria-label","Chiudi");cx.onclick=function(){$("#plm").style.display="none"};hd.appendChild(cx);B.appendChild(hd);
+if(logged){B.appendChild(el("div","plwhy","Il tuo abbonamento Giornex Pro si sta attivando: ci vuole qualche secondo."));var st=el("div","plsm","Controllo...");st.id="plPaidSt";B.appendChild(st);$("#plm").style.display="flex";
+var n=0;(async function chk(){n++;try{await plFetch(true)}catch(e){}if(plPro()&&plMine()&&PL.source==="sub"){st.textContent="Fatto: hai Giornex Pro. Preventivi illimitati, logo e fattura elettronica sono attivi.";return}if(n<8)setTimeout(chk,2500);else st.textContent="L'attivazione sta impiegando più del solito: ricarica l'app tra un minuto. Se non vedi Pro, scrivi a info@giornex.com."})();return}
+B.appendChild(el("div","plwhy","Ultimo passo: crea il tuo account Giornex con la stessa email che hai usato per pagare. Pro si attiva da solo appena confermi l'email."));
+var A=el("div","row"),go=el("button","pb","Crea l'account");go.id="plPaidGo";go.onclick=function(){$("#plm").style.display="none";acOpen();$("#acm").style.display="flex"};A.appendChild(go);B.appendChild(A);
+B.appendChild(el("div","plsm","Hai già un account con quella email? Tocca Crea l'account e poi Accedi."));$("#plm").style.display="flex"}
+(function(){if(!/[?&]pro=ok/.test(location.search))return;try{history.replaceState(null,"",location.pathname)}catch(e){}
+setTimeout(async function(){var s=null;try{s=SB?(await SB.auth.getSession()).data.session:null}catch(e){}plPaid(!!(s||SY.on))},1500)})();
 
 // ---- FATTURA ELETTRONICA DAL PREVENTIVO (file XML FatturaPA 1.2.2, da caricare nel proprio programma di fatturazione)
 var FTPAY={MP05:"Bonifico",MP01:"Contanti",MP08:"Carta o bancomat",MP02:"Assegno"};
