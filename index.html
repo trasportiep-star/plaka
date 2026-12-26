@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-zFPFGfoMnAJFBPcC2FctvTqdAG636d0AOF/LCYaMgrg=' 'sha256-NTZe8whiUEtcQqfquI4RiZs5FcA2O1X2dI+w8Qtm5Jo=' 'sha256-E8KeaJhOXLNZAl8X0UzZZiW5tYM1sKCKk2mjx7UGCIA=' 'sha256-wGRb+GEpzK7+lAe8mSR12fLHIYECes0U2fKPTHeB3gI=' 'sha256-3dmeO6JdYCdqkMrO5YUSExTqVEGVW9XurQw6l32o6ok=' 'sha256-Sjq9aNpmd4wkN9mZrWTYOVcXbmKLFoyIYc27a5UTVZs=' 'sha256-2NoGJpazKw3QQ4yafLhKafdHpNgihRdMAO10wSJXk4U=' 'sha256-DUly6fbT+xuEgk2b96MTlAqBmbSxUaT0wltDMePTeko='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lfifvxxnvohzcfuwkroe.supabase.co wss://lfifvxxnvohzcfuwkroe.supabase.co; media-src 'self' data: blob:; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <script>document.documentElement.classList.add("js");try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}if(!location.hash)addEventListener("load",function(){scrollTo(0,0)})</script>
 <script>try{if(matchMedia("(display-mode: standalone)").matches||navigator.standalone||/[?&](v|t|k|cal)=/.test(location.search))location.replace("app/"+(location.search||"?src=home")+location.hash)}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -713,7 +714,7 @@ section.hero{padding:0}
   .ch h1,.ch h2{font-size:30px;margin-bottom:8px}
   .ch p{font-size:14.5px;line-height:1.4;margin-bottom:12px}
   .sol{gap:4px;margin-bottom:12px}.sol li{font-size:14px}
-  .ch[data-s="0"] .lab{display:none}
+  .ch[data-s="0"] .lab,.ch[data-s="10"] .lab{display:none}
   .lab{margin-bottom:6px;font-size:12px}
   .ch .cta .btn{min-height:42px}
 }

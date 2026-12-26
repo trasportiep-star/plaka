@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="it"><head><meta charset="utf-8"><title>Giornex</title><meta name="description" content="Giornex: fogli di calcolo, to-do, calendario, mezzi e scadenze, rubrica. Sincronizzato tra telefono e computer.">
+<html lang="it"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-5ZP4Gyll7OAVnv+Z15YKbW42XspucLzmJcaumYaEY04=' 'sha256-6CE6tEvVkWrxQZM5dx233ZQ4Qt2r0ejKpv4mwO53cWM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://lfifvxxnvohzcfuwkroe.supabase.co wss://lfifvxxnvohzcfuwkroe.supabase.co data: blob:; media-src 'self' data: blob:; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="referrer" content="no-referrer"><script>if(self!==top){document.documentElement.style.display="none";try{top.location=self.location.href}catch(e){}}</script><title>Giornex</title><meta name="description" content="Giornex: fogli di calcolo, to-do, calendario, mezzi e scadenze, rubrica. Sincronizzato tra telefono e computer.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0FA697"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Giornex"><link rel="apple-touch-icon" sizes="180x180" href="giornex-180.png"><link rel="icon" href="favicon-32.png" sizes="32x32"><link rel="icon" href="logo.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <style>
@@ -956,7 +957,7 @@ for(var i=0;i<tx.length;i++){var ch=tx[i];if(q){if(ch=='"'){if(tx[i+1]=='"'){f+=
 if(f!==""||row.length){row.push(f);rows.push(row)}return rows}
 // ---- grafici e immagini
 var CH=[],IM=[],PAL=["#0E9384","#F6A93B","#2F6FE4","#EE5A3C","#7357D9","#16A36A","#E2489A","#8A9A98"];
-try{CH=JSON.parse(localStorage.getItem("plaka-fogli2-ch")||"[]");IM=JSON.parse(localStorage.getItem("plaka-fogli2-im")||"[]")}catch(e){}
+try{CH=chOk(JSON.parse(localStorage.getItem("plaka-fogli2-ch")||"[]"));IM=imOk(JSON.parse(localStorage.getItem("plaka-fogli2-im")||"[]"))}catch(e){}
 function saveX(){schedPush();try{localStorage.setItem("plaka-fogli2-ch",JSON.stringify(CH));localStorage.setItem("plaka-fogli2-im",JSON.stringify(IM))}catch(e){$("#st").textContent="Spazio pieno: immagine non salvata"}}
 function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function chData(ch){var q=ch.r.split(":"),a=pid(q[0]),b=pid(q[1]||q[0]),r1=Math.min(a[0],b[0]),r2=Math.max(a[0],b[0]),c1=Math.min(a[1],b[1]),c2=Math.max(a[1],b[1]),rows=[],mu=c2>c1;
@@ -1306,10 +1307,10 @@ function lts(){try{return+localStorage.getItem("plaka-ts")||0}catch(e){return 0}
 function sts(t){try{localStorage.setItem("plaka-ts",String(t))}catch(e){}}
 function syMsg(t){$("#sy").textContent=t}
 function hasData(){if(EV.length||(NT&&NT.length)||TD.length||(MZ&&MZ.length)||(SC&&SC.length)||(RB&&RB.length)||(typeof RP!="undefined"&&RP.length)||(QV&&(QV.pv.length||QV.li.length||(QV.inc&&QV.inc.length))))return true;for(var k in D){if(D[k]&&D[k].v!=null&&D[k].v!=="")return true}return CH.length>0||IM.length>0}
-function schedPush(){if(!SY.on||SY.applying)return;SY.dirty=true;syMsg("Modifiche da sincronizzare...");clearTimeout(SY.t);SY.t=setTimeout(syPush,2500)}
+function schedPush(){if(SY.applying)return;if(SY.on||lsG("plaka-uid"))lsS("plaka-dirty","1");if(!SY.on)return;SY.dirty=true;syMsg("Modifiche da sincronizzare...");clearTimeout(SY.t);SY.t=setTimeout(syPush,2500)}
 async function syPush(){if(!SY.on)return;if(SY.busy){SY.again=true;return}SY.busy=true;SY.dirty=false;syMsg("Sincronizzazione...");
 try{await syMerge();var o={d:D,c:CH,w:W,f:CF,i:IM,e:EV,n:NT,t:TD,m:{v:MZ,s:SC},r:RB,q:QV,p:(typeof RP!="undefined"?RP:[])},s=JSON.stringify(o),skip=false;if(s.length>2500000){o.i=[];skip=true}
-var ts=Date.now();SY.own=ts;var r=await SB.from("fogli_state").upsert({user_id:SY.uid,data:o,ts:ts,dev:SY.dev,updated_at:new Date().toISOString()});if(r.error)throw r.error;sts(ts);
+var ts=Date.now();SY.own=ts;var r=await SB.from("fogli_state").upsert({user_id:SY.uid,data:o,ts:ts,dev:SY.dev,updated_at:new Date().toISOString()});if(r.error)throw r.error;sts(ts);SY.imgs=skip;if(!SY.dirty)lsS("plaka-dirty",null);
 if(!SY.again&&!SY.dirty)syMsg(skip?"Sincronizzato (immagini troppo grandi: solo sul dispositivo)":"Sincronizzato - "+SY.email)}
 catch(e){SY.dirty=true;var cd=e&&(e.code||e.status)?" ("+(e.code||e.status)+")":"";syMsg((e&&e.code=="42501")?"Permesso negato sul server"+cd+": i dati restano qui":"Non sincronizzato"+cd+": i dati restano sul dispositivo e riprovo")}
 finally{SY.busy=false;if(SY.again){SY.again=false;schedPush()}}}
@@ -1320,7 +1321,10 @@ var c5=false,ni={};NT.forEach(function(x){ni[x.id]=1});ntClean(o.n).forEach(func
 var c4=false,un=function(loc,rem,cl){var ids={};loc.forEach(function(x){ids[x.id]=1});cl(rem).forEach(function(x){if(!ids[x.id]){loc.push(x);c4=true}})};if(o.m&&typeof o.m=="object"){un(MZ,o.m.v,mzClean);un(SC,o.m.s,scClean)}if(Array.isArray(o.r))un(RB,o.r,rbClean);if(Array.isArray(o.p)&&typeof RP!="undefined"){var c6=false,ip={};RP.forEach(function(x){ip[x.id]=1});rpClean(o.p).forEach(function(x){if(!ip[x.id]){RP.push(x);c6=true}});if(c6){try{localStorage.setItem("plaka-rp",JSON.stringify(RP))}catch(e){}if(VIEW=="W")rpRender()}}if(o.q&&typeof o.q=="object"){var oq=qClean(o.q);un(QV.pv,oq.pv,function(a){return a});un(QV.li,oq.li,function(a){return a});un(QV.inc,oq.inc,function(a){return a});if(!QV.az.n&&oq.az.n){QV.az=oq.az;c4=true}for(var yk in oq.nx)QV.nx[yk]=Math.max(QV.nx[yk]||0,oq.nx[yk])}if(c4){try{localStorage.setItem("plaka-mz",JSON.stringify({v:MZ,s:SC}));localStorage.setItem("plaka-rb",JSON.stringify(RB));localStorage.setItem("plaka-pv",JSON.stringify(QV))}catch(e){}if(VIEW=="M")mzRender();if(VIEW=="R")rbRender();if(VIEW=="P")pvRender()}
 var c3=false;if(o.d&&typeof o.d=="object")for(var k in o.d){if(!(k in D)){D[k]=o.d[k];c3=true}}if(c3){save();build();refresh()}
 if((ch||c2)){if(VIEW=="T")tdRender();if(VIEW=="C")renderCal();if(VIEW=="H")hubInfo()}}finally{SY.applying=false}}catch(e){}}
-function syApply(o,ts){SY.applying=true;try{snap();D=o.d&&typeof o.d=="object"?o.d:{};CH=Array.isArray(o.c)?o.c:[];IM=Array.isArray(o.i)?o.i:[];CF=Array.isArray(o.f)?o.f:[];if(Array.isArray(o.e)){EV=evClean(o.e);saveEV()}if(Array.isArray(o.n)){NT=ntClean(o.n);saveNT()}if(Array.isArray(o.t)){TD=tdClean(o.t);tdSave()}if(o.m&&typeof o.m=="object"){MZ=mzClean(o.m.v);SC=scClean(o.m.s);mzSave()}if(Array.isArray(o.r)){RB=rbClean(o.r);rbSave()}if(Array.isArray(o.p)&&typeof RP!="undefined"){RP=rpClean(o.p);try{localStorage.setItem("plaka-rp",JSON.stringify(RP))}catch(e){}}if(o.q&&typeof o.q=="object"){QV=qClean(o.q);pvSave()}
+// immagini e grafici: si accettano solo valori nel formato previsto
+function imOk(a){return(Array.isArray(a)?a:[]).filter(function(m){return m&&typeof m.s=="string"&&/^data:image\/[a-z+.-]+;base64,[A-Za-z0-9+\/=]+$/.test(m.s)})}
+function chOk(a){return(Array.isArray(a)?a:[]).filter(function(c){return c&&/^[A-Za-z0-9:$,;]*$/.test(String(c.r||""))&&/^[a-z]*$/i.test(String(c.t||""))})}
+function syApply(o,ts){SY.applying=true;try{snap();D=o.d&&typeof o.d=="object"?o.d:{};CH=chOk(o.c);IM=imOk(o.i);CF=Array.isArray(o.f)?o.f:[];if(Array.isArray(o.e)){EV=evClean(o.e);saveEV()}if(Array.isArray(o.n)){NT=ntClean(o.n);saveNT()}if(Array.isArray(o.t)){TD=tdClean(o.t);tdSave()}if(o.m&&typeof o.m=="object"){MZ=mzClean(o.m.v);SC=scClean(o.m.s);mzSave()}if(Array.isArray(o.r)){RB=rbClean(o.r);rbSave()}if(Array.isArray(o.p)&&typeof RP!="undefined"){RP=rpClean(o.p);try{localStorage.setItem("plaka-rp",JSON.stringify(RP))}catch(e){}}if(o.q&&typeof o.q=="object"){QV=qClean(o.q);pvSave()}
 if(Array.isArray(o.w))for(var j=0;j<26;j++)if(typeof o.w[j]=="number"&&o.w[j]>=30&&o.w[j]<=600)W[j]=o.w[j];
 var mr=0;for(var k in D){var p=pid(k);if(p&&p[0]>mr)mr=p[0]}if(mr>=ROWS)ROWS=Math.ceil((mr+1)/50)*50;
 try{localStorage.setItem("plaka-fogli2-w",JSON.stringify(W))}catch(e){}cfSave();build();renderImgs();refresh();save();saveX();renderCharts();sel(C.r,C.c);sts(ts);$("#syb").style.display="none";if(VIEW=="C")renderCal();if(VIEW=="T")tdRender();if(VIEW=="M")mzRender();if(VIEW=="R")rbRender();if(VIEW=="P")pvRender();if(VIEW=="H")hubInfo()}finally{SY.applying=false}}
@@ -1334,7 +1338,19 @@ SY.remote=m;if(!SY.dirty&&(lts()>0||!hasData())){syPull(m)}else{$("#syt").textCo
 async function syCheck(){if(!SY.on||SY.busy)return;try{var r=await SB.from("fogli_state").select("ts,dev").eq("user_id",SY.uid).maybeSingle();if(r.error)throw r.error;syOnMeta(r.data)}catch(e){var cd=e&&(e.code||e.status)?" ("+(e.code||e.status)+")":"";if(!SY.dirty)syMsg((e&&e.code=="42501")?"Permesso negato sul server"+cd:"Non riesco a contattare il server"+cd)}}
 $("#syl").onclick=function(){if(SY.remote)syPull(SY.remote)};
 $("#syk").onclick=function(){$("#syb").style.display="none";sts(SY.remote?SY.remote.ts:Date.now());schedPush()};
-function syStart(sess){SY.uid=sess.user.id;if(!alOn())pushDisable();SY.email=sess.user.email||"";SY.on=true;SY.first=false;syMsg("Collegamento all'account...");syCheck();clearInterval(SY.poll);SY.poll=setInterval(syCheck,30000);$("#bAcc").textContent=SY.email.split("@")[0].slice(0,12)||"Account"}
+// ---- i dati sul dispositivo appartengono a un solo account: chi esce non li lascia a chi entra dopo
+function lsG(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsS(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+var SYKEEP={"plaka-dev":1,"plaka-al":1,"plaka-tone":1,"plaka-seen":1,"plaka-skip":1};
+function syWipe(){try{syApply({d:{},c:[],f:[],i:[],e:[],n:[],t:[],m:{v:[],s:[]},r:[],p:[],q:{}},0)}catch(e){}try{hist=[];fut=[]}catch(e){}window.PLAKA_UNDO=null;SY.dirty=false;SY.remote=null;
+try{Object.keys(localStorage).forEach(function(k){if(k.indexOf("plaka-")==0&&!SYKEEP[k])localStorage.removeItem(k)})}catch(e){}}
+async function acLogout(){acMsg("Salvo i dati online e chiudo l'accesso...");var w=0;clearTimeout(SY.t);
+if(!SY.remote||lts()>=SY.remote.ts){while(SY.busy&&w++<40)await new Promise(function(f){setTimeout(f,200)});if(SY.dirty||lsG("plaka-dirty"))await syPush()}
+if((SY.dirty||lsG("plaka-dirty")||(SY.imgs&&IM.length)||$("#syb").style.display!="none")&&!confirm("Alcune modifiche non sono ancora salvate online. Se esci ora vengono cancellate da questo dispositivo. Uscire lo stesso?")){acMsg("");if(SY.dirty)schedPush();return}
+try{await Promise.race([pushDisable(),new Promise(function(f){setTimeout(f,3000)})])}catch(e){}
+try{await SB.auth.signOut()}catch(e){}syStop();syWipe();$("#acm").style.display="none";location.replace(location.pathname)}
+window.addEventListener("storage",function(e){if(e.key=="plaka-uid"&&e.oldValue&&e.oldValue!=e.newValue)location.reload()});
+function syStart(sess){var ow=lsG("plaka-uid"),nu=sess.user.id;if(ow&&ow!=nu){if(lsG("plaka-dirty")&&!confirm("Su questo dispositivo ci sono modifiche di un altro account non ancora salvate online. Se continui vengono cancellate da qui. Continuare?")){SB.auth.signOut({scope:"local"});return}syWipe()}lsS("plaka-uid",nu);SY.uid=sess.user.id;if(!alOn())pushDisable();SY.email=sess.user.email||"";SY.on=true;SY.first=false;syMsg("Collegamento all'account...");syCheck();clearInterval(SY.poll);SY.poll=setInterval(syCheck,30000);$("#bAcc").textContent=SY.email.split("@")[0].slice(0,12)||"Account"}
 function syStop(){SY.on=false;clearInterval(SY.poll);SY.uid=null;syMsg("Salvato sul dispositivo");$("#bAcc").textContent="Accedi"}
 document.addEventListener("visibilitychange",function(){if(!document.hidden)syCheck()});window.addEventListener("online",function(){if(SY.dirty)schedPush();else syCheck()});
 // ---- account (finestra)
@@ -1343,7 +1359,7 @@ function acErr(e){var m=(e&&e.message)||"";if(/invalid login/i.test(m))return"Em
 function acOpen(){acMsg("");var B=$("#acB");B.textContent="";var I=$("#acI");
 if(!SB){$("#acT").textContent="Account";$("#acF").style.display="none";I.textContent="Il servizio online non e ancora configurato: l'app funziona e salva i dati sul dispositivo.";var c=el("button","gb","Chiudi");c.onclick=function(){$("#acm").style.display="none"};B.appendChild(c)}
 else if(SY.on){$("#acT").textContent="Il tuo account";$("#acF").style.display="none";I.textContent=SY.email+" - i dati si sincronizzano tra i tuoi dispositivi.";
-var n=el("button","gb","Attiva notifiche su questo dispositivo");n.onclick=function(){pushEnable()};var o=el("button","gb","Esci");o.onclick=async function(){try{await SB.auth.signOut()}catch(e){}syStop();$("#acm").style.display="none"};var c=el("button","pb","Chiudi");c.onclick=function(){$("#acm").style.display="none"};B.appendChild(n);B.appendChild(o);B.appendChild(c)}
+var n=el("button","gb","Attiva notifiche su questo dispositivo");n.onclick=function(){pushEnable()};var o=el("button","gb","Esci");o.onclick=acLogout;var c=el("button","pb","Chiudi");c.onclick=function(){$("#acm").style.display="none"};B.appendChild(n);B.appendChild(o);B.appendChild(c)}
 else{$("#acT").textContent="Accedi";$("#acF").style.display="";I.textContent="Con l'account i tuoi dati si sincronizzano tra iPhone e computer e ricevi i promemoria sul telefono.";
 var s=el("button","gb","Continua senza account");s.onclick=function(){try{localStorage.setItem("plaka-skip","1")}catch(e){}$("#acm").style.display="none"};var r=el("button","gb","Crea account");r.onclick=function(){acGo(true)};var l=el("button","pb","Accedi");l.onclick=function(){acGo(false)};B.appendChild(s);B.appendChild(r);B.appendChild(l)}
 $("#acm").style.display="flex"}
@@ -1375,7 +1391,7 @@ var STAND=false;try{STAND=matchMedia("(display-mode: standalone)").matches||navi
 function acStay(){var k=true;try{k=$("#acS").checked}catch(e){}try{if(k)localStorage.removeItem("gx-nostay");else{localStorage.setItem("gx-nostay","1");sessionStorage.setItem("gx-alive","1")}}catch(e){}}
 function acStayExpired(){try{return localStorage.getItem("gx-nostay")==="1"&&!sessionStorage.getItem("gx-alive")}catch(e){return false}}
 (function(){try{if(!window.supabase||!CFG.url||!CFG.anon)return;SB=supabase.createClient(CFG.url,CFG.anon,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-SB.auth.getSession().then(async function(r){var s=r.data&&r.data.session;if(s&&acStayExpired()){try{await SB.auth.signOut({scope:"local"})}catch(e){}try{localStorage.removeItem("gx-nostay")}catch(e){}s=null}
+SB.auth.getSession().then(async function(r){var s=r.data&&r.data.session;if(s&&acStayExpired()){try{await SB.auth.signOut({scope:"local"})}catch(e){}try{localStorage.removeItem("gx-nostay")}catch(e){}if(lsG("plaka-uid")&&!lsG("plaka-dirty"))syWipe();s=null}
 if(s)syStart(s);else{$("#bAcc").textContent="Accedi";var sk="";try{sk=localStorage.getItem("plaka-skip")}catch(e){}if(sk)return;
 if(STAND){try{$("#sp").style.display="none";localStorage.setItem("plaka-seen","1")}catch(e){}}
 if($("#sp").style.display=="flex")$("#go").addEventListener("click",function f(){$("#go").removeEventListener("click",f);setTimeout(acOpen,300)});else if(STAND)setTimeout(function(){if(!SY.on&&$("#acm").style.display!="flex")acOpen()},350)}});
@@ -2479,7 +2495,7 @@ setTimeout(nwFetch,1200);document.addEventListener("visibilitychange",function()
 
 // ---- account da prodotto: password dimenticata, cambio password, copia di sicurezza, eliminazione account
 function acBtn(B,txt,cls,fn){var b=el("button",cls||"gb",txt);b.onclick=fn;B.appendChild(b);return b}
-function bkData(){return{d:D,c:CH,w:W,f:CF,i:IM,e:EV,t:TD,m:{v:MZ,s:SC},r:RB,q:QV}}
+function bkData(){return{d:D,c:CH,w:W,f:CF,i:IM,e:EV,t:TD,m:{v:MZ,s:SC},r:RB,q:QV,n:NT,p:(typeof RP!="undefined"?RP:[])}}
 function bkSave(){var n=new Date(),k=DK(n.getFullYear(),n.getMonth(),n.getDate());var o={app:"Giornex",v:1,at:n.toISOString(),data:bkData()};
 DL.save({filename:"giornex-copia-"+k+".json",data:JSON.stringify(o)}).then(function(){acMsg("Copia di sicurezza scaricata: conservala in un posto sicuro.")},function(){acMsg("Non sono riuscito a scaricare la copia.",1)})}
 function bkLoad(){var f=el("input");f.type="file";f.accept=".json,application/json";f.onchange=function(){var x=f.files[0];if(!x)return;var rd=new FileReader();rd.onload=function(){var o=null;try{o=JSON.parse(rd.result)}catch(e){}
@@ -2505,7 +2521,7 @@ else if(SY.on){$("#acT").textContent="Il tuo account";$("#acF").style.display="n
 acBtn(B,plPro()?(plMine()&&PL.source==="trial"?(PL.founder?"Socio fondatore: Pro gratis fino al ":"Giornex Pro: prova fino al ")+plDate(PL.trial_end):"Giornex Pro attivo"):"Passa a Giornex Pro","pb acpl",function(){$("#acm").style.display="none";plOpen(plMine()&&PL.source==="trial"?"trial":"")});
 acBtn(B,"La tua azienda e il tuo logo","gb",function(){$("#acm").style.display="none";azOpen()});if(plMine()&&PL.admin)acBtn(B,"Pannello di controllo","gb acadm",function(){location.href="../admin/"});acBtn(B,"Attiva notifiche su questo dispositivo","gb",function(){pushEnable()});acBtn(B,"Cambia password","gb",function(){if(!$("#acm .acpf"))acPassForm(B,"Nuova password")});
 acBtn(B,"Copia di sicurezza","gb",bkSave);acBtn(B,"Ripristina una copia","gb",bkLoad);
-acBtn(B,"Esci","gb",async function(){try{await SB.auth.signOut()}catch(e){}syStop();$("#acm").style.display="none"});
+acBtn(B,"Esci","gb",acLogout);
 var del=acBtn(B,"Elimina account","gb acdel",acDelete);acBtn(B,"Chiudi","pb",function(){$("#acm").style.display="none"});var lg=el("div","aclinks");[["Termini e condizioni","../termini/"],["Privacy","../privacy/"],["Cookie","../cookie/"],["Assistenza: info@giornex.com","mailto:info@giornex.com"]].forEach(function(x){var a=el("a",null,x[0]);a.href=x[1];if(x[1].charAt(0)!=="m"){a.target="_blank";a.rel="noopener"}lg.appendChild(a)});B.appendChild(lg)}
 else{$("#acT").textContent="Accedi";$("#acF").style.display="";I.textContent="Con l'account i tuoi dati si sincronizzano tra telefono e computer e ricevi i promemoria sul telefono.";
 acBtn(B,"Continua senza account","gb",function(){try{localStorage.setItem("plaka-skip","1")}catch(e){}$("#acm").style.display="none"});acBtn(B,"Crea account","gb",function(){acGo(true)});acBtn(B,"Accedi","pb",function(){acGo(false)});
@@ -2513,8 +2529,8 @@ var x=el("div","acx");var fg=el("button","lnk","Password dimenticata?");fg.oncli
 $("#acm").style.display="flex"}
 // link di recupero password dall'email: #access_token=...&type=recovery
 (function(){var h=location.hash||"";if(!/type=recovery|error_description=/.test(h)||!SB)return;var q=new URLSearchParams(h.slice(1));history.replaceState(null,"",location.pathname+location.search);
-if(q.get("error_description")){setTimeout(function(){acOpen();acMsg("Il link non e piu valido ("+q.get("error_description")+"). Richiedine uno nuovo con “Password dimenticata”.",1)},300);return}
-var at=q.get("access_token"),rt=q.get("refresh_token");if(!at||!rt)return;SB.auth.setSession({access_token:at,refresh_token:rt}).then(function(r){var s=r&&r.data&&r.data.session;if(r.error||!s)throw r.error||new Error("sessione");SY.recovery=true;if(!SY.on)syStart(s);try{$("#sp").style.display="none"}catch(e){}acOpen()}).catch(function(e){acOpen();acMsg("Il link non funziona piu: richiedine uno nuovo.",1)})})();
+if(q.get("error_description")){setTimeout(function(){acOpen();acMsg("Il link non è più valido. Richiedine uno nuovo con “Password dimenticata”.",1)},300);return}
+var at=q.get("access_token"),rt=q.get("refresh_token");if(!at||!rt)return;SB.auth.getSession().then(function(c){var u=c.data&&c.data.session&&c.data.session.user,sb="";try{sb=JSON.parse(atob(at.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).sub}catch(e){}if(u&&sb&&u.id!=sb)throw{altro:1};return SB.auth.setSession({access_token:at,refresh_token:rt})}).then(function(r){var s=r&&r.data&&r.data.session;if(r.error||!s)throw r.error||new Error("sessione");SY.recovery=true;if(!SY.on)syStart(s);try{$("#sp").style.display="none"}catch(e){}acOpen()}).catch(function(e){acOpen();if(e&&e.altro){acMsg("Questo link appartiene a un altro account. Per usarlo esci prima da quello attuale.",1);return}acMsg("Il link non funziona piu: richiedine uno nuovo.",1)})})();
 
 // ---- assistente AI online (Gemini tramite Supabase) - solo nella versione installabile
 if(!window.claude){
