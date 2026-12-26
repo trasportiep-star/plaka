@@ -4,6 +4,24 @@ import webpush from "npm:web-push@3.6.7";
 
 const WINDOW_MS = 2 * 60 * 60 * 1000; // un promemoria si invia solo entro 2 ore dall'orario previsto
 
+// ---- protezioni: limiti di richieste, dispositivi veri, fuso valido
+const RL = new Map();
+function rate(key, max, ms) { // limite per istanza: ferma le raffiche senza scrivere nel database
+  const now = Date.now();
+  if (RL.size > 5000) for (const [k, v] of RL) if (v.until < now) RL.delete(k);
+  if (RL.size > 20000) RL.clear();
+  const c = RL.get(key);
+  if (!c || c.until < now) { RL.set(key, { n: 1, until: now + ms }); return true; }
+  c.n++; return c.n <= max;
+}
+function ipOf(req) { return (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "?").split(",")[0].trim().slice(0, 60); }
+const PUSH_HOST = /^(fcm\.googleapis\.com|jmt17\.google\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*notify\.windows\.com)$/;
+function pushOk(s) { try { const u = new URL(String(s && s.endpoint)); return u.protocol === "https:" && !u.port && !u.username && PUSH_HOST.test(u.hostname); } catch (_e) { return false; } }
+function safeTz(tz) { try { new Intl.DateTimeFormat("en-US", { timeZone: tz }); return tz || "Europe/Rome"; } catch (_e) { return "Europe/Rome"; } }
+function safeH(h, d) { h = Number(h); return Number.isInteger(h) && h >= 0 && h <= 23 ? h : d; }
+const MAXD = 10; // dispositivi avvisati per persona
+async function bodyJson(req, max) { const t = await req.text(); if (t.length > max) throw new Error("troppo grande"); return JSON.parse(t); }
+
 function tzOffsetMs(utcMs, tz) {
   const f = new Intl.DateTimeFormat("en-US", { timeZone: tz, hourCycle: "h23", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit" });
   const p = {};
@@ -71,7 +89,7 @@ function scadReminders(state, tz, hb) {
 
 async function handle(req) {
   const secret = Deno.env.get("CRON_SECRET");
-  if (!secret || req.headers.get("x-cron-secret") !== secret) return new Response("forbidden", { status: 403 });
+  if (!secret || !sameStr(req.headers.get("x-cron-secret") || "", secret)) return new Response("forbidden", { status: 403 });
   const url = Deno.env.get("SUPABASE_URL");
   const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
   const pub = Deno.env.get("VAPID_PUBLIC");
@@ -85,16 +103,15 @@ async function handle(req) {
   // le visite del sito si tengono 13 mesi, poi si cancellano
   try { if (new Date(now).getUTCMinutes() < 15) await db.from("site_visits").delete().lt("started_at", new Date(now - 395 * 864e5).toISOString()); } catch (_e) { /* niente */ }
 
-  const { data: subs, error } = await db.from("push_subs").select("*");
-  if (error) return new Response("errore: " + error.message, { status: 500 });
+  const subs = (await allRows(db, "push_subs", "*", (q) => q.order("endpoint"))).filter(pushOk);
   const byUser = new Map();
-  for (const s of subs || []) { if (!byUser.has(s.user_id)) byUser.set(s.user_id, []); byUser.get(s.user_id).push(s); }
+  for (const s of subs) { if (!byUser.has(s.user_id)) byUser.set(s.user_id, []); if (byUser.get(s.user_id).length < MAXD) byUser.get(s.user_id).push(s); }
 
   let sent = 0, skipped = 0, removed = 0;
-  for (const [uid, list] of byUser) {
+  for (const [uid, list] of byUser) try { // i dati rovinati di una persona non fermano gli avvisi degli altri
     const { data: row } = await db.from("fogli_state").select("data").eq("user_id", uid).maybeSingle();
     if (!row) continue;
-    const tz = list[0].tz || "Europe/Rome", hb = list[0].hb ?? 9, hd = list[0].hd ?? 8;
+    const tz = safeTz(list[0].tz), hb = safeH(list[0].hb, 9), hd = safeH(list[0].hd, 8);
     const due = buildReminders(row.data, tz, hb, hd).filter((r) => now >= r.at && now < r.at + (r.win || WINDOW_MS));
     for (const r of due) {
       const { data: ex } = await db.from("reminders_sent").select("item_id").eq("user_id", uid).eq("item_id", r.id).eq("kind", r.kind).eq("at", r.at).maybeSingle();
@@ -112,7 +129,7 @@ async function handle(req) {
         }
       }
     }
-  }
+  } catch (e) { console.error("PROMEMORIA utente: " + (e && e.message)); }
   await db.from("reminders_sent").delete().lt("sent_at", new Date(now - 7 * 864e5).toISOString());
   return new Response(JSON.stringify({ sent, skipped, removed }), { headers: { "Content-Type": "application/json" } });
 }
@@ -208,7 +225,7 @@ async function pushToUser(db, uid, title, body, url) {
   webpush.setVapidDetails(subj, pub.trim(), prv.trim());
   const { data: subs } = await db.from("push_subs").select("*").eq("user_id", uid);
   let n = 0;
-  for (const s of subs || []) {
+  for (const s of (subs || []).filter(pushOk).slice(0, MAXD)) {
     try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify({ title, body, tag: "q" + Date.now(), url }), { TTL: 86400, urgency: "high" }); n++; }
     catch (e) { if (e && (e.statusCode === 404 || e.statusCode === 410)) await db.from("push_subs").delete().eq("endpoint", s.endpoint); }
   }
@@ -217,6 +234,7 @@ async function pushToUser(db, uid, title, body, url) {
 async function handleQuotePublic(req, tok) {
   const j = (o, st = 200) => new Response(JSON.stringify(o), { status: st, headers: { ...CORS, "Content-Type": "application/json", "Cache-Control": "no-store" } });
   if (!/^[A-Za-z0-9_-]{20,40}$/.test(tok || "")) return j({ error: "not_found" }, 404);
+  if (!rate("q" + ipOf(req), 60, 60000)) return j({ error: "rate_limited" }, 429);
   const db = svc(); if (!db) return j({ error: "config" }, 500);
   const { data: row, error } = await db.from("quotes_pub").select("data,status,acc_name,answered_at,user_id,qid").eq("token", tok).maybeSingle();
   if (error) { console.error("PREV get: " + error.message); return j({ error: "db" }, 500); }
@@ -228,7 +246,7 @@ async function handleQuotePublic(req, tok) {
     if (!pro && q.az && typeof q.az === "object") q.az = { ...q.az, logo: "" };
     return j({ q, status: row.status, acc_name: row.acc_name, answered_at: row.answered_at, pro });
   }
-  let body; try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
+  let body; try { body = await bodyJson(req, 10000); } catch (_e) { return j({ error: "bad" }, 400); }
   const ok = body && body.answer === "a" ? "a" : body && body.answer === "r" ? "r" : "";
   const name = String((body && body.name) || "").trim().slice(0, 120), note = String((body && body.note) || "").trim().slice(0, 1000);
   if (!ok) return j({ error: "bad" }, 400);
@@ -245,7 +263,7 @@ async function handleQuotePublic(req, tok) {
 
 
 // ---- abbonamenti: prova di 14 giorni, piano Gratis (3 preventivi online al mese) e Pro via Stripe
-const TRIAL_DAYS = 14, FREE_QUOTES = 3, FOUNDER_SEATS = 100, FOUNDER_DAYS = 90;
+const AI_DAY = 150, TRIAL_DAYS = 14, FREE_QUOTES = 3, FOUNDER_SEATS = 100, FOUNDER_DAYS = 90;
 async function founderSeat(db, uid, claim = true) {
   if (!claim) { try { const { data } = await db.from("billing_founders").select("seat,created_at").eq("user_id", uid).maybeSingle(); return data ? { seat: Number(data.seat), at: data.created_at } : null; } catch (_e) { return null; } }
   try { const { data, error } = await db.rpc("claim_founder", { p_uid: uid, p_max: FOUNDER_SEATS }); if (error) return null; return data ? { seat: Number(data.seat), at: data.at } : null; }
@@ -307,7 +325,17 @@ async function handleStripe(req) {
   const now = new Date().toISOString();
   if (typ === "checkout.session.completed") {
     const uid = String(o.client_reference_id || "");
+    let occupato = false;
     if (/^[0-9a-f-]{36}$/.test(uid) && o.customer) {
+      const { data: gia } = await db.from("billing_customers").select("customer").eq("user_id", uid).maybeSingle();
+      if (gia && gia.customer && gia.customer !== String(o.customer)) {
+        const { data: sv } = await db.from("billing_subs").select("status").eq("customer", gia.customer).maybeSingle();
+        occupato = !!(sv && ["active", "trialing", "past_due"].indexOf(sv.status) > -1);
+      }
+      if (occupato) console.error("STRIPE: account gia abbonato, nuovo cliente " + String(o.customer) + " non abbinato");
+    }
+    if (occupato) { /* resta il primo abbonamento */ }
+    else if (/^[0-9a-f-]{36}$/.test(uid) && o.customer) {
       const { error } = await db.from("billing_customers").upsert({ user_id: uid, customer: String(o.customer), email: (o.customer_details && o.customer_details.email) || null }, { onConflict: "user_id" });
       if (error) { console.error("STRIPE cliente: " + error.message); return j({ error: "db" }, 500); }
     } else if (o.customer) {
@@ -469,7 +497,8 @@ function geoFind(G, ip) {
 const BOT = /bot|crawl|spider|slurp|preview|lighthouse|headless|facebookexternalhit|whatsapp|telegram|curl|wget|python|httpclient|monitor/i;
 async function handleHit(req) {
   const ok = new Response(null, { status: 204, headers: CORS });
-  let b = null; try { b = JSON.parse(await req.text()); } catch (_e) { return ok; }
+  if (!rate("h" + ipOf(req), 60, 60000)) return ok;
+  let b = null; try { b = await bodyJson(req, 4000); } catch (_e) { return ok; }
   if (!b || typeof b !== "object") return ok;
   const v = String(b.v || ""); if (!/^[a-z0-9]{8,32}$/.test(v)) return ok;
   const ua = req.headers.get("user-agent") || ""; if (!ua || BOT.test(ua)) return ok;
@@ -527,7 +556,8 @@ async function handleAi(req) {
   const { data: u, error: ue } = await db.auth.getUser(token);
   if (ue || !u || !u.user) return j({ error: "login" }, 401);
   let body;
-  try { body = await req.json(); } catch (_e) { return j({ error: "bad" }, 400); }
+  try { body = await bodyJson(req, 2000000); } catch (_e) { return j({ error: "bad" }, 400); }
+  if (!rate("u" + u.user.id, 120, 60000)) return j({ error: "rate_limited" }, 429);
   if (body && body.admin) return await handleAdmin(db, u.user, body);
   if (body && body.plan) {
     try { await db.from("app_days").upsert({ user_id: u.user.id, day: dayIso(Date.now()) }, { onConflict: "user_id,day", ignoreDuplicates: true }); } catch (_e) { /* statistiche: non bloccare */ }
@@ -577,6 +607,8 @@ async function handleAi(req) {
   if (!prompt) return j({ error: "bad" }, 400);
   if (prompt.length > 150000) return j({ error: "too_large" }, 413);
   const first = (Deno.env.get("GEMINI_MODEL") || "").trim();
+  if (!rate("ai" + u.user.id, 10, 60000)) return j({ error: "rate_limited" }, 429);
+  try { const { data: nAi, error: eAi } = await db.rpc("ai_hit", { p_uid: u.user.id }); if (!eAi && Number(nAi) > AI_DAY) return j({ error: "rate_limited" }, 429); } catch (_e) { /* tabella non ancora creata */ }
   const models = [...new Set([first, "gemini-3.8-flash", "gemini-3.6-flash", "gemini-3.5-flash-lite"].filter(Boolean))];
   for (const m of models) {
     const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + m + ":generateContent", {
@@ -613,6 +645,6 @@ Deno.serve(async (req) => {
     return await handleAi(req);
   } catch (e) {
     console.error("ERRORE send-reminders: " + (e && e.message ? e.message : String(e)));
-    return new Response("errore: " + (e && e.message ? e.message : String(e)), { status: 500, headers: CORS });
+    return new Response(JSON.stringify({ error: "server" }), { status: 500, headers: { ...CORS, "Content-Type": "application/json" } });
   }
 });
